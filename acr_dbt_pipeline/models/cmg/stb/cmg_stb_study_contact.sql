@@ -1,6 +1,7 @@
 {{ config(materialized='table') }}
 
 select
+  distinct
   null::text as "study_study_id",
-  null::text as "contact_id"
-where 1 = 0
+  contact::text as "contact_id"
+from {{ ref('cmg_src_study_principal_investigator') }}

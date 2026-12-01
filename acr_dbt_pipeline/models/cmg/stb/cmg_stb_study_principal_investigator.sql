@@ -2,5 +2,6 @@
 
 select
   null::text as "study_study_id",
-  null::text as "principal_investigator_id"
-where 1 = 0
+  principal_investigator::text as "principal_investigator_id"
+from {{ ref('cmg_src_principal_investigator') }}
+

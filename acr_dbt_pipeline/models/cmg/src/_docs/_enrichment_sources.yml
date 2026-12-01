@@ -63,7 +63,7 @@ sources:
 
       - name: consent_mapping_datasets
         meta:
-          external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - Datasets 20261104.csv')"
+          external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - Datasets 20261130.csv')"
         columns:
           - name: institution
             data_type: varchar
@@ -144,6 +144,66 @@ sources:
           - name: status
             data_type: varchar
 
+      - name: cmg_src_study_funding_source
+        meta:
+          external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - funding_source 20261201.csv')"
+        columns:
+          - name: study
+            data_type: varchar
+          - name: funding_source
+            data_type: varchar
+            
+      - name: cmg_src_study_principal_investigators
+        meta:
+          external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - principal_investigators 20261201.csv')"
+        columns:
+          - name: study
+            data_type: varchar
+          - name: principal_investigator
+            data_type: varchar
+            
+      - name: cmg_src_study_publication
+        meta:
+          external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - publication 20261201.csv')"
+        columns:
+          - name: study
+            data_type: varchar
+          - name: bibliographic_reference
+            data_type: varchar
+          - name: website
+            data_type: varchar
+          - name: id
+            data_type: varchar
+            
+      - name: cmg_src_study
+        meta:
+          external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - study 20261201.csv')"
+        columns:
+          - name: consent_group
+            data_type: varchar
+          - name: registered_identifier
+            data_type: varchar
+          - name: study_title
+            data_type: varchar
+          - name: study_code
+            data_type: varchar
+          - name: study_short_name
+            data_type: varchar
+          - name: program
+            data_type: varchar
+          - name: consent_group
+            data_type: varchar
+          - name: study_description
+            data_type: varchar
+          - name: website
+            data_type: varchar
+          - name: acknowledgements
+            data_type: varchar
+          - name: citation_statement
+            data_type: varchar
+          - name: do_id
+            data_type: varchar
+              
       - name: mapdragon_annotations_talon
         meta:
           external_location: "read_csv('../../data/src_supplements/mapdragon_annotations_talon.csv')"

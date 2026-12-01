@@ -2,5 +2,6 @@
 
 select
   null::text as "study_study_id",
-  null::text as "funding_source"
-where 1 = 0
+  funding_source::text as "funding_source"
+from {{ ref('cmg_src_study_funding_source') }}
+

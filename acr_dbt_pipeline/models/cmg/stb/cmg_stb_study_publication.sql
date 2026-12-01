@@ -2,5 +2,5 @@
 
 select
   null::text as "study_study_id",
-  null::text as "publication_id"
-where 1 = 0
+  id::text as "publication_id"
+from {{ ref('cmg_src_study_publication') }}
