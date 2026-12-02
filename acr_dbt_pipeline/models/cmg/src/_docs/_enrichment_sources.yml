@@ -161,6 +161,12 @@ sources:
             data_type: varchar
           - name: principal_investigator
             data_type: varchar
+          - name: investigator_institution
+            data_type: varchar
+          - name: investigator_title
+            data_type: varchar
+          - name: investigator_email
+            data_type: varchar
             
       - name: cmg_src_study_publication
         meta:
@@ -179,7 +185,11 @@ sources:
         meta:
           external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - study 20261201.csv')"
         columns:
+          - name: study
+            data_type: varchar
           - name: consent_group
+            data_type: varchar
+          - name: parent_study
             data_type: varchar
           - name: registered_identifier
             data_type: varchar
@@ -191,8 +201,6 @@ sources:
             data_type: varchar
           - name: program
             data_type: varchar
-          - name: consent_group
-            data_type: varchar
           - name: study_description
             data_type: varchar
           - name: website
@@ -203,7 +211,7 @@ sources:
             data_type: varchar
           - name: do_id
             data_type: varchar
-              
+
       - name: mapdragon_annotations_talon
         meta:
           external_location: "read_csv('../../data/src_supplements/mapdragon_annotations_talon.csv')"

@@ -1,7 +1,7 @@
 -- ancestry mappings, ethnicity codes go to ethnicity; the rest go to demographics_race
 select distinct
     subject_gid::text as "subject_id",
-    sex_concept_curie::text as "sex",
+    {{ concept_or_source('sex_concept_curie', ['sex_mapped_code', 'sex']) }}::text as "sex",
     case when ancestry_concept_curie in ('CDCREC:2135-2','CDCREC:2186-5','snomedct:261665006','snomedct:74964007')
         then ancestry_concept_curie 
         else 'snomedct:261665006' 

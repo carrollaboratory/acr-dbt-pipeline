@@ -1,6 +1,5 @@
-{{ config(materialized='table') }}
-
-select
-  null::text as "study_study_id",
-  id::text as "publication_id"
-from {{ ref('cmg_src_study_publication') }}
+select distinct
+    study_gid::text as "study_study_id",
+    publication_gid::text as "publication_id"
+from {{ ref('cmg_int_publication') }}
+where study_gid is not null

@@ -2,7 +2,7 @@ select distinct
     sample_gid::text as "sample_id",
     cast(null as text) as "biospecimen_collection_id",
     cast(null as text) as "parent_sample_id",
-    sample_source_concept_uri_or_curie::text as "sample_type",
+    {{ concept_or_source('sample_source_concept_curie', ['sample_source_mapped_code', 'sample_source']) }}::text as "sample_type",
     subject_gid::text as "subject_id",
     cast(null as text) as "availability_status",
     cast(null as text) as "quantity_number",

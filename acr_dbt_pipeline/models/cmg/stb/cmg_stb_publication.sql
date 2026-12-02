@@ -1,9 +1,8 @@
-{{ config(materialized='table') }}
-
-select
-  null::text as "id",
-  null::text as "bibliographic_reference",
-  null::text as "website",
-  null::text as "access_policy_id",
-  null::text as "study_id"
-where 1 = 0
+select distinct
+    publication_gid::text as "id",
+    bibliographic_reference::text as "bibliographic_reference",
+    website::text as "website",
+    access_policy_gid::text as "access_policy_id",
+    study_gid::text as "study_id"
+from {{ ref('cmg_int_publication') }}
+where study_gid is not null

@@ -1,7 +1,7 @@
 select distinct
     subject_gid::text as "subject_id",
-    subject_type_concept_curie::text as "subject_type",
-    organism_type_concept_uri_or_curie::text as "organism_type",
+    {{ concept_or_source('subject_type_concept_curie', ['subject_type_source']) }}::text as "subject_type",
+    {{ concept_or_source('organism_type_concept_curie', ['organism_type_source']) }}::text as "organism_type",
     access_policy_gid::text as "access_policy_id",
     study_gid::text as "study_id"
 from {{ ref('cmg_int_subject') }}
