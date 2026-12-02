@@ -11,22 +11,14 @@ select
   f."pedigree_image",
   f."consanguinity_detail",
   ad."registered_identifier",
+  ad."study",
   ad."consent_group",
   ad."study_gid",
   ad."access_policy_gid",
   ad."study_id_descriptor",
   ad."access_policy_descriptor",
-  ad."data_use_permission_concept_curie",
-  ad."data_use_permission_concept_display",
-  ad."data_use_permission_concept_definition",
-  ad."data_use_permission_vocabulary_prefix",
-  ad."data_use_permission_fhir_system",
-  ad."data_use_modifier_concept_curie",
-  ad."data_use_modifier_concept_display",
-  ad."data_use_modifier_concept_definition",
-  ad."data_use_modifier_vocabulary_prefix",
-  ad."data_use_modifier_fhir_system",
-  'fy' || '_' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(family_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text  as family_gid,
+  ad."snapshot_url",
+  'fy' || '-' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(family_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text  as family_gid,
   'family_id:fy-[' || coalesce(nullif(replace(regexp_replace(trim(cast(family_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || ']'::text as family_id_descriptor
 from "acr_dbt_pipeline"."main_cmg"."cmg_main_family" f
 left join "acr_dbt_pipeline"."main_cmg"."cmg_int_anvil_dataset" ad
@@ -111,7 +103,7 @@ select -- join the annotations
   from base
   
   left join consanguinity_mappings
-  using (consanguinity)
+  on consanguinity_mappings.consanguinity = coalesce(base.consanguinity, 'NA NULL')
   
   left join family_history_mappings
   using (family_history)

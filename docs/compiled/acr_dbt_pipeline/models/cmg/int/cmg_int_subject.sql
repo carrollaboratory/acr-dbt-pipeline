@@ -31,24 +31,16 @@ with base as ( -- join the base table to anvil_dataset
   s."twin_id",
   s."sequencing_center",
     ad."registered_identifier",
+  ad."study",
   ad."consent_group",
   ad."study_gid",
   ad."access_policy_gid",
   ad."study_id_descriptor",
   ad."access_policy_descriptor",
-  ad."data_use_permission_concept_curie",
-  ad."data_use_permission_concept_display",
-  ad."data_use_permission_concept_definition",
-  ad."data_use_permission_vocabulary_prefix",
-  ad."data_use_permission_fhir_system",
-  ad."data_use_modifier_concept_curie",
-  ad."data_use_modifier_concept_display",
-  ad."data_use_modifier_concept_definition",
-  ad."data_use_modifier_vocabulary_prefix",
-  ad."data_use_modifier_fhir_system",
-    'sb' || '_' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(subject_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text as subject_gid,
+  ad."snapshot_url",
+    'sb' || '-' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(subject_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text as subject_gid,
     'subject_id|consent_group:sb-[' || coalesce(nullif(replace(regexp_replace(trim(cast(subject_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || ']'::text as subject_id_descriptor,
-    'pr' || '_' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(subject_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text as person_gid,
+    'pr' || '-' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(subject_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text as person_gid,
     'subject_id|consent_group:pr-[' || coalesce(nullif(replace(regexp_replace(trim(cast(subject_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || ']'::text as person_id_descriptor,
     
     coalesce(
@@ -411,31 +403,31 @@ select -- join the annotations
 from base
 
 left join affected_status_mappings
-using (affected_status)
+  using (affected_status)
 
 left join ancestry_mappings
-using (ancestry)
+  on ancestry_mappings.ancestry = coalesce(base.ancestry, 'NA NULL')
 
 left join congenital_status_mappings
-using (congenital_status)
+  using (congenital_status)
 
 left join dbgap_submission_mappings
-using (dbgap_submission)
+  using (dbgap_submission)
 
 left join multiple_datasets_mappings
-using (multiple_datasets)
+  using (multiple_datasets)
 
 left join proband_relationship_mappings
-using (proband_relationship)
+  using (proband_relationship)
 
 left join sex_mappings
-using (sex)
+  using (sex)
 
 left join phenotype_description_mappings
-using (phenotype_description)
+  using (phenotype_description)
 
 left join solve_state_mappings
-using (solve_state)
+  using (solve_state)
 
 left join "acr_dbt_pipeline"."main_cmg"."cmg_int_concept_metadata" as subject_type
   on subject_type.source_concept = base.subject_type_source

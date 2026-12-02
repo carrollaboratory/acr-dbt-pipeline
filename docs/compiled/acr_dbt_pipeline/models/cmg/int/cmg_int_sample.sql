@@ -21,7 +21,7 @@ select
   s."consent_group",
   -- most snapshots record sequencing_center on sample; uwash_ds_bdis records it on subject
   coalesce(sa."sequencing_center", s."subject_sequencing_center") as sequencing_center,
-  'sa' || '_' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(sa.subject_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(sa.sample_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(s.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text as sample_gid,
+  'sa' || '-' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(sa.subject_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(sa.sample_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(s.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text as sample_gid,
   'subject_id|sample_id|consent_group:sa-[' || coalesce(nullif(replace(regexp_replace(trim(cast(sa.subject_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(sa.sample_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(s.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || ']'::text as sample_id_descriptor
 from "acr_dbt_pipeline"."main_cmg"."cmg_main_sample" sa
 left join (
@@ -66,4 +66,4 @@ select -- join the annotations
   sample_source_fhir_system
 from base
 left join sample_source_mappings
-using (sample_source)
+  on sample_source_mappings.sample_source = coalesce(base.sample_source, 'NA NULL')

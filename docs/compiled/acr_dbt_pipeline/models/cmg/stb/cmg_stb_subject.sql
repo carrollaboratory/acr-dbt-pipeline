@@ -1,7 +1,9 @@
 select distinct
     subject_gid::text as "subject_id",
-    subject_type_concept_curie::text as "subject_type",
-    organism_type_concept_uri_or_curie::text as "organism_type",
+    coalesce(
+    subject_type_concept_curie, nullif(trim(cast(subject_type_source as TEXT)), ''))::text as "subject_type",
+    coalesce(
+    organism_type_concept_curie, nullif(trim(cast(organism_type_source as TEXT)), ''))::text as "organism_type",
     access_policy_gid::text as "access_policy_id",
     study_gid::text as "study_id"
 from "acr_dbt_pipeline"."main_cmg"."cmg_int_subject"

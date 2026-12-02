@@ -1,6 +1,5 @@
-
-
-select
-  null::text as "study_study_id",
-  null::text as "publication_id"
-where 1 = 0
+select distinct
+    study_gid::text as "study_study_id",
+    publication_gid::text as "publication_id"
+from "acr_dbt_pipeline"."main_cmg"."cmg_int_publication"
+where study_gid is not null

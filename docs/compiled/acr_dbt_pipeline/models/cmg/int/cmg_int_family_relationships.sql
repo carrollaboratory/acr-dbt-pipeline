@@ -34,7 +34,7 @@ with parents as (
     where paternal_id is not null
 )
 select distinct
-    'fr' || '_' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(p.parent_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(p.relation_source as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(p.subject_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(c.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text as family_relationship_id,
+    'fr' || '-' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(p.parent_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(p.relation_source as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(p.subject_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(c.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text as family_relationship_id,
     par.subject_gid::text as family_member_id,
     p.relation_source::text as relation_source,
     metadata.concept_curie as relation_concept_curie,
