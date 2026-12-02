@@ -1,5 +1,6 @@
 select distinct
     file_gid::text as "file_id",
+    cast(null as text) as "file_content_access_policy_id",
     name::text as "filename",
     full_extension::text as "file_extension",
     cast(null as text) as "data_category",

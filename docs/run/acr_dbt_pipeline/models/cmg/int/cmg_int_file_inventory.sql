@@ -144,7 +144,7 @@ select
   ad."access_policy_gid",
   ad."access_policy_descriptor",
   ad."consent_group",
-  'fi' || '_' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(fi.file_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(ad.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text as file_gid,
+  'fi' || '-' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(fi.file_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(ad.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text as file_gid,
   'file_id|consent_group:fi-[' || coalesce(nullif(replace(regexp_replace(trim(cast(fi.file_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(ad.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || ']'::text as file_id_descriptor
 from "acr_dbt_pipeline"."main_cmg"."cmg_main_file_inventory" fi
 left join links l

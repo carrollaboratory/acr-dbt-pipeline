@@ -1,0 +1,22 @@
+
+    
+    
+
+with all_values as (
+
+    select
+        assertion_source_type as value_field,
+        count(*) as n_records
+
+    from "acr_dbt_pipeline"."main_cmg"."cmg_stb_subjectassertion"
+    group by assertion_source_type
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'CAMO:0000014','CAMO:0000010','CAMO:0000011','CAMO:0000012','CAMO:0000013'
+)
+
+

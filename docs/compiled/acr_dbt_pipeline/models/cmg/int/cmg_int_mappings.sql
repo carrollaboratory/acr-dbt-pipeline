@@ -81,9 +81,9 @@ source_concepts as (
         and concept.concept_column is not distinct from source.concept_column
         and concept.raw_text is not distinct from source.raw_text
         and concept.raw_concept is not distinct from source.raw_concept
-)
-
-
+),
+mapped_source_concepts as (
+    
 select *
 from (
 with mapping_inputs as (
@@ -123,7 +123,7 @@ with mapping_inputs as (
         uwash.split_text::text as uwash_split_text,
         uwash.was_split as uwash_was_split
     from source_concepts as source
-    inner join "acr_dbt_pipeline"."main_cmg"."uwash_split_text_mapping_disease_and_phenotype" as uwash
+    inner join read_csv('../../data/src_supplements/uwash_split_text_mapping_disease_and_phenotype.csv') as uwash
         on source.raw_text = uwash.original_text
     where starts_with(source.source_snapshot, 'cmg_uwash_')
         and source.source_column in ('disease_description', 'phenotype_description')
@@ -174,7 +174,7 @@ left join (
         mapped_code::text as mapped_code,
         mapped_display::text as mapped_display,
         mapped_system::text as mapped_system
-    from "acr_dbt_pipeline"."main_cmg"."mapdragon_annotations_talon"
+    from read_csv('../../data/src_supplements/mapdragon_annotations_talon.csv')
     where source_system in (
         'https://anvilproject.org//disease_description',
         'https://anvilproject.org//phenotype_description',
@@ -185,3 +185,12 @@ left join (
     on mapping.source_column = source.source_column
     and mapping.source_text = source.mapping_lookup_value
 ) as mapped
+
+)
+select
+    mapping.*,
+    coalesce(mapping.mapped_code, mapping.normalized_concept) as concept_lookup_source,
+    metadata.* exclude (source_concept)
+from mapped_source_concepts as mapping
+left join "acr_dbt_pipeline"."main_cmg"."cmg_int_concept_metadata" as metadata
+    on metadata.source_concept = coalesce(mapping.mapped_code, mapping.normalized_concept)

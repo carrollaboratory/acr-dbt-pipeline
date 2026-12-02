@@ -32,6 +32,6 @@ select
                 then details.uri
         end
     )::text as concept_uri_template
-from "acr_dbt_pipeline"."main_cmg"."tt_vocabulary" as ontology
+from read_csv('../../data/src_supplements/term_trawler/vocabulary.csv') as ontology
 full outer join "acr_dbt_pipeline"."main"."vocabulary_details" as details
     on details.prefix = ontology.vocabulary_prefix
