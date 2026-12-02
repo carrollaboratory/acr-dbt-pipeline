@@ -56,3 +56,13 @@ TEST_MATCH_PREFIX := ""
 RELEASE_REPO := PROGRAM_RELEASE_REPO
 RELEASE_INTERNAL_PATH := ""
 RELEASE_OUTPUT_PATH := ""
+
+# Ad hoc common access model SQL from the CAM data dictionaries, via the stb stage.
+generate-access-sql:
+    just -f {{justfile()}} \
+        STB_DD_DIR=utils_resources/data_dictionaries/cam \
+        STB_RELEASE_ASSETS="" \
+        STB_STAGE_DIR=acr_dbt_pipeline/models/cmg/cmg_access \
+        STB_TABLE_PREFIX_STAGE=cmg_access \
+        STB_FROM_CLAUSE_TEMPLATE="{{ '{{' }} ref('cmg_stb_{base_name}') {{ '}}' }}" \
+        generate-stage-model-sql stb

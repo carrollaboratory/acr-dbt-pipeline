@@ -185,8 +185,6 @@ sources:
         meta:
           external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - study 20261201.csv')"
         columns:
-          - name: study
-            data_type: varchar
           - name: consent_group
             data_type: varchar
           - name: parent_study

@@ -43,6 +43,15 @@ models:
     description: >-
       Dataset, consent, and stable identifiers with early DUO metadata links.
 
+  - name: cmg_int_access_policy
+    description: >-
+      Access policies, one row per study and consent group.
+    columns:
+      - name: access_policy_gid
+        tests:
+          - not_null
+          - unique
+
   - name: cmg_int_access_policy_modifier
     description: >-
       Access policy data use modifiers, one row per policy and modifier code.

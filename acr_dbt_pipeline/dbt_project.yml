@@ -479,6 +479,9 @@ models:
       stb:
         +materialized: table
         +tags: ["stb"]
+      cmg_access:
+        +materialized: table
+        +tags: ["access"]
       helpers:
         +materialized: table
         +tags: ["helpers"]

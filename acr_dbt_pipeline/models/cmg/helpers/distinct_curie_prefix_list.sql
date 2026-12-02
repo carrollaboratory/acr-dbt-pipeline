@@ -9,8 +9,8 @@ with base as (
 
   union
 
-  select data_use_modifier_duo_codes as curie
-  from {{ ref('cmg_int_anvil_dataset') }}
+  select modifier_duo_code as curie
+  from {{ ref('cmg_int_access_policy_modifier') }}
 
   union
 

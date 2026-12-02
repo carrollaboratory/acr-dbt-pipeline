@@ -1,6 +1,6 @@
 with study_source as (
 select
-  trim(study)::text as study,
+  trim(registered_identifier)::text as study,
   trim(registered_identifier)::text as registered_identifier,
   trim(consent_group)::text as consent_group,
   parent_study::text as parent_study,
@@ -16,12 +16,12 @@ from {{ source('enrichment', 'cmg_src_study') }}
 ),
 
 access_policy as (
-select distinct
+select
   study,
   consent_group,
   access_policy_gid,
   access_policy_descriptor
-from {{ ref('cmg_int_anvil_dataset') }}
+from {{ ref('cmg_int_access_policy') }}
 )
 
 select

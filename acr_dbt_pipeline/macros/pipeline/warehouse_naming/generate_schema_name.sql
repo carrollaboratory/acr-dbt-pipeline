@@ -1,16 +1,8 @@
-{#-
-  Originally sourced from dbt_pipeline_utils (dbt-pipeline-utils repo:
-  macros/warehouse_naming/schema_name_from_path.sql), inlined here as ACR's
-  dbt schema naming override. Copied locally, not imported; keep in sync by hand.
-
-  - explicit +schema config wins: <target.schema>_<custom_schema_name>
-  - seeds: <target.schema>
-  - models/<a>/x.sql: <target.schema>_<a>
-  - models/<a>/<b>/.../<layer>/x.sql: <target.schema>_<a>_<b>... (last folder dropped)
-    e.g. models/cmg/int/x.sql -> main_cmg
--#}
 {% macro generate_schema_name(custom_schema_name, node) -%}
     {%- set default_schema = target.schema | trim -%}
+    {%- if node.resource_type == 'model' and node.original_file_path.startswith('models/cmg/cmg_access/') and var('access_schema', none) -%}
+        {{ return(var('access_schema') | trim) }}
+    {%- endif -%}
     {%- if custom_schema_name is not none and custom_schema_name | trim != '' -%}
         {{ return(default_schema ~ '_' ~ (custom_schema_name | trim)) }}
     {%- endif -%}
