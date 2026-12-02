@@ -137,17 +137,9 @@ subject_assertions as (
     select
         case
             when source_column = 'disease_description' then
-                replace(
-                    {{ generate_md5_global_id(prefix='de', descriptor=id_descriptor) }},
-                    'de_',
-                    'de-'
-                )
+                {{ generate_md5_global_id(prefix='de', descriptor=id_descriptor) }}
             else
-                replace(
-                    {{ generate_md5_global_id(prefix='ob', descriptor=id_descriptor) }},
-                    'ob_',
-                    'ob-'
-                )
+                {{ generate_md5_global_id(prefix='ob', descriptor=id_descriptor) }}
         end::text as assertion_id,
         subject_id,
         source_snapshot_id,

@@ -24,10 +24,10 @@
     {{ return(values) }}
 {%- endmacro -%}
 
-{#- '<prefix>_' || md5(normalized values joined by '|'). -#}
+{#- '<prefix>-' || md5(normalized values joined by '|'). -#}
 {%- macro generate_md5_global_id(prefix='', descriptor=[]) -%}
 {{
-    "'" ~ prefix ~ "' || '_' || md5(" ~ (_md5_global_id_values(descriptor) | join(" || '|' || ")) ~ ")"
+    "'" ~ prefix ~ "' || '-' || md5(" ~ (_md5_global_id_values(descriptor) | join(" || '|' || ")) ~ ")"
 }}
 {%- endmacro -%}
 

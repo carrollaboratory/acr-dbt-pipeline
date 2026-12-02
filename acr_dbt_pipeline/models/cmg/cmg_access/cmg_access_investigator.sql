@@ -1,5 +1,5 @@
 select
-  id::integer as "id",
+  id::text as "id", -- CAMv0.2.2 dtype: integer
   name::text as "name",
   institution::text as "institution",
   investigator_title::text as "investigator_title",

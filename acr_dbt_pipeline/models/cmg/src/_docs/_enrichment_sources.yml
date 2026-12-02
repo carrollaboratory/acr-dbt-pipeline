@@ -155,7 +155,7 @@ sources:
             
       - name: cmg_src_study_principal_investigators
         meta:
-          external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - principal_investigators 20261201.csv')"
+          external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - principal_investigator 20261201.csv')"
         columns:
           - name: study
             data_type: varchar

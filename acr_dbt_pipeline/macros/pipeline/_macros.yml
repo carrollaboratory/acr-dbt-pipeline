@@ -12,7 +12,7 @@ macros:
     description: |
       Originally sourced from dbt_pipeline_utils (macros/identifiers/identifiers.sql).
       SQL expression for a locally minted global id:
-        '<prefix>_' || md5(value|value|...)
+        '<prefix>-' || md5(value|value|...)
       Each value is normalized first: trimmed, internal whitespace collapsed
       to one space, case kept, '|' escaped as '/|', NULL or blank as ''.
       Example:
