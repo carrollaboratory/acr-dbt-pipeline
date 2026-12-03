@@ -1,4 +1,6 @@
+-- 12/2026: empty on purpose. The CAM needs more rework (integer ids on Investigator,
+-- Publication and HashDigest), so the STB data is not passed to the access stage yet.
 select
-  file_file_id::text as "file_file_id",
-  hash_id::text as "hash_id" -- CAMv0.2.2 dtype: integer
-from {{ ref('cmg_stb_file_hash') }}
+  null::text as "file_file_id",
+  null::integer as "hash_id"
+where 1 = 0

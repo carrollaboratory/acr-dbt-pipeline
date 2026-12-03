@@ -69,3 +69,8 @@ macros:
       Fails non-null values that are neither a URI nor a CURIE.
       Use for external_id and other URI-or-CURIE columns. Blank strings fail;
       NULLs are left to separate not_null tests, as with all format tests.
+
+  - name: source_identifier_uri
+    description: |
+      ACR-local macro. Mints a URI for a study-local source id from the
+      unversioned dbGaP study id, a lowercase CAM class name and the id.

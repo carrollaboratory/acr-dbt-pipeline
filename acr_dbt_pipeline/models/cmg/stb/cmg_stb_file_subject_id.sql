@@ -3,7 +3,3 @@ select distinct
     subject_gid::text as "subject_id_subject_id"
 from {{ ref('cmg_int_file_inventory') }}
 where file_id is not null
-and subject_id is not null
--- A populated subject_id, and null subject_gid occurs when there are 
--- file subject_ids that are not in the subject table (for that snapshot).
-and subject_gid is not null

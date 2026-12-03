@@ -1,7 +1,9 @@
+-- 12/2026: empty on purpose. The CAM needs more rework (integer ids on Investigator,
+-- Publication and HashDigest), so the STB data is not passed to the access stage yet.
 select
-  id::text as "id", -- CAMv0.2.2 dtype: integer
-  bibliographic_reference::text as "bibliographic_reference",
-  website::text as "website",
-  access_policy_id::text as "access_policy_id",
-  study_id::text as "study_id"
-from {{ ref('cmg_stb_publication') }}
+  null::integer as "id",
+  null::text as "bibliographic_reference",
+  null::text as "website",
+  null::text as "access_policy_id",
+  null::text as "study_id"
+where 1 = 0

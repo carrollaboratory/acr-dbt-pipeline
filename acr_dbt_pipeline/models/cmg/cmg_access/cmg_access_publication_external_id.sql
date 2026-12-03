@@ -1,4 +1,6 @@
+-- 12/2026: empty on purpose. The CAM needs more rework (integer ids on Investigator,
+-- Publication and HashDigest), so the STB data is not passed to the access stage yet.
 select
-  publication_id::text as "publication_id", -- CAMv0.2.2 dtype: integer
-  external_id::text as "external_id"
-from {{ ref('cmg_stb_publication_external_id') }}
+  null::integer as "publication_id",
+  null::text as "external_id"
+where 1 = 0

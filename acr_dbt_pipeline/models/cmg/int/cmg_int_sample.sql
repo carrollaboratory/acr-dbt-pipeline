@@ -1,7 +1,7 @@
 {%- set subject_cols = [
   'subject_gid', 'subject_id_descriptor',
   'person_gid', 'person_id_descriptor',
-  'study_gid', 'study_id_descriptor',
+  'study', 'study_gid', 'study_id_descriptor',
   'access_policy_gid', 'access_policy_descriptor',
   'consent_group'
 ] -%}

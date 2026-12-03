@@ -52,7 +52,7 @@ from base
 {% for field in mapping_fields %}
 left join {{ field }}_mappings
   {%- if field in null_as %}
-  on {{ field }}_mappings.{{ field }} = coalesce(base.{{ field }}, '{{ null_as[field] }}')
+  on lower({{ field }}_mappings.{{ field }}) = lower(coalesce(base.{{ field }}, '{{ null_as[field] }}'))
   {%- else %}
   using ({{ field }})
   {%- endif %}

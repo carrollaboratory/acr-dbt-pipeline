@@ -7,7 +7,7 @@
 ] -%}
 -- Necessary columns from anvil_dataset, used to join the consent, study, etc gids.
 {%- set dataset_cols = [
-  'study_gid', 'study_id_descriptor',
+  'study', 'study_gid', 'study_id_descriptor',
   'access_policy_gid', 'access_policy_descriptor',
   'consent_group'
 ] -%}
@@ -89,3 +89,5 @@ from {{ ref('cmg_int_anvil_dataset') }} ) ad
 select
   base.*
 from base
+where sample_id is not null
+  and subject_gid is not null
