@@ -1,6 +1,6 @@
 with investigator_source as (
 select distinct
-  trim(registered_identifier)::text as registered_identifier,
+  trim(study)::text as study,
   nullif(trim(principal_investigator), '')::text as investigator_name,
   nullif(trim(investigator_institution), '')::text as institution,
   nullif(trim(investigator_title), '')::text as investigator_title,
@@ -18,7 +18,7 @@ select
   src.email
 from investigator_source as src
 left join {{ ref('cmg_int_study') }} as st
-  on src.registered_identifier = st.registered_identifier
+  on src.study = st.study
 where src.investigator_name is not null
 )
 

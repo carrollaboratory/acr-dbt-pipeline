@@ -1,6 +1,6 @@
 {%- set mapping_fields = [
   'affected_status', 'ancestry', 'congenital_status', 'dbgap_submission',
-  'multiple_datasets', 'proband_relationship', 'sex', 'phenotype_description',
+  'multiple_datasets', 'sex', 'phenotype_description',
   'solve_state'
 ] -%}
 {%- set metadata_columns = [
@@ -34,8 +34,23 @@ with base as ( -- join the base table to anvil_dataset
     {% endfor %}
   from {{ ref('cmg_int_mapdragon_annotations') }}
   where source_system = 'https://anvilproject.org//{{ field }}'
-){{ ',' if not loop.last }}
+),
 {% endfor %}
+
+-- proband_relationship requiresextra cleaning to join correctly
+proband_relationship_mappings as (
+  select
+    {{ normalize_mapping_key('source_text', strip_trailing_number=true, typo_fixes={'materal': 'maternal'}) }} as proband_relationship_key,
+    min(mapped_code::text) as proband_relationship_mapped_code,
+    {% for column in metadata_columns %}
+    min({{ column }}) as proband_relationship_{{ column }}{{ ',' if not loop.last }}
+    {% endfor %}
+  from {{ ref('cmg_int_mapdragon_annotations') }}
+  where source_system = 'https://anvilproject.org//proband_relationship'
+    and {{ normalize_mapping_key('source_text', strip_trailing_number=true, typo_fixes={'materal': 'maternal'}) }} is not null
+  group by 1
+  having count(distinct mapped_code) = 1
+)
 
 select -- join the annotations
   base.*,
@@ -48,6 +63,10 @@ select -- join the annotations
   {{ field }}_{{ column }},
   {% endfor %}
   {% endfor %}
+  proband_relationship_mapped_code,
+  {% for column in metadata_columns %}
+  proband_relationship_{{ column }},
+  {% endfor %}
 from base
 {% for field in mapping_fields %}
 left join {{ field }}_mappings
@@ -57,6 +76,8 @@ left join {{ field }}_mappings
   using ({{ field }})
   {%- endif %}
 {% endfor %}
+left join proband_relationship_mappings
+  on proband_relationship_mappings.proband_relationship_key = {{ normalize_mapping_key('base.proband_relationship', strip_trailing_number=true, typo_fixes={'materal': 'maternal'}) }}
 left join {{ ref('cmg_int_concept_metadata') }} as subject_type
   on subject_type.source_concept = base.subject_type_source
 left join {{ ref('cmg_int_concept_metadata') }} as organism_type
