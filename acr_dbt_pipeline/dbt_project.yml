@@ -25,24 +25,28 @@ vars:
   # dbt run --vars '{"enabled_srcs": ["cmg_yale_hmb", "cmg_uwash_hmb"]}'
   enabled_srcs:
     - cmg_yale_gru
-    # - cmg_yale_hmb
-    # - cmg_yale_hmb_gso
-    # - cmg_yale_hmb_irb
-    # - cmg_yale_ds_mc
-    # - cmg_yale_ds_rd
-    # - cmg_yale_ds_rared
-    # - cmg_yale_ds_bpeakd
-    # - cmg_yale_ds_thal_irb
     - cmg_uwash_gru
-    # - cmg_uwash_gru_irb
-    # - cmg_uwash_hmb
-    # - cmg_uwash_hmb_irb
-    # - cmg_uwash_ds_ep
-    # - cmg_uwash_ds_hfa
-    # - cmg_uwash_ds_bdis
-    # - cmg_uwash_ds_nbia
-    # - cmg_uwash_ds_chdef
-    # - cmg_uwash_ds_bav_irb_pub_rd
+  # This list will ensure the main stage creates all expected columns when
+  # running subsets of data sources. Data sources listed here will 
+  # not be included in the pipeline run, only their column names are collected.
+  disabled_srcs: 
+    - cmg_yale_hmb
+    - cmg_yale_hmb_gso
+    - cmg_yale_hmb_irb
+    - cmg_yale_ds_mc
+    - cmg_yale_ds_rd
+    - cmg_yale_ds_rared
+    - cmg_yale_ds_bpeakd
+    - cmg_yale_ds_thal_irb
+    - cmg_uwash_gru_irb
+    - cmg_uwash_hmb
+    - cmg_uwash_hmb_irb
+    - cmg_uwash_ds_ep
+    - cmg_uwash_ds_hfa
+    - cmg_uwash_ds_bdis
+    - cmg_uwash_ds_nbia
+    - cmg_uwash_ds_chdef
+    - cmg_uwash_ds_bav_irb_pub_rd
     # - cmg_broad_blood_fleming_wes_ds_bfd_mds
     # - cmg_broad_blood_gazda_wes
     # - cmg_broad_blood_gazda_wgs_ds_bfd_mds
@@ -148,6 +152,11 @@ vars:
     cmg_yale_ds_rared:
       root: "~/pipelines/data/yale"
       path: "ANVIL_CMG_YALE_DS_RARED_20221020_ANV5_202409251714/{table}-*.parquet"
+      table_names:
+        subject: participant
+      column_renames:
+        subject:
+          participant_id: subject_id
       snapshot_id: "e4bc2365-282a-4c51-afe3-971899f61f74"
       site: cmg_yale
       consent: ds_rared
