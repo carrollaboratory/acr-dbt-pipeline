@@ -24,14 +24,15 @@ vars:
   # exactly this list, so change it to run a different consent or site set:
   # dbt run --vars '{"enabled_srcs": ["cmg_yale_hmb", "cmg_uwash_hmb"]}'
   enabled_srcs:
-    - cmg_yale_gru
-    - cmg_uwash_gru
+    - cmg_yale_hmb_gso
   # This list will ensure the main stage creates all expected columns when
   # running subsets of data sources. Data sources listed here will 
   # not be included in the pipeline run, only their column names are collected.
   disabled_srcs: 
+    - cmg_yale_gru
+    - cmg_uwash_gru
+    
     - cmg_yale_hmb
-    - cmg_yale_hmb_gso
     - cmg_yale_hmb_irb
     - cmg_yale_ds_mc
     - cmg_yale_ds_rd
@@ -104,8 +105,8 @@ vars:
   site_filters: []
   consent_filters: []
 
-  pipeline_schema: cmg_yale_uwash_gru_dev
-  access_schema: cmg_yale_uwash_gru_cam
+  pipeline_schema: cmg_yale_hmb_gso_dev
+  access_schema: cmg_yale_hmb_gso_cam
 
   # Local directory containing the exported Parquet files.
   tdr_parquet_root: "/home/rstudio/pipelines/data"
@@ -499,4 +500,5 @@ models:
         +tags: ["helpers"]
 
 flags:
+  fail_fast: true
   require_generic_test_arguments_property: true
