@@ -1,10 +1,10 @@
 with investigator_source as (
 select distinct
-  trim(study)::text as study,
-  nullif(trim(principal_investigator), '')::text as investigator_name,
-  nullif(trim(investigator_institution), '')::text as institution,
-  nullif(trim(investigator_title), '')::text as investigator_title,
-  nullif(trim(investigator_email), '')::text as email
+  study::text as study,
+  principal_investigator::text as investigator_name,
+  investigator_institution::text as institution,
+  investigator_title::text as investigator_title,
+  investigator_email::text as email
 from {{ source('enrichment', 'cmg_src_study_principal_investigators') }}
 ),
 

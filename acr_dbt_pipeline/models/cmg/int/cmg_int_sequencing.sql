@@ -35,7 +35,7 @@ analyte_type_mappings as (
     concept_uri_or_curie as analyte_type_concept_uri_or_curie
   from {{ ref('cmg_int_mapdragon_annotations') }}
   where source_system in (
-    'https://anvilproject.org//seq.sequencing_id','https://anvilproject.org//seq.sequencing_id'
+    'https://anvilproject.org//analyte_type'
   )
 ),
 
@@ -51,7 +51,7 @@ sequencing_assay_mappings as (
     concept_uri_or_curie as sequencing_assay_concept_uri_or_curie
   from {{ ref('cmg_int_mapdragon_annotations') }}
   where source_system in (
-    'https://anvilproject.org//sequencing_id','https://anvilproject.org//sequencing_id'
+    'https://anvilproject.org//sequencing_assay'
   )
 ),
 
@@ -67,7 +67,7 @@ functional_equivalence_standard_mappings as (
     concept_uri_or_curie as functional_equivalence_standard_concept_uri_or_curie
   from {{ ref('cmg_int_mapdragon_annotations') }}
   where source_system in (
-    'https://anvilproject.org//seq.sequencing_id','https://anvilproject.org//seq.sequencing_id'
+    'https://anvilproject.org//functional_equivalence_standard'
   )
 )
 
