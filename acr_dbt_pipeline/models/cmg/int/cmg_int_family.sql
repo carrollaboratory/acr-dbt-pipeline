@@ -1,6 +1,4 @@
 {%- set mapping_fields = ['consanguinity', 'family_history'] -%}
-{#- NULL source values are looked up as this text in the mapping annotations. -#}
-{%- set null_as = {} -%}
 {%- set metadata_columns = [
   'concept_curie', 'concept_display', 'concept_definition', 'vocabulary_prefix',
   'fhir_system', 'concept_uri_or_curie'
@@ -8,7 +6,8 @@
 
 with base as (
 select
-  {{ dbt_utils.star(ref('cmg_main_family'), relation_alias='f') }},
+  {{ dbt_utils.star(ref('cmg_main_family'), relation_alias='f', except=['consanguinity']) }},
+  case when lower(trim(f.consanguinity)) = 'unknown' then null else f.consanguinity end as consanguinity,
   {{ dbt_utils.star(ref('cmg_int_anvil_dataset'), relation_alias='ad', except=['source_snapshot_id', 'source_snapshot', 'dataset_gid', 'dataset_id_descriptor', 'dataset_id', 'dataset_title', 'data_use_permission_duo_code', 'data_use_modifier_duo_codes', 'disease_limitation']) }},
   {{ generate_md5_global_id(prefix='fy', descriptor=["family_id"]) }}::text  as family_gid,
   {{ generate_descriptor_for_analysis(prefix='fy', descriptor=["family_id"]) }}::text as family_id_descriptor
@@ -39,9 +38,5 @@ select -- join the annotations
   from base
   {% for field in mapping_fields %}
   left join {{ field }}_mappings
-  {%- if field in null_as %}
-  on {{ field }}_mappings.{{ field }} = coalesce(base.{{ field }}, '{{ null_as[field] }}')
-  {%- else %}
   using ({{ field }})
-  {%- endif %}
   {% endfor %}
