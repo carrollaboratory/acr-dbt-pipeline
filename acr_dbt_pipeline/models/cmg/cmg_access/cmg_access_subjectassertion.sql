@@ -15,3 +15,4 @@ select
   access_policy_id::text as "access_policy_id",
   study_id::text as "study_id"
 from {{ ref('cmg_stb_subjectassertion') }}
+where assertion_id in (select subjectassertion_assertion_id from {{ ref('cmg_access_subjectassertion_concept') }})

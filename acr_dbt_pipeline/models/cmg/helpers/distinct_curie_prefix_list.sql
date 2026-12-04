@@ -14,6 +14,15 @@ with base as (
 
   union
 
+  select 'mesh:' || trim(mesh.id) as curie
+  from {{ source('enrichment', 'consent_mapping_datasets') }}
+  cross join unnest(string_split_regex(mesh_ids, '[;,]')) as mesh(id)
+  where institution in ('Yale', 'UWash')
+    and mesh_ids is not null
+    and trim(mesh.id) <> ''
+
+  union
+
   select enumeration_code as curie
   from {{ ref('model_enums') }}
 

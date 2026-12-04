@@ -2,7 +2,7 @@ select
   sample_id::text as "sample_id",
   biospecimen_collection_id::text as "biospecimen_collection_id",
   parent_sample_id::text as "parent_sample_id",
-  sample_type::text as "sample_type",
+  {{ concept_if_valid('sample_type') }}::text as "sample_type",
   subject_id::text as "subject_id",
   availability_status::text as "availability_status",
   quantity_number::text as "quantity_number",
