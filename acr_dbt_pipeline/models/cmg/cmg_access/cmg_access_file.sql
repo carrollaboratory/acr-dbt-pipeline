@@ -6,7 +6,7 @@ select
   data_category::text as "data_category",
   data_type::text as "data_type",
   format::text as "format",
-  size::integer as "size",
+  try_cast(size as integer) as "size",
   internal_uri::text as "internal_uri",
   release_uri::text as "release_uri",
   drs_uri::text as "drs_uri",
