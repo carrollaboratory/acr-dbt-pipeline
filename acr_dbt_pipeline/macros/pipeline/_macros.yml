@@ -6,6 +6,8 @@ macros:
       Originally sourced from dbt_pipeline_utils (schema_name_from_path),
       copied locally. dbt schema naming override: <target.schema>_<model
       folders minus the layer folder>, e.g. models/cmg/int/x.sql -> main_cmg.
+      pipeline_schema overrides model and seed schemas; access_schema overrides
+      it for CMG access models.
       Used automatically by dbt; not called directly in model SQL.
 
   - name: generate_md5_global_id

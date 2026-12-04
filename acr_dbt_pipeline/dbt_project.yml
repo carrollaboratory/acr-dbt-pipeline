@@ -25,24 +25,24 @@ vars:
   # dbt run --vars '{"enabled_srcs": ["cmg_yale_hmb", "cmg_uwash_hmb"]}'
   enabled_srcs:
     - cmg_yale_gru
-    - cmg_yale_hmb
-    - cmg_yale_hmb_gso
-    - cmg_yale_hmb_irb
-    - cmg_yale_ds_mc
-    - cmg_yale_ds_rd
-    - cmg_yale_ds_rared
-    - cmg_yale_ds_bpeakd
-    - cmg_yale_ds_thal_irb
+    # - cmg_yale_hmb
+    # - cmg_yale_hmb_gso
+    # - cmg_yale_hmb_irb
+    # - cmg_yale_ds_mc
+    # - cmg_yale_ds_rd
+    # - cmg_yale_ds_rared
+    # - cmg_yale_ds_bpeakd
+    # - cmg_yale_ds_thal_irb
     - cmg_uwash_gru
-    - cmg_uwash_gru_irb
-    - cmg_uwash_hmb
-    - cmg_uwash_hmb_irb
-    - cmg_uwash_ds_ep
-    - cmg_uwash_ds_hfa
-    - cmg_uwash_ds_bdis
-    - cmg_uwash_ds_nbia
-    - cmg_uwash_ds_chdef
-    - cmg_uwash_ds_bav_irb_pub_rd
+    # - cmg_uwash_gru_irb
+    # - cmg_uwash_hmb
+    # - cmg_uwash_hmb_irb
+    # - cmg_uwash_ds_ep
+    # - cmg_uwash_ds_hfa
+    # - cmg_uwash_ds_bdis
+    # - cmg_uwash_ds_nbia
+    # - cmg_uwash_ds_chdef
+    # - cmg_uwash_ds_bav_irb_pub_rd
     # - cmg_broad_blood_fleming_wes_ds_bfd_mds
     # - cmg_broad_blood_gazda_wes
     # - cmg_broad_blood_gazda_wgs_ds_bfd_mds
@@ -97,8 +97,11 @@ vars:
   # changing source model names. Example:
   #   site_filters: ["cmg_yale"]
   #   consent_filters: ["ds_rd"]
-  site_filters: ["cmg_yale","cmg_uwash"]
+  site_filters: []
   consent_filters: []
+
+  pipeline_schema: cmg_yale_uwash_gru_dev
+  access_schema: cmg_yale_uwash_gru_cam
 
   # Local directory containing the exported Parquet files.
   tdr_parquet_root: "/home/rstudio/pipelines/data"
