@@ -6,7 +6,7 @@
 }}
 {%- set snapshot = 'cmg_yale_ds_rared' -%}
 {%- set raw_path = tdr_snapshot_path(snapshot, 'subject') -%}
-{%- set rename_map = {'participant_id': 'subject_id'} -%}
+{%- set rename_map = tdr_snapshot_config(snapshot)['column_renames']['subject'] -%}
 with raw as (
   select *
   from read_parquet('{{ raw_path | replace("'", "''") }}')

@@ -23,5 +23,6 @@
     ) -}}
   {%- endif -%}
   {%- set path = tdr_parquet_root(snapshot.get('root', '')) ~ '/' ~ path.lstrip('/') -%}
-  {{- return(path | replace('{table}', table_name)) -}}
+  {%- set export_table = snapshot.get('table_names', {}).get(table_name, table_name) -%}
+  {{- return(path | replace('{table}', export_table)) -}}
 {%- endmacro -%}

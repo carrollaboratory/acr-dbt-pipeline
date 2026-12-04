@@ -1,0 +1,9 @@
+select
+    family_relationship_id::text as "family_relationship_id",
+    family_member_id::text as "family_member_id",
+    coalesce(
+    relation_concept_curie, nullif(trim(cast(relation_source as TEXT)), ''))::text as "relation",
+    subject_id::text as "subject_id",
+    access_policy_id::text as "access_policy_id",
+    study_id::text as "study_id"
+from "acr_dbt_pipeline"."main_cmg"."cmg_int_family_relationships"
