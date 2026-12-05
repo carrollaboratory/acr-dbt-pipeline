@@ -4,7 +4,7 @@
   Builds a src-layer select list straight from the Parquet schema, normalizing
   every column name to lower snake case and applying optional semantic overrides.
 
-  This only normalizes NAMES. Value cleaning happens in the int stage, after
+  Names and types are normalized here. Value cleaning happens in the int stage, after
   cmg_main has unioned the snapshots, so it runs once per table instead of once
   per snapshot.
 
@@ -16,8 +16,7 @@
   lowercase key) and may map it to a semantic name. The override is normalized
   to snake case too, for example {'Participant ID': 'subject_id'}.
 
-  Values pass through untouched, so no varchar round-trip is introduced and the
-  stored Parquet value and type are carried through unchanged.
+  All columns become varchar; list and array values become comma-separated text.
 
   Column order is retained from the Parquet schema. Normalized-name collisions
   fail compilation rather than silently overwriting a column.
@@ -50,9 +49,12 @@
       ) -}}
     {%- endif -%}
     {%- do seen.append(output_name) -%}
+    {%- set source_column = adapter.quote(source_alias) ~ '.' ~ adapter.quote(source_name) -%}
+    {%- if row[1].endswith(']') -%}
+      {%- set source_column = "array_to_string(" ~ source_column ~ ", ',')" -%}
+    {%- endif -%}
     {%- do select_cols.append(
-      adapter.quote(source_alias) ~ '.' ~ adapter.quote(source_name)
-      ~ ' as ' ~ adapter.quote(output_name)
+      'cast(' ~ source_column ~ ' as varchar) as ' ~ adapter.quote(output_name)
     ) -%}
   {%- endfor -%}
   {{- select_cols | join(',\n  ') -}}

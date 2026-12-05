@@ -78,7 +78,7 @@ union all by name
           {%- do source_seen.append(col_name) -%}
           {%- if col_name | lower not in seen -%}
             {%- do seen.append(col_name | lower) -%}
-            {%- do missing_cols.append((col_name, row[1])) -%}
+            {%- do missing_cols.append((col_name, 'varchar')) -%}
           {%- endif -%}
         {%- endfor -%}
       {%- endif -%}

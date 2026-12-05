@@ -18,14 +18,6 @@ left join {{ ref('cmg_int_concept_metadata') }} as permission
 where ad.access_policy_gid is not null
 ),
 
-study_policy_defaults as (
-select *
-from (values
-  ('phs000693', 'GRU', 'DUO:0000042'),
-  ('phs000744', 'GRU', 'DUO:0000042')
-) as defaults(study, consent_group, data_use_permission_duo_code)
-),
-
 missing_study_policies as (
 select
   {{ generate_md5_global_id(prefix='co', descriptor=["defaults.study", "defaults.consent_group"]) }}::text as access_policy_gid,
@@ -38,7 +30,7 @@ select
   null::text as disease_limitation_source_text,
   null::text as mesh_ids,
   null::text[] as mesh_id_list
-from study_policy_defaults as defaults
+from {{ ref('study_policy_defaults') }} as defaults
 left join {{ ref('cmg_int_concept_metadata') }} as permission
   on permission.source_concept = defaults.data_use_permission_duo_code
 where not exists (

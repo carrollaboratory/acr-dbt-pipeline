@@ -10,10 +10,10 @@ dataset as (
 select
   ad.source_snapshot_id::text as source_snapshot_id,
   ad.source_snapshot::text as source_snapshot,
-  array_to_string(ad.registered_identifier, ',')::text as registered_identifier,
+  ad.registered_identifier::text as registered_identifier,
   coalesce(
-    nullif(regexp_extract(array_to_string(ad.registered_identifier, ','), '(phs[0-9]+)', 1), ''),
-    array_to_string(ad.registered_identifier, ',')
+    nullif(regexp_extract(ad.registered_identifier, '(phs[0-9]+)', 1), ''),
+    ad.registered_identifier
   )::text as study,
   sup.consent_group::text as consent_group,
   ad.dataset_id::text as dataset_id,

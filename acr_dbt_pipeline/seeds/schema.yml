@@ -1,6 +1,31 @@
 version: 2
 
 seeds:
+  - name: study_policy_defaults
+    description: Study access policies for builds without matching datasets.
+    config:
+      column_types:
+        study: varchar
+        consent_group: varchar
+        data_use_permission_duo_code: varchar
+    columns:
+      - name: study
+        tests:
+          - not_null
+      - name: consent_group
+        tests:
+          - not_null
+      - name: data_use_permission_duo_code
+        tests:
+          - not_null
+          - curie_format
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - study
+              - consent_group
+
   - name: model_enums
     description: >-
       Required LinkML enumeration export from the ACR model release.
