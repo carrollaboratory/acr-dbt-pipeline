@@ -10,3 +10,4 @@ select
   access_policy_id::text as "access_policy_id",
   study_id::text as "study_id"
 from {{ ref('cmg_stb_sample') }}
+where subject_id is not null
