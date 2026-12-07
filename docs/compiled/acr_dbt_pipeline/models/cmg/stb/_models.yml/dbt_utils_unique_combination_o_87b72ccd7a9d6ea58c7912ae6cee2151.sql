@@ -8,7 +8,7 @@ with validation_errors as (
 
     select
         "DOI_do_id", "external_id"
-    from "acr_dbt_pipeline"."main_cmg"."cmg_stb_doi_external_id"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_doi_external_id"
     group by "DOI_do_id", "external_id"
     having count(*) > 1
 

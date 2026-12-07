@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."aliquot__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_cam"."aliquot__dbt_tmp"
   
     
     as (
@@ -16,7 +16,7 @@
   concentration_unit::text as "concentration_unit",
   access_policy_id::text as "access_policy_id",
   study_id::text as "study_id"
-from "acr_dbt_pipeline"."main_cmg"."cmg_stb_aliquot"
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_aliquot"
     );
     
   

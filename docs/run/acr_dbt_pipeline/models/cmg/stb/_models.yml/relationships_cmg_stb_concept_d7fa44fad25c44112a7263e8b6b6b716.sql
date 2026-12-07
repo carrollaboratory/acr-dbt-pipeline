@@ -13,13 +13,13 @@
 
 with child as (
     select "vocabulary_prefix" as from_field
-    from "acr_dbt_pipeline"."main_cmg"."cmg_stb_concept"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_concept"
     where "vocabulary_prefix" is not null
 ),
 
 parent as (
     select "vocabulary_prefix" as to_field
-    from "acr_dbt_pipeline"."main_cmg"."cmg_stb_vocabulary"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_vocabulary"
 )
 
 select

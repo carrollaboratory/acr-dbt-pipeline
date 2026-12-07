@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."subjectassertion__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_cam"."subjectassertion__dbt_tmp"
   
     
     as (
@@ -22,7 +22,8 @@
   value_unit_source::text as "value_unit_source",
   access_policy_id::text as "access_policy_id",
   study_id::text as "study_id"
-from "acr_dbt_pipeline"."main_cmg"."cmg_stb_subjectassertion"
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_subjectassertion"
+where assertion_id in (select subjectassertion_assertion_id from "acr_dbt_pipeline"."cmg_yale_hmb_gso_cam"."subjectassertion_concept")
     );
     
   

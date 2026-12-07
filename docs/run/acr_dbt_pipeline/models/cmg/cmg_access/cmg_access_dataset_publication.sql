@@ -2,14 +2,16 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."dataset_publication__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_cam"."dataset_publication__dbt_tmp"
   
     
     as (
-      select
-  dataset_dataset_id::text as "dataset_dataset_id",
-  publication_id::text as "publication_id" -- CAMv0.2.2 dtype: integer
-from "acr_dbt_pipeline"."main_cmg"."cmg_stb_dataset_publication"
+      -- 12/2026: empty on purpose. The CAM needs more rework (integer ids on Investigator,
+-- Publication and HashDigest), so the STB data is not passed to the access stage yet.
+select
+  null::text as "dataset_dataset_id",
+  null::integer as "publication_id"
+where 1 = 0
     );
     
   

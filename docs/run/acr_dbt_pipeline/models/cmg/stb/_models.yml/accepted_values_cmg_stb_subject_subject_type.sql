@@ -17,7 +17,7 @@ with all_values as (
         subject_type as value_field,
         count(*) as n_records
 
-    from "acr_dbt_pipeline"."main_cmg"."cmg_stb_subject"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_subject"
     group by subject_type
 
 )

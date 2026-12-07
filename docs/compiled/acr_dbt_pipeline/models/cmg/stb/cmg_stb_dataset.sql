@@ -7,5 +7,5 @@ select distinct
     cast(null as text) as "data_collection_end",
     access_policy_gid::text as "access_policy_id",
     study_gid::text as "study_id"
-from "acr_dbt_pipeline"."main_cmg"."cmg_int_anvil_dataset"
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_anvil_dataset"
 where source_snapshot_id is not null

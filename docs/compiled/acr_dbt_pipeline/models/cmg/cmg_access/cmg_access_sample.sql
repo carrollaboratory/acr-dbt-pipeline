@@ -2,11 +2,11 @@ select
   sample_id::text as "sample_id",
   biospecimen_collection_id::text as "biospecimen_collection_id",
   parent_sample_id::text as "parent_sample_id",
-  sample_type::text as "sample_type",
+  case when sample_type in (select concept_curie from "acr_dbt_pipeline"."cmg_yale_hmb_gso_cam"."concept") then sample_type end::text as "sample_type",
   subject_id::text as "subject_id",
   availability_status::text as "availability_status",
   quantity_number::text as "quantity_number",
   quantity_unit::text as "quantity_unit",
   access_policy_id::text as "access_policy_id",
   study_id::text as "study_id"
-from "acr_dbt_pipeline"."main_cmg"."cmg_stb_sample"
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_sample"

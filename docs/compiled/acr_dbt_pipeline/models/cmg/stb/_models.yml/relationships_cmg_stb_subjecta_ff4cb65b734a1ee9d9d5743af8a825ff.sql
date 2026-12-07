@@ -4,13 +4,13 @@
 
 with child as (
     select "value_unit" as from_field
-    from "acr_dbt_pipeline"."main_cmg"."cmg_stb_subjectassertion"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_subjectassertion"
     where "value_unit" is not null
 ),
 
 parent as (
     select "concept_curie" as to_field
-    from "acr_dbt_pipeline"."main_cmg"."cmg_stb_concept"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_concept"
 )
 
 select

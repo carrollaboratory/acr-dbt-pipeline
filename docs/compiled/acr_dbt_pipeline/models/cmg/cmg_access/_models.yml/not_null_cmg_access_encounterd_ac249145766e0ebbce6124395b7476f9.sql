@@ -1,0 +1,11 @@
+
+    
+    
+
+
+
+select activity_definition_id_activity_definition_id
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_cam"."encounterdefinition_activity_definition_id"
+where activity_definition_id_activity_definition_id is null
+
+

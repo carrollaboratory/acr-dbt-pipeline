@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."study__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_cam"."study__dbt_tmp"
   
     
     as (
@@ -18,7 +18,7 @@
   do_id::text as "do_id",
   access_policy_id::text as "access_policy_id",
   study_id::text as "study_id"
-from "acr_dbt_pipeline"."main_cmg"."cmg_stb_study"
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_study"
     );
     
   

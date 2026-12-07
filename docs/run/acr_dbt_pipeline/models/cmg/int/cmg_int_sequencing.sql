@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."cmg_int_sequencing__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_sequencing__dbt_tmp"
   
     
     as (
@@ -20,12 +20,12 @@ select
   seq."sample_id",
   seq."seq_filename",
   seq."sequencing_assay",
-  seq."capture_region_bed_file",
-  seq."exome_capture_platform",
   seq."ingest_provenance",
   seq."sequencing_id_fileref",
   seq."source_snapshot",
   seq."source_snapshot_id",
+  seq."capture_region_bed_file",
+  seq."exome_capture_platform",
   seq."file_id",
   sa."sample_gid",
   sa."sample_id_descriptor",
@@ -34,15 +34,16 @@ select
   sa."subject_id_descriptor",
   sa."person_gid",
   sa."person_id_descriptor",
-  sa."study_gid",
-  sa."study_id_descriptor",
-  sa."access_policy_gid",
-  sa."access_policy_descriptor",
-  sa."consent_group",
   sa."sequencing_center",
-  'ay' || '-' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(seq.sequencing_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(sa.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text as assay_gid,
-  'sequencing_id|consent_group:ay-[' || coalesce(nullif(replace(regexp_replace(trim(cast(seq.sequencing_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(sa.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || ']'::text as assay_id_descriptor
-from "acr_dbt_pipeline"."main_cmg"."cmg_main_sequencing" seq
+  ad."study",
+  ad."study_gid",
+  ad."study_id_descriptor",
+  ad."access_policy_gid",
+  ad."access_policy_descriptor",
+  ad."consent_group",
+  'ay' || '-' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(seq.sequencing_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(ad.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text as assay_gid,
+  'sequencing_id|consent_group:ay-[' || coalesce(nullif(replace(regexp_replace(trim(cast(seq.sequencing_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(ad.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || ']'::text as assay_id_descriptor
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_sequencing" seq
 left join (
 select distinct
   sample_id,
@@ -54,14 +55,11 @@ select distinct
   subject_id_descriptor,
   person_gid,
   person_id_descriptor,
-  study_gid,
-  study_id_descriptor,
-  access_policy_gid,
-  access_policy_descriptor,
-  consent_group,
   sequencing_center
-from "acr_dbt_pipeline"."main_cmg"."cmg_int_sample" ) sa
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_sample" ) sa
 using (sample_id, source_snapshot_id)
+left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_anvil_dataset" ad
+  on seq.source_snapshot_id = ad.source_snapshot_id
 ),
 analyte_type_mappings as (
   select
@@ -73,9 +71,9 @@ analyte_type_mappings as (
     vocabulary_prefix as analyte_type_vocabulary_prefix,
     fhir_system as analyte_type_fhir_system,
     concept_uri_or_curie as analyte_type_concept_uri_or_curie
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_mapdragon_annotations"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mapdragon_annotations"
   where source_system in (
-    'https://anvilproject.org//seq.sequencing_id','https://anvilproject.org//seq.sequencing_id'
+    'https://anvilproject.org//analyte_type'
   )
 ),
 
@@ -89,9 +87,9 @@ sequencing_assay_mappings as (
     vocabulary_prefix as sequencing_assay_vocabulary_prefix,
     fhir_system as sequencing_assay_fhir_system,
     concept_uri_or_curie as sequencing_assay_concept_uri_or_curie
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_mapdragon_annotations"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mapdragon_annotations"
   where source_system in (
-    'https://anvilproject.org//sequencing_id','https://anvilproject.org//sequencing_id'
+    'https://anvilproject.org//sequencing_assay'
   )
 ),
 
@@ -105,9 +103,9 @@ functional_equivalence_standard_mappings as (
     vocabulary_prefix as functional_equivalence_standard_vocabulary_prefix,
     fhir_system as functional_equivalence_standard_fhir_system,
     concept_uri_or_curie as functional_equivalence_standard_concept_uri_or_curie
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_mapdragon_annotations"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mapdragon_annotations"
   where source_system in (
-    'https://anvilproject.org//seq.sequencing_id','https://anvilproject.org//seq.sequencing_id'
+    'https://anvilproject.org//functional_equivalence_standard'
   )
 )
 

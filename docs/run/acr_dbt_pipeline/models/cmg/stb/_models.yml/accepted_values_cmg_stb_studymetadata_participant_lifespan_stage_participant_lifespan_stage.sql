@@ -17,7 +17,7 @@ with all_values as (
         participant_lifespan_stage as value_field,
         count(*) as n_records
 
-    from "acr_dbt_pipeline"."main_cmg"."cmg_stb_studymetadata_participant_lifespan_stage"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_studymetadata_participant_lifespan_stage"
     group by participant_lifespan_stage
 
 )

@@ -14,7 +14,7 @@
 
 
 select source_snapshot
-from "acr_dbt_pipeline"."main_cmg"."cmg_yale_src_ds_mc_workspace_attributes"
+from "acr_dbt_pipeline"."cmg_yale_ds_mc_dev"."cmg_yale_src_ds_mc_workspace_attributes"
 where source_snapshot is null
 
 

@@ -1,6 +1,6 @@
 select distinct
     file_gid::text as "file_id",
-    cast(null as text) as "file_content_access_policy_id",
+    access_policy_gid::text as "file_content_access_policy_id",
     name::text as "filename",
     full_extension::text as "file_extension",
     cast(null as text) as "data_category",
@@ -14,5 +14,5 @@ select distinct
     cast(null as text) as "availability",
     access_policy_gid::text as "access_policy_id",
     study_gid::text as "study_id"
-from "acr_dbt_pipeline"."main_cmg"."cmg_int_file_inventory"
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_file_inventory"
 where file_id is not null

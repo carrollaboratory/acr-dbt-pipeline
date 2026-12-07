@@ -1,7 +1,7 @@
 
 
 select storage_method as value_to_check
-from "acr_dbt_pipeline"."main_cmg"."cmg_stb_sample_storage_method"
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_sample_storage_method"
 where storage_method is not null
   and not 
     regexp_matches(cast(storage_method as TEXT), '^([a-z][a-z0-9+.-]*://[^\s/][^\s]*|urn:[^\s]+)$')

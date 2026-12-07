@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."cmg_int_study_funding_source__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_study_funding_source__dbt_tmp"
   
     
     as (
@@ -11,7 +11,7 @@
   fs.study::text as study_source,
   fs.funding_source::text as funding_source
 from read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - funding_source 20261201.csv') as fs
-left join "acr_dbt_pipeline"."main_cmg"."cmg_int_study" as st
+left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_study" as st
   on trim(fs.study) = st.study
     );
     

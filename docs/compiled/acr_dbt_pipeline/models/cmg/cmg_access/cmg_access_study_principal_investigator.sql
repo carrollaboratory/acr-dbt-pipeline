@@ -1,4 +1,6 @@
+-- 12/2026: empty on purpose. The CAM needs more rework (integer ids on Investigator,
+-- Publication and HashDigest), so the STB data is not passed to the access stage yet.
 select
-  study_study_id::text as "study_study_id",
-  principal_investigator_id::text as "principal_investigator_id" -- CAMv0.2.2 dtype: integer
-from "acr_dbt_pipeline"."main_cmg"."cmg_stb_study_principal_investigator"
+  null::text as "study_study_id",
+  null::integer as "principal_investigator_id"
+where 1 = 0

@@ -39,7 +39,7 @@ with counts as (
     count(distinct md5(cast(coalesce(cast("sex" as TEXT), '_dbt_utils_surrogate_key_null_') || '-' || coalesce(cast("maternal_id" as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT))) as n_6_7,
     count(distinct md5(cast(coalesce(cast("sex" as TEXT), '_dbt_utils_surrogate_key_null_') || '-' || coalesce(cast("paternal_id" as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT))) as n_6_8,
     count(distinct md5(cast(coalesce(cast("maternal_id" as TEXT), '_dbt_utils_surrogate_key_null_') || '-' || coalesce(cast("paternal_id" as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT))) as n_7_8
-  from "acr_dbt_pipeline"."main_cmg"."cmg_main_subject"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_subject"
 ),
 pairs as (
   select

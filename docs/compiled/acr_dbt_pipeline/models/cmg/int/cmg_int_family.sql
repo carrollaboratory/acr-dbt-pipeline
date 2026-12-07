@@ -2,7 +2,6 @@ with base as (
 select
   f."datarepo_row_id",
   f."family_id",
-  f."consanguinity",
   f."ingest_provenance",
   f."source_snapshot",
   f."source_snapshot_id",
@@ -10,6 +9,7 @@ select
   f."pedigree_detail",
   f."pedigree_image",
   f."consanguinity_detail",
+  case when lower(trim(f.consanguinity)) = 'unknown' then null else f.consanguinity end as consanguinity,
   ad."registered_identifier",
   ad."study",
   ad."consent_group",
@@ -20,8 +20,8 @@ select
   ad."snapshot_url",
   'fy' || '-' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(family_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text  as family_gid,
   'family_id:fy-[' || coalesce(nullif(replace(regexp_replace(trim(cast(family_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || ']'::text as family_id_descriptor
-from "acr_dbt_pipeline"."main_cmg"."cmg_main_family" f
-left join "acr_dbt_pipeline"."main_cmg"."cmg_int_anvil_dataset" ad
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_family" f
+left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_anvil_dataset" ad
 using(source_snapshot_id)
 ),
 
@@ -42,7 +42,7 @@ consanguinity_mappings as (
     
     concept_uri_or_curie as consanguinity_concept_uri_or_curie
     
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_mapdragon_annotations"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mapdragon_annotations"
   where source_system = 'https://anvilproject.org//consanguinity'
 ),
 
@@ -63,7 +63,7 @@ family_history_mappings as (
     
     concept_uri_or_curie as family_history_concept_uri_or_curie
     
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_mapdragon_annotations"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mapdragon_annotations"
   where source_system = 'https://anvilproject.org//family_history'
 )
 
@@ -103,7 +103,7 @@ select -- join the annotations
   from base
   
   left join consanguinity_mappings
-  on consanguinity_mappings.consanguinity = coalesce(base.consanguinity, 'NA NULL')
+  using (consanguinity)
   
   left join family_history_mappings
   using (family_history)

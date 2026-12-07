@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."cmg_int_sample__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_sample__dbt_tmp"
   
     
     as (
@@ -12,26 +12,29 @@ select
   sa."sample_id",
   sa."crai",
   sa."cram",
+  sa."subject_id",
   sa."sample_source",
   sa."ingest_provenance",
   sa."source_snapshot",
   sa."source_snapshot_id",
-  sa."subject_id",
+  sa."participant_id",
+  sa."participant_id_2",
   sa."bam",
   s."subject_gid",
   s."subject_id_descriptor",
   s."person_gid",
   s."person_id_descriptor",
-  s."study_gid",
-  s."study_id_descriptor",
-  s."access_policy_gid",
-  s."access_policy_descriptor",
-  s."consent_group",
+  ad."study",
+  ad."study_gid",
+  ad."study_id_descriptor",
+  ad."access_policy_gid",
+  ad."access_policy_descriptor",
+  ad."consent_group",
   -- most snapshots record sequencing_center on sample; uwash_ds_bdis records it on subject
   coalesce(sa."sequencing_center", s."subject_sequencing_center") as sequencing_center,
-  'sa' || '-' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(sa.subject_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(sa.sample_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(s.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text as sample_gid,
-  'subject_id|sample_id|consent_group:sa-[' || coalesce(nullif(replace(regexp_replace(trim(cast(sa.subject_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(sa.sample_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(s.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || ']'::text as sample_id_descriptor
-from "acr_dbt_pipeline"."main_cmg"."cmg_main_sample" sa
+  'sa' || '-' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(sa.subject_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(sa.sample_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(ad.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text as sample_gid,
+  'subject_id|sample_id|consent_group:sa-[' || coalesce(nullif(replace(regexp_replace(trim(cast(sa.subject_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(sa.sample_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(ad.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || ']'::text as sample_id_descriptor
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_sample" sa
 left join (
 select distinct
   subject_id,
@@ -40,14 +43,11 @@ select distinct
   subject_id_descriptor,
   person_gid,
   person_id_descriptor,
-  study_gid,
-  study_id_descriptor,
-  access_policy_gid,
-  access_policy_descriptor,
-  consent_group,
   sequencing_center as subject_sequencing_center
-from "acr_dbt_pipeline"."main_cmg"."cmg_int_subject" ) s
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_subject" ) s
 using (subject_id, source_snapshot_id)
+left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_anvil_dataset" ad
+  on sa.source_snapshot_id = ad.source_snapshot_id
 ),
 sample_source_mappings as (
   select 
@@ -59,7 +59,7 @@ sample_source_mappings as (
   concept_definition as sample_source_concept_definition,
   vocabulary_prefix as sample_source_vocabulary_prefix,
   fhir_system as sample_source_fhir_system
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_mapdragon_annotations"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mapdragon_annotations"
   where source_system = 'https://anvilproject.org//sample_source'
   )
   

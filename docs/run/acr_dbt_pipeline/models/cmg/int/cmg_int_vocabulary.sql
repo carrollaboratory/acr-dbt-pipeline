@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."cmg_int_vocabulary__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_vocabulary__dbt_tmp"
   
     
     as (
@@ -41,7 +41,7 @@
         end
     )::text as concept_uri_template
 from read_csv('../../data/src_supplements/term_trawler/vocabulary.csv') as ontology
-full outer join "acr_dbt_pipeline"."main"."vocabulary_details" as details
+full outer join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."vocabulary_details" as details
     on details.prefix = ontology.vocabulary_prefix
     );
     

@@ -4,7 +4,7 @@ with parents as (
     coalesce(
         (
             select distinct nullif(enumeration_code, '')
-            from "acr_dbt_pipeline"."main"."model_enums"
+            from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."model_enums"
             where table_name = 'FamilyRelationship'
               and variable_name = 'relation'
               and enumeration_title = 'isBiologicalMotherOf'
@@ -12,7 +12,7 @@ with parents as (
         error('model_enums has no code for FamilyRelationship.relation: isBiologicalMotherOf')
     )
  as relation_source
-    from "acr_dbt_pipeline"."main_cmg"."cmg_int_subject"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_subject"
     where maternal_id is not null
 
     union
@@ -22,7 +22,7 @@ with parents as (
     coalesce(
         (
             select distinct nullif(enumeration_code, '')
-            from "acr_dbt_pipeline"."main"."model_enums"
+            from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."model_enums"
             where table_name = 'FamilyRelationship'
               and variable_name = 'relation'
               and enumeration_title = 'isBiologicalFatherOf'
@@ -30,7 +30,7 @@ with parents as (
         error('model_enums has no code for FamilyRelationship.relation: isBiologicalFatherOf')
     )
  as relation_source
-    from "acr_dbt_pipeline"."main_cmg"."cmg_int_subject"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_subject"
     where paternal_id is not null
 )
 select distinct
@@ -46,11 +46,11 @@ select distinct
     c.access_policy_gid::text as access_policy_id,
     c.study_gid::text as study_id
 from parents p
-inner join "acr_dbt_pipeline"."main_cmg"."cmg_int_subject" c
+inner join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_subject" c
     on c.subject_id = p.subject_id
     and c.source_snapshot_id = p.source_snapshot_id
-inner join "acr_dbt_pipeline"."main_cmg"."cmg_int_subject" par
+inner join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_subject" par
     on par.subject_id = p.parent_id
     and par.source_snapshot_id = p.source_snapshot_id
-left join "acr_dbt_pipeline"."main_cmg"."cmg_int_concept_metadata" as metadata
+left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_concept_metadata" as metadata
     on metadata.source_concept = p.relation_source

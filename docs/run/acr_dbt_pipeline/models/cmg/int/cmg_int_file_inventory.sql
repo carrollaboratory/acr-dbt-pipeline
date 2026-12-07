@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."cmg_int_file_inventory__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_file_inventory__dbt_tmp"
   
     
     as (
@@ -22,7 +22,7 @@ with sequencing_links as (
     subject_id_descriptor,
     person_gid,
     person_id_descriptor
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_sequencing"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_sequencing"
   where sequencing_id_fileref is not null
   union
   select
@@ -39,7 +39,7 @@ with sequencing_links as (
     subject_id_descriptor,
     person_gid,
     person_id_descriptor
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_sequencing"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_sequencing"
   where seq_filename is not null
 ),
 -- This cte handles cleaning file refs within the sample table.
@@ -59,7 +59,7 @@ sample_links as (
     subject_id_descriptor,
     person_gid,
     person_id_descriptor
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_sample"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_sample"
   where cram is not null
   union
   select
@@ -76,7 +76,7 @@ sample_links as (
     subject_id_descriptor,
     person_gid,
     person_id_descriptor
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_sample"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_sample"
   where crai is not null
   union
   select
@@ -93,7 +93,7 @@ sample_links as (
     subject_id_descriptor,
     person_gid,
     person_id_descriptor
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_sample"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_sample"
   where bam is not null
 ),
 -- Prefer sequencing links because they also identify the assay. Use a sample
@@ -139,6 +139,7 @@ select
   l."subject_id_descriptor",
   l."person_gid",
   l."person_id_descriptor",
+  ad."study",
   ad."study_gid",
   ad."study_id_descriptor",
   ad."access_policy_gid",
@@ -146,25 +147,28 @@ select
   ad."consent_group",
   'fi' || '-' || md5(coalesce(nullif(replace(regexp_replace(trim(cast(fi.file_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(ad.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), ''))::text as file_gid,
   'file_id|consent_group:fi-[' || coalesce(nullif(replace(regexp_replace(trim(cast(fi.file_id as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || '|' || coalesce(nullif(replace(regexp_replace(trim(cast(ad.consent_group as text)), '\s+', ' ', 'g'), '|', '/|'), ''), '') || ']'::text as file_id_descriptor
-from "acr_dbt_pipeline"."main_cmg"."cmg_main_file_inventory" fi
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_file_inventory" fi
 left join links l
   on l.source_snapshot_id = fi.source_snapshot_id
   and l.file_ref = cast(fi.file_ref as varchar)
 left join (
 select
   source_snapshot_id,
+  study,
   study_gid,
   study_id_descriptor,
   access_policy_gid,
   access_policy_descriptor,
   consent_group
-from "acr_dbt_pipeline"."main_cmg"."cmg_int_anvil_dataset" ) ad
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_anvil_dataset" ) ad
   on ad.source_snapshot_id = fi.source_snapshot_id
 )
 
 select
   base.*
 from base
+where sample_id is not null
+  and subject_gid is not null
     );
     
   

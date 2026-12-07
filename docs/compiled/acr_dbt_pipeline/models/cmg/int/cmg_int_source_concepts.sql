@@ -128,7 +128,7 @@ raw_1_1 as (
             []::text[]
         ) as source_datasets
         
-    from "acr_dbt_pipeline"."main_cmg"."cmg_main_subject"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_subject"
     group by 1, 2
 ),
 split_1_1 as (
@@ -168,7 +168,7 @@ raw_1_2 as (
             []::text[]
         ) as source_datasets
         
-    from "acr_dbt_pipeline"."main_cmg"."cmg_main_subject"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_subject"
     group by 1, 2
 ),
 split_1_2 as (
@@ -208,7 +208,7 @@ raw_1_3 as (
             []::text[]
         ) as source_datasets
         
-    from "acr_dbt_pipeline"."main_cmg"."cmg_main_subject"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_subject"
     group by 1, 2
 ),
 split_1_3 as (
@@ -476,5 +476,5 @@ select
     inventory.*,
     metadata.* exclude (source_concept)
 from source_inventory as inventory
-left join "acr_dbt_pipeline"."main_cmg"."cmg_int_concept_metadata" as metadata
+left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_concept_metadata" as metadata
     on metadata.source_concept = inventory.normalized_concept

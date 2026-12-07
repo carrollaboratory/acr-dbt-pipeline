@@ -8,7 +8,7 @@ with all_values as (
         relation as value_field,
         count(*) as n_records
 
-    from "acr_dbt_pipeline"."main_cmg"."cmg_stb_familyrelationship"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_familyrelationship"
     group by relation
 
 )

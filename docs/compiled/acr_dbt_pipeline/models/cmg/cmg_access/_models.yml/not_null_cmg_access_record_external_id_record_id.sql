@@ -1,0 +1,11 @@
+
+    
+    
+
+
+
+select record_id
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_cam"."record_external_id"
+where record_id is null
+
+

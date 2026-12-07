@@ -13,13 +13,13 @@
 
 with child as (
     select "quantity_unit" as from_field
-    from "acr_dbt_pipeline"."main_cmg"."cmg_stb_aliquot"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_aliquot"
     where "quantity_unit" is not null
 ),
 
 parent as (
     select "concept_curie" as to_field
-    from "acr_dbt_pipeline"."main_cmg"."cmg_stb_concept"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_concept"
 )
 
 select

@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."synonym__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_cam"."synonym__dbt_tmp"
   
     
     as (
@@ -12,7 +12,7 @@
   display::text as "display",
   display_type::text as "display_type",
   language::text as "language"
-from "acr_dbt_pipeline"."main_cmg"."cmg_stb_synonym"
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_synonym"
     );
     
   

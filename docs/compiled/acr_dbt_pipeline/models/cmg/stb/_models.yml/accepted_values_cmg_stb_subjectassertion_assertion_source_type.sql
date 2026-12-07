@@ -8,7 +8,7 @@ with all_values as (
         assertion_source_type as value_field,
         count(*) as n_records
 
-    from "acr_dbt_pipeline"."main_cmg"."cmg_stb_subjectassertion"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_subjectassertion"
     group by assertion_source_type
 
 )

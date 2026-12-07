@@ -9,7 +9,7 @@ select distinct
         else coalesce(
             (
                 select max(p.prefix)
-                from "acr_dbt_pipeline"."main"."vocabulary_details" as p
+                from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."vocabulary_details" as p
                 where lower(p.prefix) = lower(case when nullif(trim(cast(study as TEXT)), '') like '%:%' then trim(split_part(nullif(trim(cast(study as TEXT)), ''), ':', 1)) else 'dbgap' end)
                    or lower(p.synonym) = lower(case when nullif(trim(cast(study as TEXT)), '') like '%:%' then trim(split_part(nullif(trim(cast(study as TEXT)), ''), ':', 1)) else 'dbgap' end)
             ),
@@ -24,4 +24,4 @@ select distinct
     disease_limitation_concept::text as "disease_limitation_concept",
     cast(null as text) as "access_description",
     cast(null as text) as "website"
-from "acr_dbt_pipeline"."main_cmg"."cmg_int_access_policy"
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_access_policy"

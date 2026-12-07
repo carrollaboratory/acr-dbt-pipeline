@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."cmg_yale_src_ds_thal_irb_sample__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_ds_thal_irb_dev"."cmg_yale_src_ds_thal_irb_sample__dbt_tmp"
   
     
     as (
@@ -11,12 +11,12 @@
   from read_parquet('/home/rstudio/pipelines/data/yale/ANVIL_CMG_Yale_DS_THAL_IRB_20240113_ANV5_202410011814/sample-*.parquet')
 )
 select
-  "raw"."datarepo_row_id" as "datarepo_row_id",
-  "raw"."sample_id" as "sample_id",
-  "raw"."sample_source" as "sample_source",
-  "raw"."sequencing_center" as "sequencing_center",
-  "raw"."subject_id" as "subject_id",
-  "raw"."ingest_provenance" as "ingest_provenance",
+  cast("raw"."datarepo_row_id" as varchar) as "datarepo_row_id",
+  cast("raw"."sample_id" as varchar) as "sample_id",
+  cast("raw"."sample_source" as varchar) as "sample_source",
+  cast("raw"."sequencing_center" as varchar) as "sequencing_center",
+  cast("raw"."subject_id" as varchar) as "subject_id",
+  cast("raw"."ingest_provenance" as varchar) as "ingest_provenance",
   cast('cmg_yale_ds_thal_irb' as varchar) as source_snapshot,
   cast('c68d1d19-aac9-4042-ab62-5f40837fe10d' as varchar) as source_snapshot_id
 from raw

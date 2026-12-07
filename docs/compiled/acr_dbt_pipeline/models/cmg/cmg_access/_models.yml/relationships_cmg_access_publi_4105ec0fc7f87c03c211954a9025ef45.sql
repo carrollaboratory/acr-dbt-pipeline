@@ -1,0 +1,25 @@
+
+    
+    
+
+with child as (
+    select study_id as from_field
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_cam"."publication"
+    where study_id is not null
+),
+
+parent as (
+    select study_id as to_field
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_cam"."study"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+

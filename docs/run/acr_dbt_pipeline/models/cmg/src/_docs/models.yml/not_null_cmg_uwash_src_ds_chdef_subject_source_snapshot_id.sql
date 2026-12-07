@@ -14,7 +14,7 @@
 
 
 select source_snapshot_id
-from "acr_dbt_pipeline"."main_cmg"."cmg_uwash_src_ds_chdef_subject"
+from "acr_dbt_pipeline"."cmg_uwash_ds_chdef_dev"."cmg_uwash_src_ds_chdef_subject"
 where source_snapshot_id is null
 
 

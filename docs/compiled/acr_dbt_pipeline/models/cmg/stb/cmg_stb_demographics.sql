@@ -12,5 +12,5 @@ select distinct
     cast(null as integer) as "age_at_first_engagement",
     access_policy_gid::text as "access_policy_id",
     study_gid::text as "study_id"
-from "acr_dbt_pipeline"."main_cmg"."cmg_int_subject"
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_subject"
 where subject_id is not null

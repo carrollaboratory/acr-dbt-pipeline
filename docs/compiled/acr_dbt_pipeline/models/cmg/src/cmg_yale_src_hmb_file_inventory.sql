@@ -3,18 +3,18 @@ with raw as (
   from read_parquet('/home/rstudio/pipelines/data/yale/ANVIL_CMG_Yale_HMB_20221020_ANV5_202410011825/file_inventory-*.parquet')
 )
 select
-  "raw"."datarepo_row_id" as "datarepo_row_id",
-  "raw"."file_id" as "file_id",
-  "raw"."name" as "name",
-  "raw"."path" as "path",
-  "raw"."uri" as "uri",
-  "raw"."content_type" as "content_type",
-  "raw"."full_extension" as "full_extension",
-  "raw"."size_in_bytes" as "size_in_bytes",
-  "raw"."crc32c" as "crc32c",
-  "raw"."md5_hash" as "md5_hash",
-  "raw"."file_ref" as "file_ref",
-  "raw"."ingest_provenance" as "ingest_provenance",
+  cast("raw"."datarepo_row_id" as varchar) as "datarepo_row_id",
+  cast("raw"."file_id" as varchar) as "file_id",
+  cast("raw"."name" as varchar) as "name",
+  cast("raw"."path" as varchar) as "path",
+  cast("raw"."uri" as varchar) as "uri",
+  cast("raw"."content_type" as varchar) as "content_type",
+  cast("raw"."full_extension" as varchar) as "full_extension",
+  cast("raw"."size_in_bytes" as varchar) as "size_in_bytes",
+  cast("raw"."crc32c" as varchar) as "crc32c",
+  cast("raw"."md5_hash" as varchar) as "md5_hash",
+  cast("raw"."file_ref" as varchar) as "file_ref",
+  cast("raw"."ingest_provenance" as varchar) as "ingest_provenance",
   cast('cmg_yale_hmb' as varchar) as source_snapshot,
   cast('55d26ed5-f046-414f-8c8b-bdc941fa58aa' as varchar) as source_snapshot_id
 from raw

@@ -3,16 +3,16 @@ with raw as (
   from read_parquet('/home/rstudio/pipelines/data/yale/ANVIL_CMG_Yale_GRU_20221020_ANV5_202507091800/anvil_dataset-*.parquet')
 )
 select
-  "raw"."datarepo_row_id" as "datarepo_row_id",
-  "raw"."dataset_id" as "dataset_id",
-  "raw"."consent_group" as "consent_group",
-  "raw"."data_use_permission" as "data_use_permission",
-  "raw"."owner" as "owner",
-  "raw"."principal_investigator" as "principal_investigator",
-  "raw"."registered_identifier" as "registered_identifier",
-  "raw"."title" as "title",
-  "raw"."data_modality" as "data_modality",
-  "raw"."source_datarepo_row_ids" as "source_datarepo_row_ids",
+  cast("raw"."datarepo_row_id" as varchar) as "datarepo_row_id",
+  cast("raw"."dataset_id" as varchar) as "dataset_id",
+  cast(array_to_string("raw"."consent_group", ',') as varchar) as "consent_group",
+  cast(array_to_string("raw"."data_use_permission", ',') as varchar) as "data_use_permission",
+  cast(array_to_string("raw"."owner", ',') as varchar) as "owner",
+  cast(array_to_string("raw"."principal_investigator", ',') as varchar) as "principal_investigator",
+  cast(array_to_string("raw"."registered_identifier", ',') as varchar) as "registered_identifier",
+  cast("raw"."title" as varchar) as "title",
+  cast(array_to_string("raw"."data_modality", ',') as varchar) as "data_modality",
+  cast(array_to_string("raw"."source_datarepo_row_ids", ',') as varchar) as "source_datarepo_row_ids",
   cast('cmg_yale_gru' as varchar) as source_snapshot,
   cast('d3caa579-e6f0-458e-859b-008d89af0b48' as varchar) as source_snapshot_id
 from raw

@@ -5,7 +5,7 @@ with pairs as (
     "source_snapshot",
     cast("subject_id" as varchar) as value_a,
     cast("family_id" as varchar) as value_b
-  from "acr_dbt_pipeline"."main_cmg"."cmg_main_subject"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_subject"
 )
 select
   "source_snapshot",

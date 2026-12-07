@@ -14,7 +14,7 @@
 
 
 select source_snapshot
-from "acr_dbt_pipeline"."main_cmg"."cmg_yale_src_gru_anvil_dataset"
+from "acr_dbt_pipeline"."cmg_yale_uwash_gru_dev"."cmg_yale_src_gru_anvil_dataset"
 where source_snapshot is null
 
 

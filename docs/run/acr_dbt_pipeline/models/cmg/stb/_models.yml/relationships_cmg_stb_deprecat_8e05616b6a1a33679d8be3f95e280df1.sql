@@ -13,13 +13,13 @@
 
 with child as (
     select "concept_curie" as from_field
-    from "acr_dbt_pipeline"."main_cmg"."cmg_stb_deprecatedconcept"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_deprecatedconcept"
     where "concept_curie" is not null
 ),
 
 parent as (
     select "concept_curie" as to_field
-    from "acr_dbt_pipeline"."main_cmg"."cmg_stb_concept"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_concept"
 )
 
 select

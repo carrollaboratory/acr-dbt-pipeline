@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."cmg_int_mappings__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mappings__dbt_tmp"
   
     
     as (
@@ -16,8 +16,8 @@
         s.disease_id::text as disease_id,
         s.phenotype_description::text as phenotype_description,
         s.hpo_present::text as hpo_present
-    from "acr_dbt_pipeline"."main_cmg"."cmg_main_subject" s
-    left join "acr_dbt_pipeline"."main_cmg"."cmg_int_anvil_dataset" ad
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_subject" s
+    left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_anvil_dataset" ad
         using (source_snapshot_id)
 ),
 source_values as (
@@ -84,7 +84,7 @@ source_concepts as (
         concept.token_position,
         concept.source_datasets
     from source_values source
-    inner join "acr_dbt_pipeline"."main_cmg"."cmg_int_source_concepts" concept
+    inner join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_source_concepts" concept
         on concept.text_column is not distinct from source.text_column
         and concept.concept_column is not distinct from source.concept_column
         and concept.raw_text is not distinct from source.raw_text
@@ -200,7 +200,7 @@ select
     coalesce(mapping.mapped_code, mapping.normalized_concept) as concept_lookup_source,
     metadata.* exclude (source_concept)
 from mapped_source_concepts as mapping
-left join "acr_dbt_pipeline"."main_cmg"."cmg_int_concept_metadata" as metadata
+left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_concept_metadata" as metadata
     on metadata.source_concept = coalesce(mapping.mapped_code, mapping.normalized_concept)
     );
     

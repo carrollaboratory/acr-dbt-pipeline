@@ -5,7 +5,7 @@
 
 
 select source_snapshot
-from "acr_dbt_pipeline"."main_cmg"."cmg_yale_src_ds_rd_family"
+from "acr_dbt_pipeline"."cmg_yale_ds_rd_dev"."cmg_yale_src_ds_rd_family"
 where source_snapshot is null
 
 

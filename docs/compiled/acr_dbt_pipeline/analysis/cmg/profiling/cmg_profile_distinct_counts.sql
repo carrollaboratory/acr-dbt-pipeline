@@ -6,7 +6,6 @@ select
   count(distinct "affected_status") as "affected_status",
   count(distinct "ancestry") as "ancestry",
   count(distinct "ancestry_detail") as "ancestry_detail",
-  count(distinct "dbgap_study_id") as "dbgap_study_id",
   count(distinct "dbgap_submission") as "dbgap_submission",
   count(distinct "disease_description") as "disease_description",
   count(distinct "disease_id") as "disease_id",
@@ -21,7 +20,7 @@ select
   count(distinct "ingest_provenance") as "ingest_provenance",
   count(distinct "source_snapshot") as "source_snapshot",
   count(distinct "source_snapshot_id") as "source_snapshot_id",
-  count(distinct "sample_id") as "sample_id",
+  count(distinct "dbgap_study_id") as "dbgap_study_id",
   count(distinct "phenotype_description") as "phenotype_description",
   count(distinct "congenital_status") as "congenital_status",
   count(distinct "dbgap_subject_id") as "dbgap_subject_id",
@@ -30,5 +29,6 @@ select
   count(distinct "prior_testing") as "prior_testing",
   count(distinct "age_at_last_observation") as "age_at_last_observation",
   count(distinct "twin_id") as "twin_id",
+  count(distinct "sample_id") as "sample_id",
   count(distinct "sequencing_center") as "sequencing_center"
-from "acr_dbt_pipeline"."main_cmg"."cmg_main_subject"
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_subject"

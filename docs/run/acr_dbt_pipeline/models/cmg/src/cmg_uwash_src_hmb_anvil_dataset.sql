@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."cmg_uwash_src_hmb_anvil_dataset__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_uwash_hmb_dev"."cmg_uwash_src_hmb_anvil_dataset__dbt_tmp"
   
     
     as (
@@ -11,16 +11,16 @@
   from read_parquet('/home/rstudio/pipelines/data/uwash/ANVIL_CMG_UWASH_HMB_20250219_ANV5_202502201916/anvil_dataset-*.parquet')
 )
 select
-  "raw"."datarepo_row_id" as "datarepo_row_id",
-  "raw"."dataset_id" as "dataset_id",
-  "raw"."consent_group" as "consent_group",
-  "raw"."data_use_permission" as "data_use_permission",
-  "raw"."owner" as "owner",
-  "raw"."principal_investigator" as "principal_investigator",
-  "raw"."registered_identifier" as "registered_identifier",
-  "raw"."title" as "title",
-  "raw"."data_modality" as "data_modality",
-  "raw"."source_datarepo_row_ids" as "source_datarepo_row_ids",
+  cast("raw"."datarepo_row_id" as varchar) as "datarepo_row_id",
+  cast("raw"."dataset_id" as varchar) as "dataset_id",
+  cast(array_to_string("raw"."consent_group", ',') as varchar) as "consent_group",
+  cast(array_to_string("raw"."data_use_permission", ',') as varchar) as "data_use_permission",
+  cast(array_to_string("raw"."owner", ',') as varchar) as "owner",
+  cast(array_to_string("raw"."principal_investigator", ',') as varchar) as "principal_investigator",
+  cast(array_to_string("raw"."registered_identifier", ',') as varchar) as "registered_identifier",
+  cast("raw"."title" as varchar) as "title",
+  cast(array_to_string("raw"."data_modality", ',') as varchar) as "data_modality",
+  cast(array_to_string("raw"."source_datarepo_row_ids", ',') as varchar) as "source_datarepo_row_ids",
   cast('cmg_uwash_hmb' as varchar) as source_snapshot,
   cast('1cd2be27-fc8b-4779-9398-d06979ce43c3' as varchar) as source_snapshot_id
 from raw

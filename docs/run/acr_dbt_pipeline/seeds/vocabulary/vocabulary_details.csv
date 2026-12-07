@@ -1,0 +1,11 @@
+
+    
+    
+    truncate table "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."vocabulary_details";
+    -- dbt seed --
+    
+          COPY "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."vocabulary_details" FROM '/home/rstudio/pipelines/acr-dbt-pipeline/acr_dbt_pipeline/seeds/vocabulary/vocabulary_details.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        
+
+;
+  

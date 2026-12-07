@@ -1,6 +1,6 @@
 with model_keys as (
     select distinct enumeration_code::text as concept_curie
-    from "acr_dbt_pipeline"."main"."model_enums"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."model_enums"
 ),
 concept_keys as (
     select
@@ -15,9 +15,9 @@ concept_keys as (
     from read_csv('../../data/src_supplements/term_trawler/curie_harmonization.csv') as harmonization
     left join model_keys as model
         on model.concept_curie = harmonization.curie
-    left join "acr_dbt_pipeline"."main_cmg"."cmg_int_concepts" as canonical
+    left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_concepts" as canonical
         on canonical.concept_curie = harmonization.harmonized_curie
-    left join "acr_dbt_pipeline"."main_cmg"."cmg_int_concepts" as direct
+    left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_concepts" as direct
         on direct.concept_curie = harmonization.curie
 
     union all
@@ -26,7 +26,7 @@ concept_keys as (
         concept.concept_curie::text as source_concept,
         concept.concept_curie::text as harmonized_curie,
         concept.concept_curie::text as concept_lookup_curie
-    from "acr_dbt_pipeline"."main_cmg"."cmg_int_concepts" as concept
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_concepts" as concept
     where not exists (
         select 1
         from read_csv('../../data/src_supplements/term_trawler/curie_harmonization.csv') as harmonization
@@ -52,7 +52,7 @@ select
     vocabulary.version as vocabulary_version,
     vocabulary.vocabulary_source
 from concept_keys as key
-left join "acr_dbt_pipeline"."main_cmg"."cmg_int_concepts" as concept
+left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_concepts" as concept
     on concept.concept_curie = key.concept_lookup_curie
-left join "acr_dbt_pipeline"."main_cmg"."cmg_int_vocabulary" as vocabulary
+left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_vocabulary" as vocabulary
     on vocabulary.vocabulary_prefix = concept.vocabulary_prefix

@@ -1,0 +1,25 @@
+
+    
+    
+
+with child as (
+    select value_unit as from_field
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_cam"."subjectassertion"
+    where value_unit is not null
+),
+
+parent as (
+    select concept_curie as to_field
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_cam"."concept"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+

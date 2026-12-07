@@ -2,14 +2,16 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."file_hash__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_cam"."file_hash__dbt_tmp"
   
     
     as (
-      select
-  file_file_id::text as "file_file_id",
-  hash_id::text as "hash_id" -- CAMv0.2.2 dtype: integer
-from "acr_dbt_pipeline"."main_cmg"."cmg_stb_file_hash"
+      -- 12/2026: empty on purpose. The CAM needs more rework (integer ids on Investigator,
+-- Publication and HashDigest), so the STB data is not passed to the access stage yet.
+select
+  null::text as "file_file_id",
+  null::integer as "hash_id"
+where 1 = 0
     );
     
   

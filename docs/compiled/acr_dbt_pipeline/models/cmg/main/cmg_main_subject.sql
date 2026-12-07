@@ -1,38 +1,16 @@
 
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_yale_src_gru_subject"
+select * from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_yale_src_hmb_gso_subject"
 union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_yale_src_hmb_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_yale_src_hmb_gso_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_yale_src_hmb_irb_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_yale_src_ds_mc_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_yale_src_ds_rd_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_yale_src_ds_rared_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_yale_src_ds_bpeakd_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_yale_src_ds_thal_irb_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_uwash_src_gru_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_uwash_src_gru_irb_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_uwash_src_hmb_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_uwash_src_hmb_irb_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_uwash_src_ds_ep_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_uwash_src_ds_hfa_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_uwash_src_ds_bdis_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_uwash_src_ds_nbia_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_uwash_src_ds_chdef_subject"
-union all by name
-select * from "acr_dbt_pipeline"."main_cmg"."cmg_uwash_src_ds_bav_irb_pub_rd_subject"
+select
+  cast(null as varchar) as "dbgap_study_id",
+  cast(null as varchar) as "phenotype_description",
+  cast(null as varchar) as "congenital_status",
+  cast(null as varchar) as "dbgap_subject_id",
+  cast(null as varchar) as "pmid_id",
+  cast(null as varchar) as "solve_state",
+  cast(null as varchar) as "prior_testing",
+  cast(null as varchar) as "age_at_last_observation",
+  cast(null as varchar) as "twin_id",
+  cast(null as varchar) as "sample_id",
+  cast(null as varchar) as "sequencing_center"
+where false

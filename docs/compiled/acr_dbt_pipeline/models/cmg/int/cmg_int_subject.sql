@@ -5,7 +5,6 @@ with base as ( -- join the base table to anvil_dataset
   s."affected_status",
   s."ancestry",
   s."ancestry_detail",
-  s."dbgap_study_id",
   s."dbgap_submission",
   s."disease_description",
   s."disease_id",
@@ -20,7 +19,7 @@ with base as ( -- join the base table to anvil_dataset
   s."ingest_provenance",
   s."source_snapshot",
   s."source_snapshot_id",
-  s."sample_id",
+  s."dbgap_study_id",
   s."phenotype_description",
   s."congenital_status",
   s."dbgap_subject_id",
@@ -29,6 +28,7 @@ with base as ( -- join the base table to anvil_dataset
   s."prior_testing",
   s."age_at_last_observation",
   s."twin_id",
+  s."sample_id",
   s."sequencing_center",
     ad."registered_identifier",
   ad."study",
@@ -46,7 +46,7 @@ with base as ( -- join the base table to anvil_dataset
     coalesce(
         (
             select distinct nullif(enumeration_code, '')
-            from "acr_dbt_pipeline"."main"."model_enums"
+            from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."model_enums"
             where table_name = 'Subject'
               and variable_name = 'subject_type'
               and enumeration_title = 'Participant'
@@ -58,14 +58,14 @@ with base as ( -- join the base table to anvil_dataset
     coalesce(
         (
             select nullif(concept_curie, '')
-            from "acr_dbt_pipeline"."main"."hardcoded_concepts"
+            from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."hardcoded_concepts"
             where model_variable = 'organism_type'
         ),
         error('hardcoded_concepts has no CURIE for model_variable organism_type')
     )
 ::text as organism_type_source
-  from "acr_dbt_pipeline"."main_cmg"."cmg_main_subject" s
-  left join "acr_dbt_pipeline"."main_cmg"."cmg_int_anvil_dataset" ad
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_subject" s
+  left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_anvil_dataset" ad
   using(source_snapshot_id)
   ),
 
@@ -86,7 +86,7 @@ affected_status_mappings as (
     
     concept_uri_or_curie as affected_status_concept_uri_or_curie
     
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_mapdragon_annotations"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mapdragon_annotations"
   where source_system = 'https://anvilproject.org//affected_status'
 ),
 
@@ -107,7 +107,7 @@ ancestry_mappings as (
     
     concept_uri_or_curie as ancestry_concept_uri_or_curie
     
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_mapdragon_annotations"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mapdragon_annotations"
   where source_system = 'https://anvilproject.org//ancestry'
 ),
 
@@ -128,7 +128,7 @@ congenital_status_mappings as (
     
     concept_uri_or_curie as congenital_status_concept_uri_or_curie
     
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_mapdragon_annotations"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mapdragon_annotations"
   where source_system = 'https://anvilproject.org//congenital_status'
 ),
 
@@ -149,7 +149,7 @@ dbgap_submission_mappings as (
     
     concept_uri_or_curie as dbgap_submission_concept_uri_or_curie
     
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_mapdragon_annotations"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mapdragon_annotations"
   where source_system = 'https://anvilproject.org//dbgap_submission'
 ),
 
@@ -170,29 +170,8 @@ multiple_datasets_mappings as (
     
     concept_uri_or_curie as multiple_datasets_concept_uri_or_curie
     
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_mapdragon_annotations"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mapdragon_annotations"
   where source_system = 'https://anvilproject.org//multiple_datasets'
-),
-
-proband_relationship_mappings as (
-  select
-    source_text::text as proband_relationship,
-    mapped_code::text as proband_relationship_mapped_code,
-    
-    concept_curie as proband_relationship_concept_curie,
-    
-    concept_display as proband_relationship_concept_display,
-    
-    concept_definition as proband_relationship_concept_definition,
-    
-    vocabulary_prefix as proband_relationship_vocabulary_prefix,
-    
-    fhir_system as proband_relationship_fhir_system,
-    
-    concept_uri_or_curie as proband_relationship_concept_uri_or_curie
-    
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_mapdragon_annotations"
-  where source_system = 'https://anvilproject.org//proband_relationship'
 ),
 
 sex_mappings as (
@@ -212,7 +191,7 @@ sex_mappings as (
     
     concept_uri_or_curie as sex_concept_uri_or_curie
     
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_mapdragon_annotations"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mapdragon_annotations"
   where source_system = 'https://anvilproject.org//sex'
 ),
 
@@ -233,7 +212,7 @@ phenotype_description_mappings as (
     
     concept_uri_or_curie as phenotype_description_concept_uri_or_curie
     
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_mapdragon_annotations"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mapdragon_annotations"
   where source_system = 'https://anvilproject.org//phenotype_description'
 ),
 
@@ -254,10 +233,35 @@ solve_state_mappings as (
     
     concept_uri_or_curie as solve_state_concept_uri_or_curie
     
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_mapdragon_annotations"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mapdragon_annotations"
   where source_system = 'https://anvilproject.org//solve_state'
-)
+),
 
+
+-- proband_relationship requiresextra cleaning to join correctly
+proband_relationship_mappings as (
+  select
+    nullif(trim(both '_' from regexp_replace(regexp_replace(replace(lower(trim(cast(source_text as TEXT))), 'materal', 'maternal'), '[^a-z0-9]+', '_', 'g'), '_?[0-9]+_?$', '', 'g')), '') as proband_relationship_key,
+    min(mapped_code::text) as proband_relationship_mapped_code,
+    
+    min(concept_curie) as proband_relationship_concept_curie,
+    
+    min(concept_display) as proband_relationship_concept_display,
+    
+    min(concept_definition) as proband_relationship_concept_definition,
+    
+    min(vocabulary_prefix) as proband_relationship_vocabulary_prefix,
+    
+    min(fhir_system) as proband_relationship_fhir_system,
+    
+    min(concept_uri_or_curie) as proband_relationship_concept_uri_or_curie
+    
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mapdragon_annotations"
+  where source_system = 'https://anvilproject.org//proband_relationship'
+    and nullif(trim(both '_' from regexp_replace(regexp_replace(replace(lower(trim(cast(source_text as TEXT))), 'materal', 'maternal'), '[^a-z0-9]+', '_', 'g'), '_?[0-9]+_?$', '', 'g')), '') is not null
+  group by 1
+  having count(distinct mapped_code) = 1
+)
 
 select -- join the annotations
   base.*,
@@ -340,21 +344,6 @@ select -- join the annotations
   multiple_datasets_concept_uri_or_curie,
   
   
-  proband_relationship_mapped_code,
-  
-  proband_relationship_concept_curie,
-  
-  proband_relationship_concept_display,
-  
-  proband_relationship_concept_definition,
-  
-  proband_relationship_vocabulary_prefix,
-  
-  proband_relationship_fhir_system,
-  
-  proband_relationship_concept_uri_or_curie,
-  
-  
   sex_mapped_code,
   
   sex_concept_curie,
@@ -400,13 +389,27 @@ select -- join the annotations
   solve_state_concept_uri_or_curie,
   
   
+  proband_relationship_mapped_code,
+  
+  proband_relationship_concept_curie,
+  
+  proband_relationship_concept_display,
+  
+  proband_relationship_concept_definition,
+  
+  proband_relationship_vocabulary_prefix,
+  
+  proband_relationship_fhir_system,
+  
+  proband_relationship_concept_uri_or_curie,
+  
 from base
 
 left join affected_status_mappings
   using (affected_status)
 
 left join ancestry_mappings
-  on ancestry_mappings.ancestry = coalesce(base.ancestry, 'NA NULL')
+  on lower(ancestry_mappings.ancestry) = lower(coalesce(base.ancestry, 'NA NULL'))
 
 left join congenital_status_mappings
   using (congenital_status)
@@ -417,9 +420,6 @@ left join dbgap_submission_mappings
 left join multiple_datasets_mappings
   using (multiple_datasets)
 
-left join proband_relationship_mappings
-  using (proband_relationship)
-
 left join sex_mappings
   using (sex)
 
@@ -429,7 +429,9 @@ left join phenotype_description_mappings
 left join solve_state_mappings
   using (solve_state)
 
-left join "acr_dbt_pipeline"."main_cmg"."cmg_int_concept_metadata" as subject_type
+left join proband_relationship_mappings
+  on proband_relationship_mappings.proband_relationship_key = nullif(trim(both '_' from regexp_replace(regexp_replace(replace(lower(trim(cast(base.proband_relationship as TEXT))), 'materal', 'maternal'), '[^a-z0-9]+', '_', 'g'), '_?[0-9]+_?$', '', 'g')), '')
+left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_concept_metadata" as subject_type
   on subject_type.source_concept = base.subject_type_source
-left join "acr_dbt_pipeline"."main_cmg"."cmg_int_concept_metadata" as organism_type
+left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_concept_metadata" as organism_type
   on organism_type.source_concept = base.organism_type_source

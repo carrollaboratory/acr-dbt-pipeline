@@ -16,12 +16,12 @@ from read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mappin
 ),
 
 access_policy as (
-select distinct
+select
   study,
   consent_group,
   access_policy_gid,
   access_policy_descriptor
-from "acr_dbt_pipeline"."main_cmg"."cmg_int_anvil_dataset"
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_access_policy"
 )
 
 select

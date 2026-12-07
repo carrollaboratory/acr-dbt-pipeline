@@ -2,15 +2,17 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."hashdigest__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_cam"."hashdigest__dbt_tmp"
   
     
     as (
-      select
-  id::text as "id", -- CAMv0.2.2 dtype: integer
-  hash_type::text as "hash_type",
-  hash_value::text as "hash_value"
-from "acr_dbt_pipeline"."main_cmg"."cmg_stb_hashdigest"
+      -- 12/2026: empty on purpose. The CAM needs more rework (integer ids on Investigator,
+-- Publication and HashDigest), so the STB data is not passed to the access stage yet.
+select
+  null::integer as "id",
+  null::text as "hash_type",
+  null::text as "hash_value"
+where 1 = 0
     );
     
   

@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."cmg_stb_familymembership__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_familymembership__dbt_tmp"
   
     
     as (
@@ -15,7 +15,7 @@ select distinct
     proband_relationship_concept_curie, nullif(trim(cast(proband_relationship_mapped_code as TEXT)), ''), nullif(trim(cast(proband_relationship as TEXT)), ''))::text as "family_role",
     access_policy_gid::text as "access_policy_id",
     study_gid::text as "study_id"
-from "acr_dbt_pipeline"."main_cmg"."cmg_int_subject"
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_subject"
 where subject_id is not null
 and family_id is not null
     );

@@ -6,14 +6,14 @@ with l as (
   select
     "source_snapshot_id" as k_1,
     count(*) as n_left
-  from "acr_dbt_pipeline"."main_cmg"."cmg_main_subject"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_subject"
   group by all
 ),
 r as (
   select
     "source_snapshot_id" as k_1,
     count(*) as n_right
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_anvil_dataset"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_anvil_dataset"
   group by all
 ),
 keys as (
@@ -47,14 +47,14 @@ with l as (
   select
     "source_snapshot_id" as k_1,
     count(*) as n_left
-  from "acr_dbt_pipeline"."main_cmg"."cmg_main_family"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_family"
   group by all
 ),
 r as (
   select
     "source_snapshot_id" as k_1,
     count(*) as n_right
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_anvil_dataset"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_anvil_dataset"
   group by all
 ),
 keys as (
@@ -89,7 +89,7 @@ with l as (
     "subject_id" as k_1,
     "source_snapshot_id" as k_2,
     count(*) as n_left
-  from "acr_dbt_pipeline"."main_cmg"."cmg_main_sample"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_sample"
   group by all
 ),
 r as (
@@ -97,7 +97,7 @@ r as (
     "subject_id" as k_1,
     "source_snapshot_id" as k_2,
     count(*) as n_right
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_subject"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_subject"
   group by all
 ),
 keys as (
@@ -133,7 +133,7 @@ with l as (
     "sample_id" as k_1,
     "source_snapshot_id" as k_2,
     count(*) as n_left
-  from "acr_dbt_pipeline"."main_cmg"."cmg_main_sequencing"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_sequencing"
   group by all
 ),
 r as (
@@ -141,7 +141,7 @@ r as (
     "sample_id" as k_1,
     "source_snapshot_id" as k_2,
     count(*) as n_right
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_sample"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_sample"
   group by all
 ),
 keys as (
@@ -177,7 +177,7 @@ with l as (
     "file_ref" as k_1,
     "source_snapshot_id" as k_2,
     count(*) as n_left
-  from "acr_dbt_pipeline"."main_cmg"."cmg_main_file_inventory"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_file_inventory"
   group by all
 ),
 r as (
@@ -185,7 +185,7 @@ r as (
     "sequencing_id_fileref" as k_1,
     "source_snapshot_id" as k_2,
     count(*) as n_right
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_sequencing"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_sequencing"
   group by all
 ),
 keys as (
@@ -221,7 +221,7 @@ with l as (
     "file_ref" as k_1,
     "source_snapshot_id" as k_2,
     count(*) as n_left
-  from "acr_dbt_pipeline"."main_cmg"."cmg_main_file_inventory"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_main_file_inventory"
   group by all
 ),
 r as (
@@ -229,7 +229,7 @@ r as (
     "seq_filename" as k_1,
     "source_snapshot_id" as k_2,
     count(*) as n_right
-  from "acr_dbt_pipeline"."main_cmg"."cmg_int_sequencing"
+  from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_sequencing"
   group by all
 ),
 keys as (

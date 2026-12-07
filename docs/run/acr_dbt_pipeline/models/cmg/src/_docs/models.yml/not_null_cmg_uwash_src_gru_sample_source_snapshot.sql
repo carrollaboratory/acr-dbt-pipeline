@@ -14,7 +14,7 @@
 
 
 select source_snapshot
-from "acr_dbt_pipeline"."main_cmg"."cmg_uwash_src_gru_sample"
+from "acr_dbt_pipeline"."cmg_yale_uwash_gru_dev"."cmg_uwash_src_gru_sample"
 where source_snapshot is null
 
 

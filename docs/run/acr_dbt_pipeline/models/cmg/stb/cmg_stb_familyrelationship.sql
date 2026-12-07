@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."cmg_stb_familyrelationship__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_familyrelationship__dbt_tmp"
   
     
     as (
@@ -14,7 +14,7 @@
     subject_id::text as "subject_id",
     access_policy_id::text as "access_policy_id",
     study_id::text as "study_id"
-from "acr_dbt_pipeline"."main_cmg"."cmg_int_family_relationships"
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_family_relationships"
     );
     
   

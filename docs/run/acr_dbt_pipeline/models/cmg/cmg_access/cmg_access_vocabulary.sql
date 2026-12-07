@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."vocabulary__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_cam"."vocabulary__dbt_tmp"
   
     
     as (
@@ -15,7 +15,7 @@
   description::text as "description",
   version::text as "version",
   vocabulary_source::text as "vocabulary_source"
-from "acr_dbt_pipeline"."main_cmg"."cmg_stb_vocabulary"
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_vocabulary"
     );
     
   

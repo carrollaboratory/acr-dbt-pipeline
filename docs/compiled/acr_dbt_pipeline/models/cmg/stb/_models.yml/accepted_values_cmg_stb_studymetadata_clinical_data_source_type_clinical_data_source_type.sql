@@ -8,7 +8,7 @@ with all_values as (
         clinical_data_source_type as value_field,
         count(*) as n_records
 
-    from "acr_dbt_pipeline"."main_cmg"."cmg_stb_studymetadata_clinical_data_source_type"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_studymetadata_clinical_data_source_type"
     group by clinical_data_source_type
 
 )

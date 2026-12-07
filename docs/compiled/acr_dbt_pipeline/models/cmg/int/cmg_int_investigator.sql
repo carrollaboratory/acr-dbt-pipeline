@@ -1,10 +1,10 @@
 with investigator_source as (
 select distinct
-  trim(study)::text as study,
-  nullif(trim(principal_investigator), '')::text as investigator_name,
-  nullif(trim(investigator_institution), '')::text as institution,
-  nullif(trim(investigator_title), '')::text as investigator_title,
-  nullif(trim(investigator_email), '')::text as email
+  study::text as study,
+  principal_investigator::text as investigator_name,
+  investigator_institution::text as institution,
+  investigator_title::text as investigator_title,
+  investigator_email::text as email
 from read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - principal_investigator 20261201.csv')
 ),
 
@@ -17,7 +17,7 @@ select
   src.investigator_title,
   src.email
 from investigator_source as src
-left join "acr_dbt_pipeline"."main_cmg"."cmg_int_study" as st
+left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_study" as st
   on src.study = st.study
 where src.investigator_name is not null
 )

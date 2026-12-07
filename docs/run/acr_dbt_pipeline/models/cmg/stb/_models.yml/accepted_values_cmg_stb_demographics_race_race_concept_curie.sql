@@ -17,7 +17,7 @@ with all_values as (
         race_concept_curie as value_field,
         count(*) as n_records
 
-    from "acr_dbt_pipeline"."main_cmg"."cmg_stb_demographics_race"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_stb_demographics_race"
     group by race_concept_curie
 
 )

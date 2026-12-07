@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."cmg_int_publication__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_ds_mc_dev"."cmg_int_publication__dbt_tmp"
   
     
     as (
@@ -13,7 +13,7 @@ select distinct
   trim(pub.bibliographic_reference)::text as bibliographic_reference,
   pub.website::text as website
 from read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - publication 20261201.csv') as pub
-left join "acr_dbt_pipeline"."main_cmg"."cmg_int_study" as st
+left join "acr_dbt_pipeline"."cmg_yale_ds_mc_dev"."cmg_int_study" as st
   on trim(pub.study) = st.study
 where trim(pub.bibliographic_reference) is not null
   and trim(pub.bibliographic_reference) <> ''

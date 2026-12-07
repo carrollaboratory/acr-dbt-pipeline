@@ -9,7 +9,7 @@ select distinct
         else coalesce(
             (
                 select max(p.prefix)
-                from "acr_dbt_pipeline"."main"."vocabulary_details" as p
+                from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."vocabulary_details" as p
                 where lower(p.prefix) = lower(case when nullif(trim(cast(registered_identifier as TEXT)), '') like '%:%' then trim(split_part(nullif(trim(cast(registered_identifier as TEXT)), ''), ':', 1)) else 'dbgap' end)
                    or lower(p.synonym) = lower(case when nullif(trim(cast(registered_identifier as TEXT)), '') like '%:%' then trim(split_part(nullif(trim(cast(registered_identifier as TEXT)), ''), ':', 1)) else 'dbgap' end)
             ),
@@ -17,5 +17,5 @@ select distinct
         ) || ':' || case when nullif(trim(cast(registered_identifier as TEXT)), '') like '%:%' then trim(substr(nullif(trim(cast(registered_identifier as TEXT)), ''), strpos(nullif(trim(cast(registered_identifier as TEXT)), ''), ':') + 1)) else nullif(trim(cast(registered_identifier as TEXT)), '') end
     end
 ::text as "external_id"
-from "acr_dbt_pipeline"."main_cmg"."cmg_int_anvil_dataset"
+from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_anvil_dataset"
 where registered_identifier is not null

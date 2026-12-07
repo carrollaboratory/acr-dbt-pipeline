@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."cmg_int_subject_assertions__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_subject_assertions__dbt_tmp"
   
     
     as (
@@ -34,8 +34,8 @@
         mapping.concept_definition::text as concept_definition,
         mapping.vocabulary_prefix::text as vocabulary_prefix,
         mapping.fhir_system::text as fhir_system
-    from "acr_dbt_pipeline"."main_cmg"."cmg_int_subject" as subject
-    inner join "acr_dbt_pipeline"."main_cmg"."cmg_int_mappings" as mapping
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_subject" as subject
+    inner join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_mappings" as mapping
         on mapping.source_snapshot_id::text = subject.source_snapshot_id::text
         and mapping.source_relation = 'cmg_main_subject'
         and (
@@ -93,7 +93,7 @@ subject_assertion_candidates as (
     coalesce(
         (
             select nullif(concept_curie, '')
-            from "acr_dbt_pipeline"."main"."hardcoded_concepts"
+            from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."hardcoded_concepts"
             where model_variable = 'hpo_present_value'
         ),
         error('hardcoded_concepts has no CURIE for model_variable hpo_present_value')
@@ -192,7 +192,7 @@ select
     metadata.vocabulary_prefix as value_vocabulary_prefix,
     metadata.fhir_system as value_fhir_system
 from subject_assertions as assertion
-left join "acr_dbt_pipeline"."main_cmg"."cmg_int_concept_metadata" as metadata
+left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_concept_metadata" as metadata
     on metadata.source_concept = assertion.value_concept_source
     );
     

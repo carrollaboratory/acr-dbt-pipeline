@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."cmg_int_concepts__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_concepts__dbt_tmp"
   
     
     as (
@@ -18,7 +18,7 @@
             else coalesce(max(nullif(enumeration_title, '')), max(enumeration_display))
         end::text as display,
         max(enumeration_display)::text as definition
-    from "acr_dbt_pipeline"."main"."model_enums"
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."model_enums"
     group by enumeration_code
 ),
 concepts as (
@@ -58,7 +58,7 @@ concepts as (
         substr(hardcoded.concept_curie, strpos(hardcoded.concept_curie, ':') + 1)::text as concept_code,
         null::text as display,
         null::text as definition
-    from "acr_dbt_pipeline"."main"."hardcoded_concepts" as hardcoded
+    from "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."hardcoded_concepts" as hardcoded
     where not exists (
         select 1
         from model_concepts as model
@@ -80,7 +80,7 @@ concepts_with_uri as (
                 then vocabulary.concept_uri_template || concept.concept_code
         end::text as concept_uri
     from concepts as concept
-    left join "acr_dbt_pipeline"."main_cmg"."cmg_int_vocabulary" as vocabulary
+    left join "acr_dbt_pipeline"."cmg_yale_hmb_gso_dev"."cmg_int_vocabulary" as vocabulary
         on vocabulary.vocabulary_prefix = concept.vocabulary_prefix
 )
 select

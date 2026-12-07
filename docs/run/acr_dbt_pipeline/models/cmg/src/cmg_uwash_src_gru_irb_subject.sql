@@ -2,7 +2,7 @@
     
 
     create  table
-      "acr_dbt_pipeline"."main_cmg"."cmg_uwash_src_gru_irb_subject__dbt_tmp"
+      "acr_dbt_pipeline"."cmg_uwash_gru_irb_dev"."cmg_uwash_src_gru_irb_subject__dbt_tmp"
   
     
     as (
@@ -11,25 +11,25 @@
   from read_parquet('/home/rstudio/pipelines/data/uwash/ANVIL_CMG_UWash_GRU_IRB_20250224_ANV5_202502241723/subject-*.parquet')
 )
 select
-  "raw"."datarepo_row_id" as "datarepo_row_id",
-  "raw"."subject_id" as "subject_id",
-  "raw"."affected_status" as "affected_status",
-  "raw"."ancestry" as "ancestry",
-  "raw"."dbgap_submission" as "dbgap_submission",
-  "raw"."disease_id" as "disease_id",
-  "raw"."family_id" as "family_id",
-  "raw"."hpo_present" as "hpo_present",
-  "raw"."maternal_id" as "maternal_id",
-  "raw"."multiple_datasets" as "multiple_datasets",
-  "raw"."paternal_id" as "paternal_id",
-  "raw"."phenotype_description" as "phenotype_description",
-  "raw"."proband_relationship" as "proband_relationship",
-  "raw"."project_id" as "project_id",
-  "raw"."sex" as "sex",
-  "raw"."solve_state" as "solve_state",
-  "raw"."pmid_id" as "pmid_id",
-  "raw"."twin_id" as "twin_id",
-  "raw"."ingest_provenance" as "ingest_provenance",
+  cast("raw"."datarepo_row_id" as varchar) as "datarepo_row_id",
+  cast("raw"."subject_id" as varchar) as "subject_id",
+  cast("raw"."affected_status" as varchar) as "affected_status",
+  cast("raw"."ancestry" as varchar) as "ancestry",
+  cast("raw"."dbgap_submission" as varchar) as "dbgap_submission",
+  cast("raw"."disease_id" as varchar) as "disease_id",
+  cast("raw"."family_id" as varchar) as "family_id",
+  cast("raw"."hpo_present" as varchar) as "hpo_present",
+  cast("raw"."maternal_id" as varchar) as "maternal_id",
+  cast("raw"."multiple_datasets" as varchar) as "multiple_datasets",
+  cast("raw"."paternal_id" as varchar) as "paternal_id",
+  cast("raw"."phenotype_description" as varchar) as "phenotype_description",
+  cast("raw"."proband_relationship" as varchar) as "proband_relationship",
+  cast("raw"."project_id" as varchar) as "project_id",
+  cast("raw"."sex" as varchar) as "sex",
+  cast("raw"."solve_state" as varchar) as "solve_state",
+  cast("raw"."pmid_id" as varchar) as "pmid_id",
+  cast("raw"."twin_id" as varchar) as "twin_id",
+  cast("raw"."ingest_provenance" as varchar) as "ingest_provenance",
   cast('cmg_uwash_gru_irb' as varchar) as source_snapshot,
   cast('3c279159-bd0e-4df9-bcea-9640e49a694b' as varchar) as source_snapshot_id
 from raw
