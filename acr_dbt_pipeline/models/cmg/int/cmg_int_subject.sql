@@ -26,6 +26,17 @@ with base as ( -- join the base table to anvil_dataset
   ),
 {% for field in mapping_fields %}
 {{ field }}_mappings as (
+  {% if field == 'affected_status' %}
+  select
+    lower(source_text::text) as affected_status_key,
+    mapped_code::text as affected_status_mapped_code,
+    {% for column in metadata_columns %}
+    {{ column }} as affected_status_{{ column }}{{ ',' if not loop.last }}
+    {% endfor %}
+  from {{ ref('cmg_int_mapdragon_annotations') }}
+  where source_system = 'https://anvilproject.org//affected_status'
+    and source_text is not null
+  {% else %}
   select
     source_text::text as {{ field }},
     mapped_code::text as {{ field }}_mapped_code,
@@ -34,6 +45,7 @@ with base as ( -- join the base table to anvil_dataset
     {% endfor %}
   from {{ ref('cmg_int_mapdragon_annotations') }}
   where source_system = 'https://anvilproject.org//{{ field }}'
+  {% endif %}
 ),
 {% endfor %}
 
@@ -72,6 +84,8 @@ from base
 left join {{ field }}_mappings
   {%- if field in null_as %}
   on lower({{ field }}_mappings.{{ field }}) = lower(coalesce(base.{{ field }}, '{{ null_as[field] }}'))
+  {%- elif field == 'affected_status' %}
+  on {{ field }}_mappings.{{ field }}_key = lower(base.{{ field }})
   {%- else %}
   using ({{ field }})
   {%- endif %}

@@ -1,6 +1,6 @@
-{# Architecture-owned: enables only snapshots selected for this invocation. #}
+{# Applies site and consent filters #}
 {%- macro src_enabled(name, table_name='') -%}
-  {%- set enabled = name in var('enabled_srcs', []) -%}
+  {%- set enabled = name in unioned_srcs() -%}
   {%- if enabled -%}
     {%- set cfg = tdr_snapshot_config(name) -%}
     {%- set site = cfg.get('site', '') | trim -%}

@@ -1,11 +1,26 @@
 {%- set id_descriptor = [
     'subject_id',
     'study_id',
+    'source_snapshot_id',
+    'source_column',
     'assertion_concept_key',
-    'value_concept_source'
+    'value_concept_source',
+    'value_source_text',
+    'raw_text',
+    'raw_concept',
+    'normalized_text',
+    'normalized_concept',
+    'token_position',
+    'uwash_original_text',
+    'uwash_split_text',
+    'mapping_relation',
+    'mapping_source_system',
+    'mapping_source_text',
+    'mapping_lookup_value'
 ] -%}
 with matched_source_values as (
-    select distinct
+    -- Match disease, phenotype, and HPO mappings to subjects.
+    select
         subject.subject_gid::text as subject_id,
         subject.source_snapshot_id::text as source_snapshot_id,
         subject.access_policy_gid::text as access_policy_id,
@@ -56,8 +71,9 @@ with matched_source_values as (
         )
     where subject.subject_id is not null
 ),
-subject_assertion_candidates as (
-    select distinct
+subject_assertion_records as (
+    -- Preserve each mapped assertion and status value on its disease limitation.
+    select
         subject_id,
         source_snapshot_id,
         source_snapshot,
@@ -89,6 +105,7 @@ subject_assertion_candidates as (
         case source_column
             when 'hpo_present' then {{ hardcoded_concept('hpo_present_value') }}
         end::text as value_concept_source,
+        null::text as value_source_text,
         raw_text,
         raw_concept,
         normalized_text,
@@ -101,42 +118,66 @@ subject_assertion_candidates as (
         mapping_source_text,
         mapping_lookup_value
     from matched_source_values
-),
-ranked_subject_assertions as (
+
+    union all
+
     select
-        *,
-        row_number() over (
-            partition by
-                subject_id,
-                study_id,
-                (source_column = 'disease_description'),
-                assertion_concept_key,
-                value_concept_source
-            order by
-                case when mapped_code is not null then 0 else 1 end,
-                concept_source nulls last,
-                source_column,
-                raw_text nulls last,
-                raw_concept nulls last,
-                normalized_text nulls last,
-                normalized_concept nulls last,
-                token_position nulls last,
-                mapping_relation nulls last,
-                mapping_source_system nulls last,
-                mapping_source_text nulls last,
-                mapping_lookup_value nulls last,
-                source_snapshot_id,
-                source_snapshot,
-                source_site,
-                consent_group,
-                access_policy_id
-        ) as assertion_source_rank
-    from subject_assertion_candidates
+        subject.subject_gid::text as subject_id,
+        subject.source_snapshot_id::text as source_snapshot_id,
+        subject.source_snapshot::text as source_snapshot,
+        concat('cmg_', split_part(subject.source_snapshot, '_', 2))::text as source_site,
+        subject.consent_group::text as consent_group,
+        'affected_status'::text as source_column,
+        subject.access_policy_gid::text as access_policy_id,
+        subject.study_gid::text as study_id,
+        coalesce(
+            limitation_metadata.concept_curie,
+            nullif(trim(policy.disease_limitation_concept::text), ''),
+            nullif(trim(policy.disease_limitation_source_text::text), ''),
+            nullif(trim(policy.disease_limitation_source_code::text), '')
+        )::text as assertion_concept_key,
+        coalesce(
+            nullif(trim(policy.disease_limitation_source_text::text), ''),
+            nullif(trim(policy.disease_limitation_source_code::text), '')
+        )::text as concept_source,
+        policy.disease_limitation_concept::text as mapped_code,
+        limitation_metadata.concept_curie,
+        limitation_metadata.concept_uri_or_curie,
+        limitation_metadata.concept_display,
+        limitation_metadata.concept_definition,
+        limitation_metadata.vocabulary_prefix,
+        limitation_metadata.fhir_system,
+        subject.affected_status_mapped_code::text as value_concept_source,
+        subject.affected_status::text as value_source_text,
+        policy.disease_limitation_source_text::text as raw_text,
+        policy.disease_limitation_source_code::text as raw_concept,
+        policy.disease_limitation_source_text::text as normalized_text,
+        policy.disease_limitation_concept::text as normalized_concept,
+        null::integer as token_position,
+        null::text as uwash_original_text,
+        null::text as uwash_split_text,
+        null::text as mapping_relation,
+        null::text as mapping_source_system,
+        null::text as mapping_source_text,
+        null::text as mapping_lookup_value
+    from {{ ref('cmg_int_subject') }} as subject
+    inner join {{ ref('cmg_int_access_policy') }} as policy
+        on policy.access_policy_gid::text = subject.access_policy_gid::text
+    left join {{ ref('cmg_int_concept_metadata') }} as limitation_metadata
+        on limitation_metadata.source_concept = policy.disease_limitation_concept
+    where subject.subject_id is not null
+        and nullif(trim(subject.affected_status::text), '') is not null
+        and coalesce(
+            nullif(trim(policy.disease_limitation_concept::text), ''),
+            nullif(trim(policy.disease_limitation_source_text::text), ''),
+            nullif(trim(policy.disease_limitation_source_code::text), '')
+        ) is not null
 ),
 subject_assertions as (
+    -- Generate an ID for every retained assertion record.
     select
         case
-            when source_column = 'disease_description' then
+            when source_column in ('disease_description', 'affected_status') then
                 {{ generate_md5_global_id(prefix='de', descriptor=id_descriptor) }}
             else
                 {{ generate_md5_global_id(prefix='ob', descriptor=id_descriptor) }}
@@ -158,6 +199,7 @@ subject_assertions as (
         vocabulary_prefix,
         fhir_system,
         value_concept_source,
+        value_source_text,
         raw_text,
         raw_concept,
         normalized_text,
@@ -169,8 +211,7 @@ subject_assertions as (
         mapping_source_system,
         mapping_source_text,
         mapping_lookup_value
-    from ranked_subject_assertions
-    where assertion_source_rank = 1
+    from subject_assertion_records
 )
 select
     assertion.*,

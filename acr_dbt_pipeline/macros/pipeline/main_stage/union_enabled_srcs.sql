@@ -4,7 +4,8 @@
   Site and consent filters are applied via src_enabled(), allowing the same
   macro to union all snapshots, a single site, or a specific consent cohort.
   UNION ALL BY NAME matches columns by name and fills missing columns with NULL.
-  disabled_srcs supplies Parquet schemas for additional columns, not rows.
+  Snapshots in unioned_srcs that do not match the site/consent filters supply
+  schema-only columns.
 
   except: optional column name or list of column names to drop, e.g.
   union_enabled_srcs('subject', except=['notes', 'raw_payload']). It is applied
@@ -14,22 +15,14 @@
 -#}
 {%- macro union_enabled_srcs(table_name, except=none) -%}
   {%- set except_cols = [except] if except is string else (except or []) -%}
-  {%- set names = enabled_srcs() -%}
+  {%- set names = unioned_srcs() -%}
   {%- set active_names = [] -%}
+  {%- set schema_only_names = [] -%}
   {%- for name in names -%}
     {%- if src_enabled(name, table_name) -%}
       {%- do active_names.append(name) -%}
-    {%- endif -%}
-  {%- endfor -%}
-  {%- set disabled_names = var('disabled_srcs', []) or [] -%}
-  {%- if disabled_names is string or disabled_names is mapping or disabled_names is not sequence -%}
-    {{- exceptions.raise_compiler_error('vars.disabled_srcs must be a list of snapshot names') -}}
-  {%- endif -%}
-  {%- for name in disabled_names -%}
-    {%- if name in names -%}
-      {{- exceptions.raise_compiler_error(
-        "Snapshot '" ~ name ~ "' cannot be in both enabled_srcs and disabled_srcs"
-      ) -}}
+    {%- else -%}
+      {%- do schema_only_names.append(name) -%}
     {%- endif -%}
   {%- endfor -%}
   {%- set active_sql -%}
@@ -42,7 +35,7 @@ union all by name
   {%- endset -%}
   {%- set missing_cols = [] -%}
   {%- set seen = [] -%}
-  {%- if execute and disabled_names | length > 0 -%}
+  {%- if execute and schema_only_names | length > 0 -%}
     {%- if active_names | length > 0 -%}
       {%- set active_columns = run_query('describe ' ~ active_sql) -%}
       {%- if active_columns is none or active_columns.rows | length == 0 -%}
@@ -53,7 +46,7 @@ union all by name
       {%- endfor -%}
     {%- endif -%}
     {%- set disabled_tables = var('disabled_src_tables', []) -%}
-    {%- for name in disabled_names -%}
+    {%- for name in schema_only_names -%}
       {%- if (name ~ '.' ~ table_name) not in disabled_tables -%}
         {%- set rename_map = tdr_snapshot_config(name).get('column_renames', {}).get(table_name, {}) -%}
         {%- set path = tdr_snapshot_path(name, table_name) -%}
@@ -84,8 +77,8 @@ union all by name
   {%- if active_names | length == 0 -%}
     {%- if execute and missing_cols | length == 0 -%}
       {{- exceptions.raise_compiler_error(
-        "No schema available for empty '" ~ table_name ~ "' table; configure an available"
-        ~ " snapshot in vars.disabled_srcs with this table's Parquet export."
+        "No schema available for empty '" ~ table_name ~ "' table; check the configured"
+        ~ " Parquet exports and vars.disabled_src_tables."
       ) -}}
     {%- endif -%}
     {%- for col in ['source_snapshot', 'source_snapshot_id'] -%}
