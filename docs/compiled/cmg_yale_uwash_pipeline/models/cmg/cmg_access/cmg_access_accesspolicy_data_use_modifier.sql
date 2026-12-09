@@ -1,0 +1,5 @@
+select
+  accesspolicy_access_policy_id::text as "accesspolicy_access_policy_id",
+  data_use_modifier::text as "data_use_modifier"
+from "acr_dbt_pipeline"."cmg_yale_ds_mc_dev"."cmg_stb_accesspolicy_data_use_modifier"
+where case when data_use_modifier in (select concept_curie from "acr_dbt_pipeline"."cmg_yale_ds_mc_cam"."concept") then data_use_modifier end is not null

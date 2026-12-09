@@ -1,0 +1,14 @@
+
+    
+    
+
+select
+    access_policy_id as unique_field,
+    count(*) as n_records
+
+from "acr_dbt_pipeline"."cmg_yale_ds_mc_cam"."accesspolicy"
+where access_policy_id is not null
+group by access_policy_id
+having count(*) > 1
+
+

@@ -1,0 +1,11 @@
+
+    
+    
+    truncate table "acr_dbt_pipeline"."cmg_yale_ds_mc_dev"."study_policy_defaults";
+    -- dbt seed --
+    
+          COPY "acr_dbt_pipeline"."cmg_yale_ds_mc_dev"."study_policy_defaults" FROM '/home/rstudio/pipelines/acr-dbt-pipeline/cmg_yale_uwash_pipeline/seeds/study_policy_defaults.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        
+
+;
+  

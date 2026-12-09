@@ -1,0 +1,149 @@
+version: 2
+
+models:
+  - name: cmg_int_concepts
+    description: >-
+      Unified Concept table combining the access model enums and ontology
+      concepts.
+    columns:
+      - name: concept_curie
+        tests:
+          - not_null
+          - unique
+          - curie_format
+
+  - name: cmg_int_vocabulary
+    description: >-
+      Unified Vocabulary metadata for the concepts.
+    columns:
+      - name: vocabulary_prefix
+        tests:
+          - not_null
+          - unique
+
+  - name: cmg_int_concept_metadata
+    description: >-
+      Source-code lookup that links source and mapped codes to Concept and
+      Vocabulary metadata.
+    columns:
+      - name: source_concept
+        tests:
+          - not_null
+          - unique
+
+  - name: cmg_int_mapdragon_annotations
+    description: >-
+      MapDragon mappings enriched with Concept and Vocabulary metadata.
+
+  - name: cmg_int_family_relationships
+    description: >-
+      Parent-to-child family relationships.
+
+  - name: cmg_int_anvil_dataset
+    description: >-
+      Dataset, consent, and stable identifiers with early DUO metadata links.
+
+  - name: cmg_int_access_policy
+    description: >-
+      Access policies, one row per study and consent group.
+    columns:
+      - name: access_policy_gid
+        tests:
+          - not_null
+          - unique
+
+  - name: cmg_int_access_policy_modifier
+    description: >-
+      Access policy data use modifiers, one row per policy and modifier code.
+    columns:
+      - name: access_policy_gid
+        tests:
+          - not_null
+      - name: modifier_duo_code
+        tests:
+          - not_null
+
+  - name: cmg_int_study
+    description: >-
+      Study metadata and stable study identifiers from the enrichment study file.
+    columns:
+      - name: study_gid
+        tests:
+          - not_null
+          - unique
+      - name: registered_identifier
+        tests:
+          - not_null
+      - name: access_policy_gid
+        tests:
+          - not_null
+
+  - name: cmg_int_study_funding_source
+    description: >-
+      Study funding sources linked to studies.
+    columns:
+      - name: study_gid
+        tests:
+          - not_null
+
+  - name: cmg_int_investigator
+    description: >-
+      Study investigators with stable identifiers.
+    columns:
+      - name: investigator_gid
+        tests:
+          - not_null
+          - unique
+      - name: study_gid
+        tests:
+          - not_null
+
+  - name: cmg_int_publication
+    description: >-
+      Study publications with stable identifiers.
+    columns:
+      - name: publication_gid
+        tests:
+          - not_null
+          - unique
+      - name: study_gid
+        tests:
+          - not_null
+
+  - name: cmg_int_subject
+    description: >-
+      Subject data with mappings, Concept metadata and stable identifiers.
+
+  - name: cmg_int_family
+    description: >-
+      Family data with mappings, Concept metadata and stable identifiers.
+
+  - name: cmg_int_sample
+    description: >-
+      Sample data with subject and study links, mappings and Concept metadata.
+
+  - name: cmg_int_sequencing
+    description: >-
+      Sequencing data with sample and subject links, mappings and Concept
+      metadata.
+
+  - name: cmg_int_source_concepts
+    description: >-
+      Inventory of distinct source text and code values for vocabulary review.
+
+  - name: cmg_int_mappings
+    description: >-
+      Source concept and text values linked to their MapDragon mappings and
+      Concept metadata.
+
+  - name: cmg_int_subject_assertions
+    description: >-
+      Subject-level assertions with Concept mappings.
+    columns:
+      - name: assertion_id
+        tests:
+          - not_null
+          - unique
+      - name: subject_id
+        tests:
+          - not_null

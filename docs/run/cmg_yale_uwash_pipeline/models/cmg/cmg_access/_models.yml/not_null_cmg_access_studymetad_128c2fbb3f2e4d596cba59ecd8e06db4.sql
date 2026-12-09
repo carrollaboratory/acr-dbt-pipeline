@@ -1,0 +1,25 @@
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select studymetadata_study_id
+from "acr_dbt_pipeline"."cmg_yale_ds_mc_cam"."studymetadata_study_design"
+where studymetadata_study_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test

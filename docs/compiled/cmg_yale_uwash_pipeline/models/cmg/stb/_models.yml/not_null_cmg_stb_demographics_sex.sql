@@ -1,0 +1,11 @@
+
+    
+    
+
+
+
+select sex
+from "acr_dbt_pipeline"."cmg_yale_ds_mc_dev"."cmg_stb_demographics"
+where sex is null
+
+

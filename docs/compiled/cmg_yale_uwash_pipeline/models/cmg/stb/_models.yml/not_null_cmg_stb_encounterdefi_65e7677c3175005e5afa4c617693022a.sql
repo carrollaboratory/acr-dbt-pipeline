@@ -1,0 +1,11 @@
+
+    
+    
+
+
+
+select encounterdefinition_encounter_definition_id
+from "acr_dbt_pipeline"."cmg_yale_ds_mc_dev"."cmg_stb_encounterdefinition_external_id"
+where encounterdefinition_encounter_definition_id is null
+
+

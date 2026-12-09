@@ -1,0 +1,843 @@
+version: 2
+
+sources:
+  - name: cmg_sources
+    description: >-
+      Raw CMG snapshot exports and enrichment files.
+    tables:
+      - name: tt_concepts
+        tags: ["cmg_enrichment"]
+        meta:
+          external_location: "read_csv('../../data/cmg_yale_uwash/enrichment/term_trawler/concepts.csv')"
+        description: >-
+          Term-trawler Concept export, already shaped for cmg_stb_concept.
+          Ontology labels, definitions, and canonical CURIEs are used as supplied.
+        columns:
+          - name: concept_curie
+            description: Canonical concept key supplied by term-trawler.
+            tests:
+              - not_null
+              - unique
+          - name: vocabulary_prefix
+            description: Exact vocabulary key supplied by term-trawler.
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('cmg_sources', 'tt_vocabulary')
+                    field: vocabulary_prefix
+
+      - name: tt_vocabulary
+        tags: ["cmg_enrichment"]
+        meta:
+          external_location: "read_csv('../../data/cmg_yale_uwash/enrichment/term_trawler/vocabulary.csv')"
+        description: Term-trawler Vocabulary export, already shaped for cmg_stb_vocabulary.
+        columns:
+          - name: vocabulary_prefix
+            description: Canonical vocabulary key used by the Concept export.
+            tests:
+              - not_null
+              - unique
+
+      - name: tt_curie_harmonization
+        tags: ["cmg_enrichment"]
+        meta:
+          external_location: "read_csv('../../data/cmg_yale_uwash/enrichment/term_trawler/curie_harmonization.csv')"
+        description: >-
+          Supplied source-to-canonical CURIE crosswalk. Used only for metadata
+          lookup; original source codes are retained and no repairs are inferred.
+        columns:
+          - name: curie
+            description: Original source or mapping code.
+            tests:
+              - not_null
+              - unique
+          - name: harmonized_curie
+            description: Supplied lookup key; may still have no matching tt_concepts row.
+
+      - name: tt_unmatched_curies
+        tags: ["cmg_enrichment"]
+        meta:
+          external_location: "read_csv('../../data/cmg_yale_uwash/enrichment/term_trawler/unmatched_curies.csv')"
+        description: >-
+          Term-trawler report of source codes for which metadata was not retrieved.
+          Retained for review, not used to repair source data or exclude source rows.
+
+      - name: consent_mapping_datasets
+        tags: ["cmg_enrichment"]
+        meta:
+          external_location: "read_csv('../../data/cmg_yale_uwash/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - Datasets 20261130.csv')"
+        description: >-
+          Dataset-level consent mapping information, including DUO and MeSH terms. 
+          Each row corresponds to a dataset and its associated consent details. Data retrieved from
+          dbGaP, TDR, and other relevant sources.
+        columns:
+          - name: institution
+            data_type: varchar
+          - name: dataset_name
+            data_type: varchar
+          - name: consent_group
+            data_type: varchar
+          - name: data_use_permission
+            data_type: varchar
+          - name: data_use_permission_duo_code
+            data_type: varchar
+          - name: disease_shortcode
+            data_type: varchar
+          - name: disease_limitation
+            data_type: varchar
+          - name: related_disorders_included
+            data_type: boolean
+          - name: age_restriction
+            data_type: varchar
+          - name: mesh_terms
+            data_type: varchar
+          - name: mesh_ids
+            data_type: varchar
+          - name: mesh_match_type
+            data_type: varchar
+          - name: data_use_modifier
+            data_type: varchar
+          - name: data_use_modifier_duo_codes
+            data_type: varchar
+          - name: is_irb_required
+            data_type: boolean
+          - name: review_notes
+            data_type: varchar
+          - name: duos_id
+            data_type: varchar
+          - name: snapshot_url
+            data_type: varchar
+
+      - name: consent_mapping_disease_mesh
+        tags: ["cmg_enrichment"]
+        meta:
+          external_location: "read_csv('../../data/cmg_yale_uwash/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - Disease_MeSH 20261104.csv')"
+        description: >-
+          Dataset-level consent mapping information, including DUO and MeSH terms. 
+          Data retrieved from dbGaP, TDR, and other relevant sources.
+        columns:
+          - name: disease_shortcode
+            data_type: varchar
+          - name: disease_name
+            data_type: varchar
+          - name: age_restriction
+            data_type: varchar
+          - name: mesh_term
+            data_type: varchar
+          - name: mesh_id
+            data_type: varchar
+          - name: mesh_record_type
+            data_type: varchar
+          - name: match_type
+            data_type: varchar
+          - name: in_dataset_list
+            data_type: boolean
+          - name: datasets_using
+            data_type: bigint
+          - name: mesh_url
+            data_type: varchar
+          - name: notes
+            data_type: varchar
+
+      - name: consent_mapping_modifiers
+        tags: ["cmg_enrichment"]
+        meta:
+          external_location: "read_csv('../../data/cmg_yale_uwash/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - Modifiers  20261104.csv')"
+        description: >-
+          Dataset-level consent mapping information, including DUO and MeSH terms. 
+          Data retrieved from dbGaP, TDR, and other relevant sources.
+        columns:
+          - name: modifier
+            data_type: varchar
+          - name: meaning
+            data_type: varchar
+          - name: duo_code
+            data_type: varchar
+          - name: duo_title
+            data_type: varchar
+          - name: status
+            data_type: varchar
+
+      - name: cmg_src_study_funding_source
+        tags: ["cmg_enrichment"]
+        meta:
+          external_location: "read_csv('../../data/cmg_yale_uwash/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - funding_source 20261201.csv')"
+        description: >-
+          Study-level metadata found in dbGaP study records.
+        columns:
+          - name: study
+            data_type: varchar
+          - name: funding_source
+            data_type: varchar
+            
+      - name: cmg_src_study_principal_investigators
+        tags: ["cmg_enrichment"]
+        meta:
+          external_location: "read_csv('../../data/cmg_yale_uwash/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - principal_investigator 20261201.csv')"
+        description: >-
+          Study-level metadata found in dbGaP study records.
+        columns:
+          - name: study
+            data_type: varchar
+          - name: principal_investigator
+            data_type: varchar
+          - name: investigator_institution
+            data_type: varchar
+          - name: investigator_title
+            data_type: varchar
+          - name: investigator_email
+            data_type: varchar
+            
+      - name: cmg_src_study_publication
+        tags: ["cmg_enrichment"]
+        meta:
+          external_location: "read_csv('../../data/cmg_yale_uwash/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - publication 20261201.csv')"
+        description: >-
+          Study-level metadata found in dbGaP study records.
+        columns:
+          - name: study
+            data_type: varchar
+          - name: bibliographic_reference
+            data_type: varchar
+          - name: website
+            data_type: varchar
+          - name: id
+            data_type: varchar
+            
+      - name: cmg_src_study
+        tags: ["cmg_enrichment"]
+        meta:
+          external_location: "read_csv('../../data/cmg_yale_uwash/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - study 20261201.csv')"
+        description: >-
+          Study-level metadata found in dbGaP study records.
+        columns:
+          - name: consent_group
+            data_type: varchar
+          - name: parent_study
+            data_type: varchar
+          - name: registered_identifier
+            data_type: varchar
+          - name: study_title
+            data_type: varchar
+          - name: study_code
+            data_type: varchar
+          - name: study_short_name
+            data_type: varchar
+          - name: program
+            data_type: varchar
+          - name: study_description
+            data_type: varchar
+          - name: website
+            data_type: varchar
+          - name: acknowledgements
+            data_type: varchar
+          - name: citation_statement
+            data_type: varchar
+          - name: do_id
+            data_type: varchar
+
+      - name: mapdragon_annotations_talon
+        tags: ["cmg_enrichment"]
+        meta:
+          external_location: "read_csv('../../data/cmg_yale_uwash/enrichment/mapdragon_annotations_talon.csv')"
+        description: >-
+          Mappings retrieved from MapDragon for dataset-level annotations.
+          Talon was used to export the mappings from MapDragon.
+        columns:
+          - name: table_id
+            data_type: varchar
+          - name: source_text
+            data_type: varchar
+          - name: source_system
+            data_type: varchar
+          - name: mapped_code
+            data_type: varchar
+          - name: mapped_display
+            data_type: varchar
+          - name: mapped_system
+            data_type: varchar
+          - name: study_title
+            data_type: varchar
+          - name: study_name
+            data_type: varchar
+          - name: study_id
+            data_type: varchar
+          - name: dd_name
+            data_type: varchar
+          - name: dd_id
+            data_type: varchar
+          - name: version
+            data_type: date
+          - name: source_description
+            data_type: varchar
+          - name: source_domain
+            data_type: varchar
+          - name: parent_varname
+            data_type: varchar
+          - name: mapping_relationship
+            data_type: varchar
+          - name: comment
+            data_type: varchar
+          - name: ignore
+            data_type: varchar
+            
+      - name: uwash_split_text_mapping_disease_and_phenotype
+        tags: ["cmg_enrichment"]
+        meta:
+          external_location: "read_csv('../../data/cmg_yale_uwash/enrichment/uwash_split_text_mapping_disease_and_phenotype.csv')"
+        description: >-
+          Join table between source data, and mapdragon mappings for disease and phenotype text.
+          Source data is split where necessary to match MapDragon mappings.
+          Manual curation may be required to ensure accurate mappings(split text).
+        columns:
+          - name: original_text
+            data_type: varchar
+            description: "The original text found in the source data. Not split."
+          - name: split_text
+            data_type: varchar
+            description: "The text in MapDragon for each disease_description or phenotype_description, split or not, that require a mapping."
+          - name: was_split
+            data_type: boolean
+            description: "TRUE=The disease_description or phenotype_description in the source data needed to be split and mapped separately. FALSE=The description as a whole will get a single mapping"
+      - name: cmg_yale_gru_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_gru'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_yale_gru
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_yale_gru'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_yale_gru_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_gru'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_gru
+      - name: cmg_yale_gru_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_gru'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_gru
+      - name: cmg_yale_gru_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_gru'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_gru
+      - name: cmg_yale_gru_sequencing
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_gru'].get('table_names', {}).get('sequencing', 'sequencing') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_gru
+      - name: cmg_yale_gru_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_gru'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_gru
+      - name: cmg_yale_gru_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_gru'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_gru
+      - name: cmg_yale_hmb_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_yale_hmb
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_yale_hmb'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_yale_hmb_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb
+      - name: cmg_yale_hmb_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb
+      - name: cmg_yale_hmb_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb
+      - name: cmg_yale_hmb_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb
+      - name: cmg_yale_hmb_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb
+      - name: cmg_yale_hmb_gso_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb_gso'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_yale_hmb_gso
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_yale_hmb_gso'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_yale_hmb_gso_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb_gso'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb_gso
+      - name: cmg_yale_hmb_gso_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb_gso'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb_gso
+      - name: cmg_yale_hmb_gso_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb_gso'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb_gso
+      - name: cmg_yale_hmb_gso_sequencing
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb_gso'].get('table_names', {}).get('sequencing', 'sequencing') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb_gso
+      - name: cmg_yale_hmb_gso_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb_gso'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb_gso
+      - name: cmg_yale_hmb_gso_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb_gso'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb_gso
+      - name: cmg_yale_hmb_irb_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb_irb'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_yale_hmb_irb
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_yale_hmb_irb'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_yale_hmb_irb_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb_irb'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb_irb
+      - name: cmg_yale_hmb_irb_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb_irb'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb_irb
+      - name: cmg_yale_hmb_irb_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb_irb'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb_irb
+      - name: cmg_yale_hmb_irb_sequencing
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb_irb'].get('table_names', {}).get('sequencing', 'sequencing') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb_irb
+      - name: cmg_yale_hmb_irb_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb_irb'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb_irb
+      - name: cmg_yale_hmb_irb_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_hmb_irb'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_hmb_irb
+      - name: cmg_yale_ds_mc_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_mc'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_yale_ds_mc
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_yale_ds_mc'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_yale_ds_mc_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_mc'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_mc
+      - name: cmg_yale_ds_mc_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_mc'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_mc
+      - name: cmg_yale_ds_mc_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_mc'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_mc
+      - name: cmg_yale_ds_mc_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_mc'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_mc
+      - name: cmg_yale_ds_mc_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_mc'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_mc
+      - name: cmg_yale_ds_rd_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_rd'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_yale_ds_rd
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_yale_ds_rd'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_yale_ds_rd_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_rd'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_rd
+      - name: cmg_yale_ds_rd_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_rd'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_rd
+      - name: cmg_yale_ds_rd_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_rd'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_rd
+      - name: cmg_yale_ds_rd_sequencing
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_rd'].get('table_names', {}).get('sequencing', 'sequencing') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_rd
+      - name: cmg_yale_ds_rd_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_rd'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_rd
+      - name: cmg_yale_ds_rd_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_rd'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_rd
+      - name: cmg_yale_ds_rared_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_rared'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_yale_ds_rared
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_yale_ds_rared'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_yale_ds_rared_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_rared'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_rared
+      - name: cmg_yale_ds_rared_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_rared'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_rared
+      - name: cmg_yale_ds_rared_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_rared'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_rared
+      - name: cmg_yale_ds_rared_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_rared'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_rared
+      - name: cmg_yale_ds_rared_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_rared'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_rared
+      - name: cmg_yale_ds_bpeakd_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_bpeakd'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_yale_ds_bpeakd
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_yale_ds_bpeakd'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_yale_ds_bpeakd_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_bpeakd'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_bpeakd
+      - name: cmg_yale_ds_bpeakd_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_bpeakd'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_bpeakd
+      - name: cmg_yale_ds_bpeakd_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_bpeakd'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_bpeakd
+      - name: cmg_yale_ds_bpeakd_sequencing
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_bpeakd'].get('table_names', {}).get('sequencing', 'sequencing') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_bpeakd
+      - name: cmg_yale_ds_bpeakd_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_bpeakd'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_bpeakd
+      - name: cmg_yale_ds_bpeakd_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_bpeakd'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_bpeakd
+      - name: cmg_yale_ds_thal_irb_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_thal_irb'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_yale_ds_thal_irb
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_yale_ds_thal_irb'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_yale_ds_thal_irb_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_thal_irb'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_thal_irb
+      - name: cmg_yale_ds_thal_irb_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_thal_irb'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_thal_irb
+      - name: cmg_yale_ds_thal_irb_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_thal_irb'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_thal_irb
+      - name: cmg_yale_ds_thal_irb_sequencing
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_thal_irb'].get('table_names', {}).get('sequencing', 'sequencing') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_thal_irb
+      - name: cmg_yale_ds_thal_irb_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_thal_irb'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_thal_irb
+      - name: cmg_yale_ds_thal_irb_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_yale_ds_thal_irb'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_yale_ds_thal_irb
+      - name: cmg_uwash_gru_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_gru'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_uwash_gru
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_uwash_gru'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_uwash_gru_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_gru'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_gru
+      - name: cmg_uwash_gru_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_gru'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_gru
+      - name: cmg_uwash_gru_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_gru'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_gru
+      - name: cmg_uwash_gru_sequencing
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_gru'].get('table_names', {}).get('sequencing', 'sequencing') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_gru
+      - name: cmg_uwash_gru_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_gru'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_gru
+      - name: cmg_uwash_gru_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_gru'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_gru
+      - name: cmg_uwash_gru_irb_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_gru_irb'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_uwash_gru_irb
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_uwash_gru_irb'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_uwash_gru_irb_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_gru_irb'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_gru_irb
+      - name: cmg_uwash_gru_irb_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_gru_irb'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_gru_irb
+      - name: cmg_uwash_gru_irb_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_gru_irb'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_gru_irb
+      - name: cmg_uwash_gru_irb_sequencing
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_gru_irb'].get('table_names', {}).get('sequencing', 'sequencing') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_gru_irb
+      - name: cmg_uwash_gru_irb_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_gru_irb'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_gru_irb
+      - name: cmg_uwash_gru_irb_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_gru_irb'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_gru_irb
+      - name: cmg_uwash_hmb_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_hmb'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_uwash_hmb
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_uwash_hmb'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_uwash_hmb_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_hmb'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_hmb
+      - name: cmg_uwash_hmb_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_hmb'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_hmb
+      - name: cmg_uwash_hmb_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_hmb'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_hmb
+      - name: cmg_uwash_hmb_sequencing
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_hmb'].get('table_names', {}).get('sequencing', 'sequencing') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_hmb
+      - name: cmg_uwash_hmb_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_hmb'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_hmb
+      - name: cmg_uwash_hmb_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_hmb'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_hmb
+      - name: cmg_uwash_hmb_irb_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_hmb_irb'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_uwash_hmb_irb
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_uwash_hmb_irb'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_uwash_hmb_irb_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_hmb_irb'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_hmb_irb
+      - name: cmg_uwash_hmb_irb_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_hmb_irb'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_hmb_irb
+      - name: cmg_uwash_hmb_irb_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_hmb_irb'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_hmb_irb
+      - name: cmg_uwash_hmb_irb_sequencing
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_hmb_irb'].get('table_names', {}).get('sequencing', 'sequencing') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_hmb_irb
+      - name: cmg_uwash_hmb_irb_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_hmb_irb'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_hmb_irb
+      - name: cmg_uwash_hmb_irb_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_hmb_irb'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_hmb_irb
+      - name: cmg_uwash_ds_ep_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_ep'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_uwash_ds_ep
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_uwash_ds_ep'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_uwash_ds_ep_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_ep'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_ep
+      - name: cmg_uwash_ds_ep_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_ep'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_ep
+      - name: cmg_uwash_ds_ep_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_ep'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_ep
+      - name: cmg_uwash_ds_ep_sequencing
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_ep'].get('table_names', {}).get('sequencing', 'sequencing') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_ep
+      - name: cmg_uwash_ds_ep_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_ep'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_ep
+      - name: cmg_uwash_ds_ep_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_ep'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_ep
+      - name: cmg_uwash_ds_hfa_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_hfa'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_uwash_ds_hfa
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_uwash_ds_hfa'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_uwash_ds_hfa_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_hfa'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_hfa
+      - name: cmg_uwash_ds_hfa_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_hfa'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_hfa
+      - name: cmg_uwash_ds_hfa_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_hfa'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_hfa
+      - name: cmg_uwash_ds_hfa_sequencing
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_hfa'].get('table_names', {}).get('sequencing', 'sequencing') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_hfa
+      - name: cmg_uwash_ds_hfa_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_hfa'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_hfa
+      - name: cmg_uwash_ds_hfa_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_hfa'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_hfa
+      - name: cmg_uwash_ds_bdis_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_bdis'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_uwash_ds_bdis
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_uwash_ds_bdis'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_uwash_ds_bdis_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_bdis'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_bdis
+      - name: cmg_uwash_ds_bdis_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_bdis'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_bdis
+      - name: cmg_uwash_ds_bdis_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_bdis'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_bdis
+      - name: cmg_uwash_ds_bdis_sequencing
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_bdis'].get('table_names', {}).get('sequencing', 'sequencing') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_bdis
+      - name: cmg_uwash_ds_bdis_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_bdis'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_bdis
+      - name: cmg_uwash_ds_bdis_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_bdis'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_bdis
+      - name: cmg_uwash_ds_nbia_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_nbia'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_uwash_ds_nbia
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_uwash_ds_nbia'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_uwash_ds_nbia_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_nbia'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_nbia
+      - name: cmg_uwash_ds_nbia_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_nbia'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_nbia
+      - name: cmg_uwash_ds_nbia_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_nbia'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_nbia
+      - name: cmg_uwash_ds_nbia_sequencing
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_nbia'].get('table_names', {}).get('sequencing', 'sequencing') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_nbia
+      - name: cmg_uwash_ds_nbia_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_nbia'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_nbia
+      - name: cmg_uwash_ds_nbia_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_nbia'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_nbia
+      - name: cmg_uwash_ds_chdef_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_chdef'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_uwash_ds_chdef
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_uwash_ds_chdef'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_uwash_ds_chdef_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_chdef'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_chdef
+      - name: cmg_uwash_ds_chdef_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_chdef'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_chdef
+      - name: cmg_uwash_ds_chdef_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_chdef'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_chdef
+      - name: cmg_uwash_ds_chdef_sequencing
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_chdef'].get('table_names', {}).get('sequencing', 'sequencing') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_chdef
+      - name: cmg_uwash_ds_chdef_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_chdef'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_chdef
+      - name: cmg_uwash_ds_chdef_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_chdef'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_chdef
+      - name: cmg_uwash_ds_bav_irb_pub_rd_anvil_dataset
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_bav_irb_pub_rd'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_cmg_uwash_ds_bav_irb_pub_rd
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('tdr_parquet_sources')['cmg_uwash_ds_bav_irb_pub_rd'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: cmg_uwash_ds_bav_irb_pub_rd_family
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_bav_irb_pub_rd'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_bav_irb_pub_rd
+      - name: cmg_uwash_ds_bav_irb_pub_rd_file_inventory
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_bav_irb_pub_rd'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_bav_irb_pub_rd
+      - name: cmg_uwash_ds_bav_irb_pub_rd_sample
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_bav_irb_pub_rd'].get('table_names', {}).get('sample', 'sample') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_bav_irb_pub_rd
+      - name: cmg_uwash_ds_bav_irb_pub_rd_sequencing
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_bav_irb_pub_rd'].get('table_names', {}).get('sequencing', 'sequencing') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_bav_irb_pub_rd
+      - name: cmg_uwash_ds_bav_irb_pub_rd_subject
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_bav_irb_pub_rd'].get('table_names', {}).get('subject', 'subject') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_bav_irb_pub_rd
+      - name: cmg_uwash_ds_bav_irb_pub_rd_workspace_attributes
+        identifier: "{{ var('tdr_parquet_sources')['cmg_uwash_ds_bav_irb_pub_rd'].get('table_names', {}).get('workspace_attributes', 'workspace_attributes') | replace(\"'\", \"''\") }}"
+        meta: *parquet_cmg_uwash_ds_bav_irb_pub_rd
