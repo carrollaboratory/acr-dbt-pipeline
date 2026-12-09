@@ -1,0 +1,4 @@
+select
+  file_file_id::text as "file_file_id",
+  subject_id_subject_id::text as "subject_id_subject_id"
+from "acr_dbt_pipeline"."cmg_yale_ds_mc_dev"."cmg_stb_file_subject_id"

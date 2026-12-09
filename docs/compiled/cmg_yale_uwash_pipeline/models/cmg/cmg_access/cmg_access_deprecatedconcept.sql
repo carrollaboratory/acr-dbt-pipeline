@@ -1,0 +1,6 @@
+select
+  id::integer as "id",
+  concept_curie::text as "concept_curie",
+  deprecation_type::text as "deprecation_type",
+  replacement_curie::text as "replacement_curie"
+from "acr_dbt_pipeline"."cmg_yale_ds_mc_dev"."cmg_stb_deprecatedconcept"

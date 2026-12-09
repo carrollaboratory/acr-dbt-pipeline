@@ -1,0 +1,20 @@
+
+
+
+
+
+
+with validation_errors as (
+
+    select
+        person_person_id, subject_id_subject_id
+    from "acr_dbt_pipeline"."cmg_yale_ds_mc_cam"."person_subject_id"
+    group by person_person_id, subject_id_subject_id
+    having count(*) > 1
+
+)
+
+select *
+from validation_errors
+
+

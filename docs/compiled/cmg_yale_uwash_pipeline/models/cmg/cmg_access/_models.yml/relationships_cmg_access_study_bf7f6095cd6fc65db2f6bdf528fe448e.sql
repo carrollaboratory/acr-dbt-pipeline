@@ -1,0 +1,25 @@
+
+    
+    
+
+with child as (
+    select studymetadata_study_id as from_field
+    from "acr_dbt_pipeline"."cmg_yale_ds_mc_cam"."studymetadata_participant_lifespan_stage"
+    where studymetadata_study_id is not null
+),
+
+parent as (
+    select study_id as to_field
+    from "acr_dbt_pipeline"."cmg_yale_ds_mc_cam"."studymetadata"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
