@@ -9,7 +9,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'virtual_biorepository')
+          to: ref('cmg_stb_virtualbiorepository')
           field: '"vbr_id"'
           column_name: '"VirtualBiorepository_vbr_id"'
   - name: contact_id
@@ -18,7 +18,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'investigator')
+          to: ref('cmg_stb_investigator')
           field: '"id"'
           column_name: '"contact_id"'
   tests:
@@ -37,7 +37,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'encounter_definition')
+          to: ref('cmg_stb_encounterdefinition')
           field: '"encounter_definition_id"'
           column_name: '"EncounterDefinition_encounter_definition_id"'
   - name: activity_definition_id_activity_definition_id
@@ -46,7 +46,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'activity_definition')
+          to: ref('cmg_stb_activitydefinition')
           field: '"activity_definition_id"'
           column_name: '"activity_definition_id_activity_definition_id"'
   tests:
@@ -70,11 +70,6 @@ models:
           to: ref('cmg_stb_concept')
           field: '"concept_curie"'
           column_name: '"concept_curie"'
-    - relationships:
-        arguments:
-          to: source('acr_harmonized_data_model', 'concept')
-          field: '"concept_curie"'
-          column_name: '"concept_curie"'
   - name: display
     description: 'The friendly display string of the coded term.'
   - name: display_type
@@ -90,7 +85,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'dataset')
+          to: ref('cmg_stb_dataset')
           field: '"dataset_id"'
           column_name: '"Dataset_dataset_id"'
   - name: publication_id
@@ -99,7 +94,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'publication')
+          to: ref('cmg_stb_publication')
           field: '"id"'
           column_name: '"publication_id"'
   tests:
@@ -118,7 +113,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'family_relationship')
+          to: ref('cmg_stb_familyrelationship')
           field: '"family_relationship_id"'
           column_name: '"FamilyRelationship_family_relationship_id"'
   - name: external_id
@@ -142,7 +137,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'file')
+          to: ref('cmg_stb_file')
           field: '"file_id"'
           column_name: '"File_file_id"'
   - name: sample_id_sample_id
@@ -151,7 +146,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'sample')
+          to: ref('cmg_stb_sample')
           field: '"sample_id"'
           column_name: '"sample_id_sample_id"'
   tests:
@@ -170,7 +165,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'subject_assertion')
+          to: ref('cmg_stb_subjectassertion')
           field: '"assertion_id"'
           column_name: '"SubjectAssertion_assertion_id"'
   - name: external_id
@@ -194,7 +189,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'sample')
+          to: ref('cmg_stb_sample')
           field: '"sample_id"'
           column_name: '"Sample_sample_id"'
   - name: processing
@@ -224,7 +219,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'subject')
+          to: ref('cmg_stb_subject')
           field: '"subject_id"'
           column_name: '"subject_id"'
   - name: encounter_definition_id
@@ -232,7 +227,7 @@ models:
     tests:
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'encounter_definition')
+          to: ref('cmg_stb_encounterdefinition')
           field: '"encounter_definition_id"'
           column_name: '"encounter_definition_id"'
   - name: age_at_event
@@ -245,7 +240,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -254,7 +249,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_biospecimencollection
@@ -429,7 +424,7 @@ models:
     tests:
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'encounter')
+          to: ref('cmg_stb_encounter')
           field: '"encounter_id"'
           column_name: '"encounter_id"'
   - name: access_policy_id
@@ -439,7 +434,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -448,7 +443,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_encounter_external_id
@@ -460,7 +455,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'encounter')
+          to: ref('cmg_stb_encounter')
           field: '"encounter_id"'
           column_name: '"Encounter_encounter_id"'
   - name: external_id
@@ -503,7 +498,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -512,7 +507,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_subjectassertion_concept
@@ -525,7 +520,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'subject_assertion')
+          to: ref('cmg_stb_subjectassertion')
           field: '"assertion_id"'
           column_name: '"SubjectAssertion_assertion_id"'
   - name: concept_concept_curie
@@ -535,11 +530,6 @@ models:
     - relationships:
         arguments:
           to: ref('cmg_stb_concept')
-          field: '"concept_curie"'
-          column_name: '"concept_concept_curie"'
-    - relationships:
-        arguments:
-          to: source('acr_harmonized_data_model', 'concept')
           field: '"concept_curie"'
           column_name: '"concept_concept_curie"'
   tests:
@@ -558,7 +548,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'subject_assertion')
+          to: ref('cmg_stb_subjectassertion')
           field: '"assertion_id"'
           column_name: '"SubjectAssertion_assertion_id"'
   - name: value_concept_concept_curie
@@ -586,7 +576,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'aliquot')
+          to: ref('cmg_stb_aliquot')
           field: '"aliquot_id"'
           column_name: '"Aliquot_aliquot_id"'
   - name: external_id
@@ -637,7 +627,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -646,7 +636,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_vocabulary
@@ -708,7 +698,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"Study_study_id"'
   - name: external_id
@@ -732,7 +722,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'file')
+          to: ref('cmg_stb_file')
           field: '"file_id"'
           column_name: '"File_file_id"'
   - name: hash_id
@@ -741,7 +731,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'hash_digest')
+          to: ref('cmg_stb_hashdigest')
           field: '"id"'
           column_name: '"hash_id"'
   tests:
@@ -759,7 +749,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'person')
+          to: ref('cmg_stb_person')
           field: '"person_id"'
           column_name: '"Person_person_id"'
   - name: subject_id_subject_id
@@ -768,7 +758,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'subject')
+          to: ref('cmg_stb_subject')
           field: '"subject_id"'
           column_name: '"subject_id_subject_id"'
   tests:
@@ -787,7 +777,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'activity_definition')
+          to: ref('cmg_stb_activitydefinition')
           field: '"activity_definition_id"'
           column_name: '"ActivityDefinition_activity_definition_id"'
   - name: external_id
@@ -811,7 +801,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'family')
+          to: ref('cmg_stb_family')
           field: '"family_id"'
           column_name: '"Family_family_id"'
   - name: external_id
@@ -834,7 +824,7 @@ models:
     tests:
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"parent_study"'
   - name: study_title
@@ -870,7 +860,7 @@ models:
     tests:
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'doi')
+          to: ref('cmg_stb_doi')
           field: '"do_id"'
           column_name: '"do_id"'
   - name: access_policy_id
@@ -880,7 +870,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -897,7 +887,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'publication')
+          to: ref('cmg_stb_publication')
           field: '"id"'
           column_name: '"Publication_id"'
   - name: external_id
@@ -927,22 +917,12 @@ models:
           to: ref('cmg_stb_concept')
           field: '"concept_curie"'
           column_name: '"concept_curie"'
-    - relationships:
-        arguments:
-          to: source('acr_harmonized_data_model', 'concept')
-          field: '"concept_curie"'
-          column_name: '"concept_curie"'
   - name: target_concept_curie
     description: 'The concept to which this term relates'
     tests:
     - relationships:
         arguments:
           to: ref('cmg_stb_concept')
-          field: '"concept_curie"'
-          column_name: '"target_concept_curie"'
-    - relationships:
-        arguments:
-          to: source('acr_harmonized_data_model', 'concept')
           field: '"concept_curie"'
           column_name: '"target_concept_curie"'
   - name: relationship_curie
@@ -960,7 +940,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'family_membership')
+          to: ref('cmg_stb_familymembership')
           field: '"family_membership_id"'
           column_name: '"FamilyMembership_family_membership_id"'
   - name: external_id
@@ -996,7 +976,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -1005,7 +985,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_study_funding_source
@@ -1017,7 +997,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"Study_study_id"'
   - name: funding_source
@@ -1041,7 +1021,7 @@ models:
     - unique
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
   - name: selection_criteria
@@ -1052,7 +1032,7 @@ models:
     tests:
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'virtual_biorepository')
+          to: ref('cmg_stb_virtualbiorepository')
           field: '"vbr_id"'
           column_name: '"vbr_id"'
   - name: expected_number_of_participants
@@ -1070,7 +1050,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
 - name: cmg_stb_studymetadata_external_id
@@ -1082,7 +1062,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study_metadata')
+          to: ref('cmg_stb_studymetadata')
           field: '"study_id"'
           column_name: '"StudyMetadata_study_id"'
   - name: external_id
@@ -1112,7 +1092,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"file_content_access_policy_id"'
   - name: filename
@@ -2754,7 +2734,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -2763,7 +2743,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_investigator_external_id
@@ -2775,7 +2755,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'investigator')
+          to: ref('cmg_stb_investigator')
           field: '"id"'
           column_name: '"Investigator_id"'
   - name: external_id
@@ -4617,7 +4597,7 @@ models:
     tests:
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'activity_definition')
+          to: ref('cmg_stb_activitydefinition')
           field: '"activity_definition_id"'
           column_name: '"activity_definition_id"'
   - name: access_policy_id
@@ -4627,7 +4607,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -4636,7 +4616,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_study_principal_investigator
@@ -4648,7 +4628,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"Study_study_id"'
   - name: principal_investigator_id
@@ -4657,7 +4637,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'investigator')
+          to: ref('cmg_stb_investigator')
           field: '"id"'
           column_name: '"principal_investigator_id"'
   tests:
@@ -4689,7 +4669,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -4698,7 +4678,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_subjectassertion
@@ -4723,7 +4703,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'subject')
+          to: ref('cmg_stb_subject')
           field: '"subject_id"'
           column_name: '"subject_id"'
   - name: encounter_id
@@ -4731,7 +4711,7 @@ models:
     tests:
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'encounter')
+          to: ref('cmg_stb_encounter')
           field: '"encounter_id"'
           column_name: '"encounter_id"'
   - name: asserter_type
@@ -4780,11 +4760,6 @@ models:
           to: ref('cmg_stb_concept')
           field: '"concept_curie"'
           column_name: '"value_unit"'
-    - relationships:
-        arguments:
-          to: source('acr_harmonized_data_model', 'concept')
-          field: '"concept_curie"'
-          column_name: '"value_unit"'
   - name: value_unit_source
     description: 'The source text yielding the value''s units.'
   - name: access_policy_id
@@ -4794,7 +4769,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -4803,7 +4778,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_sample_storage_method
@@ -4815,7 +4790,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'sample')
+          to: ref('cmg_stb_sample')
           field: '"sample_id"'
           column_name: '"Sample_sample_id"'
   - name: storage_method
@@ -4868,7 +4843,7 @@ models:
     tests:
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'concept')
+          to: ref('cmg_stb_concept')
           field: '"concept_curie"'
           column_name: '"disease_limitation_concept"'
   - name: access_description
@@ -4943,7 +4918,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -4952,7 +4927,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_subject_external_id
@@ -4964,7 +4939,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'subject')
+          to: ref('cmg_stb_subject')
           field: '"subject_id"'
           column_name: '"Subject_subject_id"'
   - name: external_id
@@ -4995,7 +4970,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'assay')
+          to: ref('cmg_stb_assay')
           field: '"assay_id"'
           column_name: '"Assay_assay_id"'
   - name: subject_id_subject_id
@@ -5004,7 +4979,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'subject')
+          to: ref('cmg_stb_subject')
           field: '"subject_id"'
           column_name: '"subject_id_subject_id"'
   tests:
@@ -5029,7 +5004,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -5038,7 +5013,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_aliquot
@@ -5056,7 +5031,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'sample')
+          to: ref('cmg_stb_sample')
           field: '"sample_id"'
           column_name: '"sample_id"'
   - name: availability_status
@@ -5078,11 +5053,6 @@ models:
           to: ref('cmg_stb_concept')
           field: '"concept_curie"'
           column_name: '"quantity_unit"'
-    - relationships:
-        arguments:
-          to: source('acr_harmonized_data_model', 'concept')
-          field: '"concept_curie"'
-          column_name: '"quantity_unit"'
   - name: concentration_number
     description: 'What is the concentration of the analyte in the Aliquot?'
   - name: concentration_unit
@@ -5093,11 +5063,6 @@ models:
           to: ref('cmg_stb_concept')
           field: '"concept_curie"'
           column_name: '"concentration_unit"'
-    - relationships:
-        arguments:
-          to: source('acr_harmonized_data_model', 'concept')
-          field: '"concept_curie"'
-          column_name: '"concentration_unit"'
   - name: access_policy_id
     description: 'Global identifier for the access policy that applies to this row
       of data.'
@@ -5105,7 +5070,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -5114,7 +5079,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_study_program
@@ -5126,7 +5091,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"Study_study_id"'
   - name: program
@@ -5149,7 +5114,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'dataset')
+          to: ref('cmg_stb_dataset')
           field: '"dataset_id"'
           column_name: '"Dataset_dataset_id"'
   - name: external_id
@@ -5199,7 +5164,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'family')
+          to: ref('cmg_stb_family')
           field: '"family_id"'
           column_name: '"family_id"'
   - name: subject_id
@@ -5208,7 +5173,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'subject')
+          to: ref('cmg_stb_subject')
           field: '"subject_id"'
           column_name: '"subject_id"'
   - name: family_role
@@ -5223,7 +5188,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -5232,7 +5197,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_studymetadata_research_domain
@@ -5244,7 +5209,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study_metadata')
+          to: ref('cmg_stb_studymetadata')
           field: '"study_id"'
           column_name: '"StudyMetadata_study_id"'
   - name: research_domain_concept_curie
@@ -5267,7 +5232,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study_metadata')
+          to: ref('cmg_stb_studymetadata')
           field: '"study_id"'
           column_name: '"StudyMetadata_study_id"'
   - name: study_design_concept_curie
@@ -5291,7 +5256,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'assay')
+          to: ref('cmg_stb_assay')
           field: '"assay_id"'
           column_name: '"Assay_assay_id"'
   - name: external_id
@@ -5315,7 +5280,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'assay')
+          to: ref('cmg_stb_assay')
           field: '"assay_id"'
           column_name: '"Assay_assay_id"'
   - name: sample_id_sample_id
@@ -5324,7 +5289,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'sample')
+          to: ref('cmg_stb_sample')
           field: '"sample_id"'
           column_name: '"sample_id_sample_id"'
   tests:
@@ -5343,7 +5308,7 @@ models:
     - unique
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'subject')
+          to: ref('cmg_stb_subject')
           field: '"subject_id"'
           column_name: '"subject_id"'
   - name: sex
@@ -5393,7 +5358,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -5402,7 +5367,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_dataset
@@ -5422,7 +5387,7 @@ models:
     tests:
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'doi')
+          to: ref('cmg_stb_doi')
           field: '"do_id"'
           column_name: '"do_id"'
   - name: data_collection_start
@@ -5436,7 +5401,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -5445,7 +5410,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_studymetadata_data_category
@@ -5457,7 +5422,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study_metadata')
+          to: ref('cmg_stb_studymetadata')
           field: '"study_id"'
           column_name: '"StudyMetadata_study_id"'
   - name: data_category_concept_curie
@@ -5527,7 +5492,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -5536,7 +5501,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_biospecimencollection_external_id
@@ -5549,7 +5514,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'biospecimen_collection')
+          to: ref('cmg_stb_biospecimencollection')
           field: '"biospecimen_collection_id"'
           column_name: '"BiospecimenCollection_biospecimen_collection_id"'
   - name: external_id
@@ -5573,7 +5538,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'dataset')
+          to: ref('cmg_stb_dataset')
           field: '"dataset_id"'
           column_name: '"Dataset_dataset_id"'
   - name: file_id_file_id
@@ -5582,7 +5547,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'file')
+          to: ref('cmg_stb_file')
           field: '"file_id"'
           column_name: '"file_id_file_id"'
   tests:
@@ -5600,7 +5565,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'person')
+          to: ref('cmg_stb_person')
           field: '"person_id"'
           column_name: '"Person_person_id"'
   - name: external_id
@@ -5624,7 +5589,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"Study_study_id"'
   - name: publication_id
@@ -5633,7 +5598,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'publication')
+          to: ref('cmg_stb_publication')
           field: '"id"'
           column_name: '"publication_id"'
   tests:
@@ -5662,7 +5627,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -5671,7 +5636,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_deprecatedconcept
@@ -5689,11 +5654,6 @@ models:
           to: ref('cmg_stb_concept')
           field: '"concept_curie"'
           column_name: '"concept_curie"'
-    - relationships:
-        arguments:
-          to: source('acr_harmonized_data_model', 'concept')
-          field: '"concept_curie"'
-          column_name: '"concept_curie"'
   - name: deprecation_type
     description: 'The type of or reason for deprecation, if known.'
   - name: replacement_curie
@@ -5707,7 +5667,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study_metadata')
+          to: ref('cmg_stb_studymetadata')
           field: '"study_id"'
           column_name: '"StudyMetadata_study_id"'
   - name: clinical_data_source_type
@@ -5739,7 +5699,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'demographics')
+          to: ref('cmg_stb_demographics')
           field: '"subject_id"'
           column_name: '"Demographics_subject_id"'
   - name: external_id
@@ -5763,7 +5723,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'assay')
+          to: ref('cmg_stb_assay')
           field: '"assay_id"'
           column_name: '"Assay_assay_id"'
   - name: file_id_file_id
@@ -5772,7 +5732,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'file')
+          to: ref('cmg_stb_file')
           field: '"file_id"'
           column_name: '"file_id_file_id"'
   tests:
@@ -5791,7 +5751,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'virtual_biorepository')
+          to: ref('cmg_stb_virtualbiorepository')
           field: '"vbr_id"'
           column_name: '"VirtualBiorepository_vbr_id"'
   - name: external_id
@@ -5816,7 +5776,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'encounter_definition')
+          to: ref('cmg_stb_encounterdefinition')
           field: '"encounter_definition_id"'
           column_name: '"EncounterDefinition_encounter_definition_id"'
   - name: external_id
@@ -5840,7 +5800,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'doi')
+          to: ref('cmg_stb_doi')
           field: '"do_id"'
           column_name: '"DOI_do_id"'
   - name: external_id
@@ -5875,7 +5835,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -5884,7 +5844,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_file_external_id
@@ -5896,7 +5856,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'file')
+          to: ref('cmg_stb_file')
           field: '"file_id"'
           column_name: '"File_file_id"'
   - name: external_id
@@ -5920,7 +5880,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'sample')
+          to: ref('cmg_stb_sample')
           field: '"sample_id"'
           column_name: '"Sample_sample_id"'
   - name: external_id
@@ -5956,11 +5916,6 @@ models:
           to: ref('cmg_stb_vocabulary')
           field: '"vocabulary_prefix"'
           column_name: '"vocabulary_prefix"'
-    - relationships:
-        arguments:
-          to: source('acr_harmonized_data_model', 'vocabulary')
-          field: '"vocabulary_prefix"'
-          column_name: '"vocabulary_prefix"'
   - name: concept_code
     description: 'Identifier as it is defined within the ontology'
     tests:
@@ -5978,7 +5933,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'demographics')
+          to: ref('cmg_stb_demographics')
           field: '"subject_id"'
           column_name: '"Demographics_subject_id"'
   - name: race_concept_curie
@@ -6012,7 +5967,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study_metadata')
+          to: ref('cmg_stb_studymetadata')
           field: '"study_id"'
           column_name: '"StudyMetadata_study_id"'
   - name: participant_lifespan_stage
@@ -6062,7 +6017,7 @@ models:
     tests:
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'biospecimen_collection')
+          to: ref('cmg_stb_biospecimencollection')
           field: '"biospecimen_collection_id"'
           column_name: '"biospecimen_collection_id"'
   - name: parent_sample_id
@@ -6070,7 +6025,7 @@ models:
     tests:
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'sample')
+          to: ref('cmg_stb_sample')
           field: '"sample_id"'
           column_name: '"parent_sample_id"'
   - name: sample_type
@@ -6084,7 +6039,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'subject')
+          to: ref('cmg_stb_subject')
           field: '"subject_id"'
           column_name: '"subject_id"'
   - name: availability_status
@@ -6106,11 +6061,6 @@ models:
           to: ref('cmg_stb_concept')
           field: '"concept_curie"'
           column_name: '"quantity_unit"'
-    - relationships:
-        arguments:
-          to: source('acr_harmonized_data_model', 'concept')
-          field: '"concept_curie"'
-          column_name: '"quantity_unit"'
   - name: access_policy_id
     description: 'Global identifier for the access policy that applies to this row
       of data.'
@@ -6118,7 +6068,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -6127,7 +6077,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_familyrelationship
@@ -6146,7 +6096,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'subject')
+          to: ref('cmg_stb_subject')
           field: '"subject_id"'
           column_name: '"family_member_id"'
   - name: relation
@@ -6213,7 +6163,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'subject')
+          to: ref('cmg_stb_subject')
           field: '"subject_id"'
           column_name: '"subject_id"'
   - name: access_policy_id
@@ -6223,7 +6173,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'access_policy')
+          to: ref('cmg_stb_accesspolicy')
           field: '"access_policy_id"'
           column_name: '"access_policy_id"'
   - name: study_id
@@ -6232,7 +6182,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"study_id"'
 - name: cmg_stb_study_contact
@@ -6244,7 +6194,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'study')
+          to: ref('cmg_stb_study')
           field: '"study_id"'
           column_name: '"Study_study_id"'
   - name: contact_id
@@ -6253,7 +6203,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'investigator')
+          to: ref('cmg_stb_investigator')
           field: '"id"'
           column_name: '"contact_id"'
   tests:
@@ -6271,7 +6221,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'file')
+          to: ref('cmg_stb_file')
           field: '"file_id"'
           column_name: '"File_file_id"'
   - name: subject_id_subject_id
@@ -6280,7 +6230,7 @@ models:
     - not_null
     - relationships:
         arguments:
-          to: source('acr_harmonized_data_model', 'subject')
+          to: ref('cmg_stb_subject')
           field: '"subject_id"'
           column_name: '"subject_id_subject_id"'
   tests:

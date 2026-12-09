@@ -69,43 +69,43 @@ vars:
   # --select tag:gru+ or --select tag:cmg_yale,tag:gru
   tdr_parquet_sources:
     cmg_yale_gru:
-      root: "~/pipelines/data/yale"
+      root: "~/pipelines/data/cmg_yale_uwash/yale"
       path: "ANVIL_CMG_Yale_GRU_20221020_ANV5_202507091800/{table}-*.parquet"
       snapshot_id: "d3caa579-e6f0-458e-859b-008d89af0b48"
       site: cmg_yale
       consent: gru
     cmg_yale_hmb:
-      root: "~/pipelines/data/yale"
+      root: "~/pipelines/data/cmg_yale_uwash/yale"
       path: "ANVIL_CMG_Yale_HMB_20221020_ANV5_202410011825/{table}-*.parquet"
       snapshot_id: "55d26ed5-f046-414f-8c8b-bdc941fa58aa"
       site: cmg_yale
       consent: hmb
     cmg_yale_hmb_gso:
-      root: "~/pipelines/data/yale"
+      root: "~/pipelines/data/cmg_yale_uwash/yale"
       path: "ANVIL_CMG_Yale_HMB_GSO_20221020_ANV5_202410011834/{table}-*.parquet"
       snapshot_id: "5ee23a8c-e9d7-49b9-b23e-ecf1c1cf51a1"
       site: cmg_yale
       consent: hmb_gso
     cmg_yale_hmb_irb:
-      root: "~/pipelines/data/yale"
+      root: "~/pipelines/data/cmg_yale_uwash/yale"
       path: "ANVIL_CMG_Yale_HMB_IRB_20240113_ANV5_202410011846/{table}-*.parquet"
       snapshot_id: "39fd1d5b-2e6f-4035-beb3-05322174dd4b"
       site: cmg_yale
       consent: hmb_irb
     cmg_yale_ds_mc:
-      root: "~/pipelines/data/yale"
+      root: "~/pipelines/data/cmg_yale_uwash/yale"
       path: "ANVIL_CMG_YALE_DS_MC_20221026_ANV5_202409302315/{table}-*.parquet"
       snapshot_id: "c720c477-dfe2-45e0-805f-94ed11d006b4"
       site: cmg_yale
       consent: ds_mc
     cmg_yale_ds_rd:
-      root: "~/pipelines/data/yale"
+      root: "~/pipelines/data/cmg_yale_uwash/yale"
       path: "ANVIL_CMG_Yale_DS_RD_20240113_ANV5_202410011804/{table}-*.parquet"
       snapshot_id: "2df015fc-06f8-46aa-a9ac-e12bc608b2f3"
       site: cmg_yale
       consent: ds_rd
     cmg_yale_ds_rared:
-      root: "~/pipelines/data/yale"
+      root: "~/pipelines/data/cmg_yale_uwash/yale"
       path: "ANVIL_CMG_YALE_DS_RARED_20221020_ANV5_202409251714/{table}-*.parquet"
       table_names:
         subject: participant
@@ -116,13 +116,13 @@ vars:
       site: cmg_yale
       consent: ds_rared
     cmg_yale_ds_bpeakd:
-      root: "~/pipelines/data/yale"
+      root: "~/pipelines/data/cmg_yale_uwash/yale"
       path: "ANVIL_CMG_Yale_DS_BPEAKD_20240113_ANV5_202410011754/{table}-*.parquet"
       snapshot_id: "9e210e43-61b5-4a85-8d1a-0abc111f60db"
       site: cmg_yale
       consent: ds_bpeakd
     cmg_yale_ds_thal_irb:
-      root: "~/pipelines/data/yale"
+      root: "~/pipelines/data/cmg_yale_uwash/yale"
       path: "ANVIL_CMG_Yale_DS_THAL_IRB_20240113_ANV5_202410011814/{table}-*.parquet"
       snapshot_id: "c68d1d19-aac9-4042-ab62-5f40837fe10d"
       site: cmg_yale
