@@ -1,0 +1,20 @@
+
+
+
+
+
+
+with validation_errors as (
+
+    select
+        "SubjectAssertion_assertion_id", "concept_concept_curie"
+    from "acr_dbt_pipeline"."cmg_yale_ds_mc_dev"."cmg_stb_subjectassertion_concept"
+    group by "SubjectAssertion_assertion_id", "concept_concept_curie"
+    having count(*) > 1
+
+)
+
+select *
+from validation_errors
+
+

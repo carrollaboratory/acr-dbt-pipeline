@@ -1,0 +1,20 @@
+with raw as (
+  select *
+  from read_parquet('/home/rstudio/pipelines/data/cmg_yale_uwash/uwash/ANVIL_CMG_UWASH_HMB_20250219_ANV5_202502201916/file_inventory-*.parquet')
+)
+select
+  cast("raw"."datarepo_row_id" as varchar) as "datarepo_row_id",
+  cast("raw"."file_id" as varchar) as "file_id",
+  cast("raw"."name" as varchar) as "name",
+  cast("raw"."path" as varchar) as "path",
+  cast("raw"."uri" as varchar) as "uri",
+  cast("raw"."content_type" as varchar) as "content_type",
+  cast("raw"."full_extension" as varchar) as "full_extension",
+  cast("raw"."size_in_bytes" as varchar) as "size_in_bytes",
+  cast("raw"."crc32c" as varchar) as "crc32c",
+  cast("raw"."md5_hash" as varchar) as "md5_hash",
+  cast("raw"."file_ref" as varchar) as "file_ref",
+  cast("raw"."ingest_provenance" as varchar) as "ingest_provenance",
+  cast('cmg_uwash_hmb' as varchar) as source_snapshot,
+  cast('1cd2be27-fc8b-4779-9398-d06979ce43c3' as varchar) as source_snapshot_id
+from raw

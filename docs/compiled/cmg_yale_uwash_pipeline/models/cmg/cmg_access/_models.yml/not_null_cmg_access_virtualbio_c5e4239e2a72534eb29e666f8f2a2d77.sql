@@ -1,0 +1,11 @@
+
+    
+    
+
+
+
+select virtualbiorepository_vbr_id
+from "acr_dbt_pipeline"."cmg_yale_ds_mc_cam"."virtualbiorepository_contact"
+where virtualbiorepository_vbr_id is null
+
+

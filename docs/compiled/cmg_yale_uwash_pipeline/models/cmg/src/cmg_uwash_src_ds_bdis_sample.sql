@@ -1,0 +1,13 @@
+with raw as (
+  select *
+  from read_parquet('/home/rstudio/pipelines/data/cmg_yale_uwash/uwash/ANVIL_CMG_UWASH_DS_BDIS_20250206_ANV5_202502201850/sample-*.parquet')
+)
+select
+  cast("raw"."datarepo_row_id" as varchar) as "datarepo_row_id",
+  cast("raw"."sample_id" as varchar) as "sample_id",
+  cast("raw"."sequencing_center" as varchar) as "sequencing_center",
+  cast("raw"."subject_id" as varchar) as "subject_id",
+  cast("raw"."ingest_provenance" as varchar) as "ingest_provenance",
+  cast('cmg_uwash_ds_bdis' as varchar) as source_snapshot,
+  cast('4312ca34-388a-4d28-baa3-b64ec6eaf7af' as varchar) as source_snapshot_id
+from raw
