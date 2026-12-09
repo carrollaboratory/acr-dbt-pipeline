@@ -5,7 +5,7 @@ with mapping_keys as (
         source_text::text as source_text,
         mapped_code::text as mapped_code,
         count(*) as mapping_count
-    from read_csv('../../data/enrichment/mapdragon_annotations_talon.csv')
+    from read_csv('../../data/cmg_yale_uwash/enrichment/mapdragon_annotations_talon.csv')
     group by 1, 2, 3, 4
 )
 select

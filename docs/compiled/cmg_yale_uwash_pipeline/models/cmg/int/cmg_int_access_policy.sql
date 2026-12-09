@@ -11,7 +11,7 @@ select distinct
   nullif(trim(sup.mesh_ids), '') as mesh_ids,
   list_filter(list_transform(string_split_regex(sup.mesh_ids, '[;,]'), x -> trim(x)), x -> x <> '') as mesh_id_list
 from "acr_dbt_pipeline"."cmg_yale_ds_mc_dev"."cmg_int_anvil_dataset" as ad
-left join read_csv('../../data/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - Datasets 20261130.csv') as sup
+left join read_csv('../../data/cmg_yale_uwash/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - Datasets 20261130.csv') as sup
   on sup.snapshot_url = ad.snapshot_url
 left join "acr_dbt_pipeline"."cmg_yale_ds_mc_dev"."cmg_int_concept_metadata" as permission
   on permission.source_concept = ad.data_use_permission_duo_code

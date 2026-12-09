@@ -123,7 +123,7 @@ with mapping_inputs as (
         uwash.split_text::text as uwash_split_text,
         uwash.was_split as uwash_was_split
     from source_concepts as source
-    inner join read_csv('../../data/enrichment/uwash_split_text_mapping_disease_and_phenotype.csv') as uwash
+    inner join read_csv('../../data/cmg_yale_uwash/enrichment/uwash_split_text_mapping_disease_and_phenotype.csv') as uwash
         on source.raw_text = uwash.original_text
     where starts_with(source.source_snapshot, 'cmg_uwash_')
         and source.source_column in ('disease_description', 'phenotype_description')
@@ -174,7 +174,7 @@ left join (
         mapped_code::text as mapped_code,
         mapped_display::text as mapped_display,
         mapped_system::text as mapped_system
-    from read_csv('../../data/enrichment/mapdragon_annotations_talon.csv')
+    from read_csv('../../data/cmg_yale_uwash/enrichment/mapdragon_annotations_talon.csv')
     where source_system in (
         'https://anvilproject.org//disease_description',
         'https://anvilproject.org//phenotype_description',

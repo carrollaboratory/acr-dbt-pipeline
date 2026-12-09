@@ -2,7 +2,7 @@ with supplement_consent_data as (
 select
 c.*,
 replace(snapshot_url,'https://data.terra.bio/snapshots/','') as source_snapshot_url_id
-from read_csv('../../data/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - Datasets 20261130.csv') c
+from read_csv('../../data/cmg_yale_uwash/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - Datasets 20261130.csv') c
 where institution in ('Yale','UWash')
 ),
 

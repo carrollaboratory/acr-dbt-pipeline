@@ -12,7 +12,7 @@ concept_keys as (
             direct.concept_curie,
             harmonization.harmonized_curie
         )::text as concept_lookup_curie
-    from read_csv('../../data/enrichment/term_trawler/curie_harmonization.csv') as harmonization
+    from read_csv('../../data/cmg_yale_uwash/enrichment/term_trawler/curie_harmonization.csv') as harmonization
     left join model_keys as model
         on model.concept_curie = harmonization.curie
     left join "acr_dbt_pipeline"."cmg_yale_ds_mc_dev"."cmg_int_concepts" as canonical
@@ -29,7 +29,7 @@ concept_keys as (
     from "acr_dbt_pipeline"."cmg_yale_ds_mc_dev"."cmg_int_concepts" as concept
     where not exists (
         select 1
-        from read_csv('../../data/enrichment/term_trawler/curie_harmonization.csv') as harmonization
+        from read_csv('../../data/cmg_yale_uwash/enrichment/term_trawler/curie_harmonization.csv') as harmonization
         where harmonization.curie = concept.concept_curie
     )
 )

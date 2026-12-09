@@ -12,7 +12,7 @@ select
   website::text as website,
   acknowledgements::text as acknowledgments,
   citation_statement::text as citation_statement
-from read_csv('../../data/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - study 20261201.csv')
+from read_csv('../../data/cmg_yale_uwash/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - study 20261201.csv')
 ),
 
 access_policy as (

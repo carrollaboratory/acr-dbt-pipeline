@@ -22,7 +22,7 @@ concepts as (
         concept.display::text as display,
         concept.definition::text as definition
     from model_concepts as concept
-    left join read_csv('../../data/enrichment/term_trawler/concepts.csv') as ontology
+    left join read_csv('../../data/cmg_yale_uwash/enrichment/term_trawler/concepts.csv') as ontology
         on ontology.concept_curie = concept.concept_curie
 
     union all
@@ -34,7 +34,7 @@ concepts as (
         ontology.concept_code::text as concept_code,
         ontology.display::text as display,
         ontology.definition::text as definition
-    from read_csv('../../data/enrichment/term_trawler/concepts.csv') as ontology
+    from read_csv('../../data/cmg_yale_uwash/enrichment/term_trawler/concepts.csv') as ontology
     where not exists (
         select 1
         from model_concepts as model
@@ -58,7 +58,7 @@ concepts as (
     )
     and not exists (
         select 1
-        from read_csv('../../data/enrichment/term_trawler/concepts.csv') as ontology
+        from read_csv('../../data/cmg_yale_uwash/enrichment/term_trawler/concepts.csv') as ontology
         where ontology.concept_curie = hardcoded.concept_curie
     )
 ),

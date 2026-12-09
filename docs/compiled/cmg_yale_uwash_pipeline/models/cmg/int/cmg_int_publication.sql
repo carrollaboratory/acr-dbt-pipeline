@@ -4,7 +4,7 @@ select distinct
   st.access_policy_gid,
   trim(pub.bibliographic_reference)::text as bibliographic_reference,
   pub.website::text as website
-from read_csv('../../data/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - publication 20261201.csv') as pub
+from read_csv('../../data/cmg_yale_uwash/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - publication 20261201.csv') as pub
 left join "acr_dbt_pipeline"."cmg_yale_ds_mc_dev"."cmg_int_study" as st
   on trim(pub.study) = st.study
 where trim(pub.bibliographic_reference) is not null

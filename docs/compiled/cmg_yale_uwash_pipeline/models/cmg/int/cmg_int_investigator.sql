@@ -5,7 +5,7 @@ select distinct
   investigator_institution::text as institution,
   investigator_title::text as investigator_title,
   investigator_email::text as email
-from read_csv('../../data/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - principal_investigator 20261201.csv')
+from read_csv('../../data/cmg_yale_uwash/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - principal_investigator 20261201.csv')
 ),
 
 study_investigator as (

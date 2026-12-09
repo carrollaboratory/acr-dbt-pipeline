@@ -243,7 +243,7 @@ raw_2_1 as (
         
         null::text[] as source_datasets
         
-    from read_csv('../../data/enrichment/mapdragon_annotations_talon.csv')
+    from read_csv('../../data/cmg_yale_uwash/enrichment/mapdragon_annotations_talon.csv')
     group by 1, 2
 ),
 split_2_1 as (
@@ -275,7 +275,7 @@ raw_2_2 as (
         
         null::text[] as source_datasets
         
-    from read_csv('../../data/enrichment/mapdragon_annotations_talon.csv')
+    from read_csv('../../data/cmg_yale_uwash/enrichment/mapdragon_annotations_talon.csv')
     group by 1, 2
 ),
 split_2_2 as (
@@ -307,7 +307,7 @@ raw_2_3 as (
         
         null::text[] as source_datasets
         
-    from read_csv('../../data/enrichment/mapdragon_annotations_talon.csv')
+    from read_csv('../../data/cmg_yale_uwash/enrichment/mapdragon_annotations_talon.csv')
     group by 1, 2
 ),
 split_2_3 as (

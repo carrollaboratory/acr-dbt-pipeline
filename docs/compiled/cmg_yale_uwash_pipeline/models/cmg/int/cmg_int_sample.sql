@@ -9,7 +9,6 @@ select
   sa."source_snapshot",
   sa."source_snapshot_id",
   sa."subject_id",
-  sa."participant_id",
   sa."bam",
   s."subject_gid",
   s."subject_id_descriptor",

@@ -15,7 +15,7 @@ with base as (
   union
 
   select 'mesh:' || trim(mesh.id) as curie
-  from read_csv('../../data/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - Datasets 20261130.csv')
+  from read_csv('../../data/cmg_yale_uwash/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - Datasets 20261130.csv')
   cross join unnest(string_split_regex(mesh_ids, '[;,]')) as mesh(id)
   where institution in ('Yale', 'UWash')
     and mesh_ids is not null
