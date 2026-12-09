@@ -11,7 +11,7 @@ select distinct
   nullif(trim(sup.mesh_ids), '') as mesh_ids,
   list_filter(list_transform(string_split_regex(sup.mesh_ids, '[;,]'), x -> trim(x)), x -> x <> '') as mesh_id_list
 from {{ ref('cmg_int_anvil_dataset') }} as ad
-left join {{ source('cmg_enrichment', 'consent_mapping_datasets') }} as sup
+left join {{ source('cmg_sources', 'consent_mapping_datasets') }} as sup
   on sup.snapshot_url = ad.snapshot_url
 left join {{ ref('cmg_int_concept_metadata') }} as permission
   on permission.source_concept = ad.data_use_permission_duo_code

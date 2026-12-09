@@ -6,7 +6,7 @@ Harmonizers should:
 
 - configure snapshots under `vars.tdr_parquet_sources`, optionally setting a
   per-snapshot `root` when its files are outside `vars.tdr_parquet_root`;
-- declare each snapshot and its tables in `models/cmg/src/_docs/_cmg_sources.yml`;
+- declare snapshot tables under `cmg_sources` in `models/cmg/src/_docs/_cmg_sources.yml`;
   SRC models reference these dbt sources, whose locations use the configuration above;
 - list every harmonized snapshot in `vars.unioned_srcs` (empty or omitted
   defaults to all configured snapshots); optional site and consent filters

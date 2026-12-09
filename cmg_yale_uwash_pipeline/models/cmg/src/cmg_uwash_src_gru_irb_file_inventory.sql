@@ -8,7 +8,7 @@
 {%- set raw_path = tdr_snapshot_path(snapshot, 'file_inventory') -%}
 with raw as (
   select *
-  from {{ source(snapshot, 'file_inventory') }}
+  from {{ source('cmg_sources', snapshot ~ '_file_inventory') }}
 )
 select
   {{ normalize_parquet_columns(raw_path, source_alias='raw') }},

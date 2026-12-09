@@ -12,7 +12,7 @@ select
   website::text as website,
   acknowledgements::text as acknowledgments,
   citation_statement::text as citation_statement
-from {{ source('cmg_enrichment', 'cmg_src_study') }}
+from {{ source('cmg_sources', 'cmg_src_study') }}
 ),
 
 access_policy as (

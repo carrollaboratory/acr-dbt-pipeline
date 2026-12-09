@@ -5,7 +5,7 @@ with mapping_keys as (
         source_text::text as source_text,
         mapped_code::text as mapped_code,
         count(*) as mapping_count
-    from {{ source('cmg_enrichment', 'mapdragon_annotations_talon') }}
+    from {{ source('cmg_sources', 'mapdragon_annotations_talon') }}
     group by 1, 2, 3, 4
 )
 select

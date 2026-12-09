@@ -5,7 +5,7 @@ select distinct
   investigator_institution::text as institution,
   investigator_title::text as investigator_title,
   investigator_email::text as email
-from {{ source('cmg_enrichment', 'cmg_src_study_principal_investigators') }}
+from {{ source('cmg_sources', 'cmg_src_study_principal_investigators') }}
 ),
 
 study_investigator as (

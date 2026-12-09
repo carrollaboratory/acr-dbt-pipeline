@@ -8,7 +8,7 @@
 {%- set raw_path = tdr_snapshot_path(snapshot, 'sample') -%}
 with raw as (
   select *
-  from {{ source(snapshot, 'sample') }}
+  from {{ source('cmg_sources', snapshot ~ '_sample') }}
 )
 -- this snapshot carries both subject_id and Participant_id; fill subject_id from Participant_id
 select

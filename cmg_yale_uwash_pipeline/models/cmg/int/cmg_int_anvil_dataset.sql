@@ -2,7 +2,7 @@ with supplement_consent_data as (
 select
 c.*,
 replace(snapshot_url,'https://data.terra.bio/snapshots/','') as source_snapshot_url_id
-from {{ source('cmg_enrichment', 'consent_mapping_datasets') }} c
+from {{ source('cmg_sources', 'consent_mapping_datasets') }} c
 where institution in ('Yale','UWash')
 ),
 
