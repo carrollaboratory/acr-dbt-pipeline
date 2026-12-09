@@ -9,7 +9,7 @@
 {%- set rename_map = tdr_snapshot_config(snapshot)['column_renames']['subject'] -%}
 with raw as (
   select *
-  from read_parquet('{{ raw_path | replace("'", "''") }}')
+  from {{ source(snapshot, 'subject') }}
 )
 select
   {{ normalize_parquet_columns(raw_path, rename_map=rename_map, source_alias='raw') }},

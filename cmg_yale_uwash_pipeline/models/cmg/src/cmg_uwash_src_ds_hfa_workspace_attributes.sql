@@ -8,7 +8,7 @@
 {%- set raw_path = tdr_snapshot_path(snapshot, 'workspace_attributes') -%}
 with raw as (
   select *
-  from read_parquet('{{ raw_path | replace("'", "''") }}')
+  from {{ source(snapshot, 'workspace_attributes') }}
 )
 select
   {{ normalize_parquet_columns(raw_path, source_alias='raw') }},

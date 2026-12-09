@@ -17,7 +17,7 @@
             'dataset_column': 'source_snapshot'
         }
     ],
-    source('enrichment', 'mapdragon_annotations_talon'): [
+    source('cmg_enrichment', 'mapdragon_annotations_talon'): [
         {
             'text_column': 'source_text',
             'concept_column': 'mapped_code',

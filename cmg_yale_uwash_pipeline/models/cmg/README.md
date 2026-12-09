@@ -148,12 +148,12 @@ Compilation still fails if no schema is available.
 
 ### Early Concept and Vocabulary links
 
-The `tt_concepts` and `tt_vocabulary` tables in the `enrichment` source
-(defined in `models/cmg/enrichment/_sources.yml`) read the term-trawler
-exports as supplied. The `enrichment` source holds the CSV files that enrich the
+The `tt_concepts` and `tt_vocabulary` tables in the `cmg_enrichment` source
+(defined in `src/_docs/_cmg_sources.yml`) read the term-trawler
+exports as supplied. The `cmg_enrichment` source holds the CSV files that enrich the
 study data; each table reads its CSV in place through `external_location`, so
-nothing is materialized. Select it with `--select source:enrichment`, or with
-`source:enrichment+` to include everything built from it. The `model_enums` seed is the source of truth for
+nothing is materialized. Select it with `--select source:cmg_enrichment`, or with
+`source:cmg_enrichment+` to include everything built from it. The `model_enums` seed is the source of truth for
 access-model enum codes, titles, and definitions; those records take precedence
 over term-trawler concept metadata. `cmg_int_concepts` combines both sources and
 `cmg_int_vocabulary` fills missing vocabulary details from `vocabulary_details`.

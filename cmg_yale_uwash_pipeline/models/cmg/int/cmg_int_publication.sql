@@ -4,7 +4,7 @@ select distinct
   st.access_policy_gid,
   trim(pub.bibliographic_reference)::text as bibliographic_reference,
   pub.website::text as website
-from {{ source('enrichment', 'cmg_src_study_publication') }} as pub
+from {{ source('cmg_enrichment', 'cmg_src_study_publication') }} as pub
 left join {{ ref('cmg_int_study') }} as st
   on trim(pub.study) = st.study
 where trim(pub.bibliographic_reference) is not null

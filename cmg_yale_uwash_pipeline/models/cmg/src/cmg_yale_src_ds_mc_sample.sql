@@ -8,7 +8,7 @@
 {%- set raw_path = tdr_snapshot_path(snapshot, 'sample') -%}
 with raw as (
   select *
-  from read_parquet('{{ raw_path | replace("'", "''") }}')
+  from {{ source(snapshot, 'sample') }}
 )
 -- this snapshot has no subject_id; build it from participant_id, then participant_id_2
 select
