@@ -1,5 +1,9 @@
 # Data profiling: analyses and macros
 
+For a configurable ontology text/code inventory, see
+[`cmg_source_concepts.sql`](cmg/cmg_source_concepts.sql) and the
+[source concept extraction guide](../macros/data_cleaning/README.md).
+
 Tools for answering questions like:
 
 - Which datasets fill in which columns?
@@ -25,7 +29,7 @@ them without a namespace (`profile_...`). Ready-made examples for the CMG tables
 
 ## 1. How to run a profiling query
 
-Run every `dbt` command from the `acr_dbt_pipeline/` directory.
+Run every `dbt` command from the `cmg_yale_uwash_pipeline/` directory.
 
 ### Option A: edit an example analysis file and compile it
 
@@ -37,11 +41,11 @@ Run every `dbt` command from the `acr_dbt_pipeline/` directory.
    ```
 
 3. The finished SQL is written to
-   `target/compiled/acr_dbt_pipeline/analysis/cmg/profiling/cmg_profile_column_presence.sql`.
+   `target/compiled/cmg_yale_uwash_pipeline/analysis/cmg/profiling/cmg_profile_column_presence.sql`.
    Run it in R:
 
    ```r
-   path <- "target/compiled/acr_dbt_pipeline/analysis/cmg/profiling/cmg_profile_column_presence.sql"
+   path <- "target/compiled/cmg_yale_uwash_pipeline/analysis/cmg/profiling/cmg_profile_column_presence.sql"
    result <- execute(paste(readLines(path), collapse = "\n"))
    print(result)
    ```
@@ -61,6 +65,40 @@ dbt compile --inline "{{ profile_distinct_counts(ref('cmg_main_sample')) }}"
 ```
 
 Tip: `dbt show` truncates wide tables. Add `--output json` to see every column.
+
+### Table row counts by schema
+
+After each successful build, the runner counts that run's dev and cam base
+tables and saves the results in its dev schema as `schema_table_counts`:
+
+```bash
+scripts/cmg_run_consent_segments.sh --site yale --consent gru
+```
+
+Read or export the stored results with your preferred query tool:
+
+```sql
+select *
+from cmg_yale_gru_dev.schema_table_counts
+order by schema_name, table_name;
+```
+
+`--count-schema NAME` includes additional schemas in each run's counts.
+To refresh counts directly without rebuilding, pass one schema name or a list
+and specify the destination dev schema:
+
+```bash
+dbt run-operation count_schema_tables \
+  --args '{"schemas": ["cmg_yale_gru_dev", "cmg_yale_gru_cam"], "output_schema": "cmg_yale_gru_dev"}'
+```
+
+The results contain `schema_name`, `table_name`, and `row_count`. Each run
+replaces the previous results, excluding the destination table itself from
+counts. Without `output_schema`, the macro uses `pipeline_schema`, falling
+back to the target schema if that variable is absent. `output_table` defaults
+to `schema_table_counts`. Schemas without base tables are reported without
+failing; when none of the requested schemas has base tables, an empty results
+table is saved. No CSV files are created.
 
 ---
 

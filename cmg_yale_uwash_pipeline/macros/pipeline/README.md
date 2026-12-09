@@ -26,7 +26,7 @@ same change in `dbt-pipeline-utils`, and the reverse.
 | Directory | Responsibility |
 | --- | --- |
 | `raw_source_ingestion/` | Resolve configured TDR snapshots and local Parquet files; optionally generate source column projections |
-| `source_selection/` | Validate `enabled_srcs`, enable source models, derive tags, and enforce source model naming |
+| `source_selection/` | Validate `unioned_srcs`, enable source models, derive tags, and enforce source model naming |
 | `main_stage/` | Combine selected, name-aligned source models |
 | `int_stage/` | Apply shared value-cleaning behavior after source union |
 | `shared/` | Small internal helpers required by more than one pipeline stage |

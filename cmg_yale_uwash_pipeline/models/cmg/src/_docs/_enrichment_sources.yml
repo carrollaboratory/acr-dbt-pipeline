@@ -10,7 +10,7 @@ sources:
     tables:
       - name: tt_concepts
         meta:
-          external_location: "read_csv('../../data/src_supplements/term_trawler/concepts.csv')"
+          external_location: "read_csv('../../data/enrichment/term_trawler/concepts.csv')"
         description: >-
           Term-trawler Concept export, already shaped for cmg_stb_concept.
           Ontology labels, definitions, and canonical CURIEs are used as supplied.
@@ -30,7 +30,7 @@ sources:
 
       - name: tt_vocabulary
         meta:
-          external_location: "read_csv('../../data/src_supplements/term_trawler/vocabulary.csv')"
+          external_location: "read_csv('../../data/enrichment/term_trawler/vocabulary.csv')"
         description: Term-trawler Vocabulary export, already shaped for cmg_stb_vocabulary.
         columns:
           - name: vocabulary_prefix
@@ -41,7 +41,7 @@ sources:
 
       - name: tt_curie_harmonization
         meta:
-          external_location: "read_csv('../../data/src_supplements/term_trawler/curie_harmonization.csv')"
+          external_location: "read_csv('../../data/enrichment/term_trawler/curie_harmonization.csv')"
         description: >-
           Supplied source-to-canonical CURIE crosswalk. Used only for metadata
           lookup; original source codes are retained and no repairs are inferred.
@@ -56,14 +56,14 @@ sources:
 
       - name: tt_unmatched_curies
         meta:
-          external_location: "read_csv('../../data/src_supplements/term_trawler/unmatched_curies.csv')"
+          external_location: "read_csv('../../data/enrichment/term_trawler/unmatched_curies.csv')"
         description: >-
           Term-trawler report of source codes for which metadata was not retrieved.
           Retained for review, not used to repair source data or exclude source rows.
 
       - name: consent_mapping_datasets
         meta:
-          external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - Datasets 20261130.csv')"
+          external_location: "read_csv('../../data/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - Datasets 20261130.csv')"
         description: >-
           Dataset-level consent mapping information, including DUO and MeSH terms. 
           Each row corresponds to a dataset and its associated consent details. Data retrieved from
@@ -108,7 +108,7 @@ sources:
 
       - name: consent_mapping_disease_mesh
         meta:
-          external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - Disease_MeSH 20261104.csv')"
+          external_location: "read_csv('../../data/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - Disease_MeSH 20261104.csv')"
         description: >-
           Dataset-level consent mapping information, including DUO and MeSH terms. 
           Data retrieved from dbGaP, TDR, and other relevant sources.
@@ -138,7 +138,7 @@ sources:
 
       - name: consent_mapping_modifiers
         meta:
-          external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - Modifiers  20261104.csv')"
+          external_location: "read_csv('../../data/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - Modifiers  20261104.csv')"
         description: >-
           Dataset-level consent mapping information, including DUO and MeSH terms. 
           Data retrieved from dbGaP, TDR, and other relevant sources.
@@ -156,7 +156,7 @@ sources:
 
       - name: cmg_src_study_funding_source
         meta:
-          external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - funding_source 20261201.csv')"
+          external_location: "read_csv('../../data/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - funding_source 20261201.csv')"
         description: >-
           Study-level metadata found in dbGaP study records.
         columns:
@@ -167,7 +167,7 @@ sources:
             
       - name: cmg_src_study_principal_investigators
         meta:
-          external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - principal_investigator 20261201.csv')"
+          external_location: "read_csv('../../data/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - principal_investigator 20261201.csv')"
         description: >-
           Study-level metadata found in dbGaP study records.
         columns:
@@ -184,7 +184,7 @@ sources:
             
       - name: cmg_src_study_publication
         meta:
-          external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - publication 20261201.csv')"
+          external_location: "read_csv('../../data/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - publication 20261201.csv')"
         description: >-
           Study-level metadata found in dbGaP study records.
         columns:
@@ -199,7 +199,7 @@ sources:
             
       - name: cmg_src_study
         meta:
-          external_location: "read_csv('../../data/src_supplements/AnVIL CMG Consent, DUO and MeSH Mapping - study 20261201.csv')"
+          external_location: "read_csv('../../data/enrichment/AnVIL CMG Consent, DUO and MeSH Mapping - study 20261201.csv')"
         description: >-
           Study-level metadata found in dbGaP study records.
         columns:
@@ -230,7 +230,7 @@ sources:
 
       - name: mapdragon_annotations_talon
         meta:
-          external_location: "read_csv('../../data/src_supplements/mapdragon_annotations_talon.csv')"
+          external_location: "read_csv('../../data/enrichment/mapdragon_annotations_talon.csv')"
         description: >-
           Mappings retrieved from MapDragon for dataset-level annotations.
           Talon was used to export the mappings from MapDragon.
@@ -274,7 +274,7 @@ sources:
             
       - name: uwash_split_text_mapping_disease_and_phenotype
         meta:
-          external_location: "read_csv('../../data/src_supplements/uwash_split_text_mapping_disease_and_phenotype.csv')"
+          external_location: "read_csv('../../data/enrichment/uwash_split_text_mapping_disease_and_phenotype.csv')"
         description: >-
           Join table between source data, and mapdragon mappings for disease and phenotype text.
           Source data is split where necessary to match MapDragon mappings.

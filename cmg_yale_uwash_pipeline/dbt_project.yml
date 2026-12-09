@@ -1,4 +1,4 @@
-name: acr_dbt_pipeline
+name: cmg_yale_uwash_pipeline
 version: 1.0.0
 config-version: 2
 profile: anvil_duckdb
@@ -196,7 +196,7 @@ vars:
     - "none"
 
 models:
-  acr_dbt_pipeline:
+  cmg_yale_uwash_pipeline:
     cmg:
       +tags: ["cmg"]
       src:

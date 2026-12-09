@@ -7,8 +7,8 @@ PROGRAM_ID := "acr"
 STUDY_ID := "cmg"
 PIPELINE_STAGES := "stb"
 # Stage folders resolve to MODELS_STAGE_ROOT/STUDY_ID/<stage>, e.g. models/cmg/stb.
-MODELS_STAGE_ROOT := "acr_dbt_pipeline/models"
-SEEDS_DIR := "acr_dbt_pipeline/seeds/vocabulary"
+MODELS_STAGE_ROOT := "cmg_yale_uwash_pipeline/models"
+SEEDS_DIR := "cmg_yale_uwash_pipeline/seeds/vocabulary"
 
 DD_FORMAT := "ftd_dd"
 # Optional DD version/hash log; blank disables it.
@@ -62,7 +62,7 @@ generate-access-sql:
     just -f {{justfile()}} \
         STB_DD_DIR=utils_resources/data_dictionaries/cam \
         STB_RELEASE_ASSETS="" \
-        STB_STAGE_DIR=acr_dbt_pipeline/models/cmg/cmg_access \
+        STB_STAGE_DIR=cmg_yale_uwash_pipeline/models/cmg/cmg_access \
         STB_TABLE_PREFIX_STAGE=cmg_access \
         STB_FROM_CLAUSE_TEMPLATE="{{ '{{' }} ref('cmg_stb_{base_name}') {{ '}}' }}" \
         generate-stage-model-sql stb

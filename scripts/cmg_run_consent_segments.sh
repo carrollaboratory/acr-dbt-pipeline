@@ -2,7 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_DIR="$(cd -- "$SCRIPT_DIR/../acr_dbt_pipeline" && pwd)"
+PROJECT_DIR="$(cd -- "$SCRIPT_DIR/../cmg_yale_uwash_pipeline" && pwd)"
 CALLER_DIR="$PWD"
 
 DBT_BIN="${DBT_BIN:-dbt}"
@@ -38,7 +38,7 @@ Options:
   --schema-prefix NAME  Schema prefix (default: cmg).
   --schema-suffix NAME  Schema suffix (default: dev).
   --access-schema-suffix NAME  Access schema suffix (default: cam).
-  --profiles-dir PATH   dbt profiles directory (default: acr_dbt_pipeline/).
+  --profiles-dir PATH   dbt profiles directory (default: cmg_yale_uwash_pipeline/).
   --profile NAME        dbt profile override.
   --target NAME         dbt target override.
   --threads COUNT       dbt thread count.
