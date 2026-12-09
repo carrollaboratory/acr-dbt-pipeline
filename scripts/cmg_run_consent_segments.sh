@@ -23,6 +23,7 @@ FULL_REFRESH=false
 usage() {
   cat <<'EOF'
 Run the CMG pipeline by configured site and consent, writing each run to its own schemas.
+Save each run's dev/cam table counts in its dev schema as schema_table_counts.
 
 Usage:
   scripts/cmg_run_consent_segments.sh [options]
@@ -31,7 +32,7 @@ Options:
   --site VALUE          Select a configured site; repeat to combine sites.
                         Accepts names such as yale or cmg_yale. Defaults to all.
   --consent VALUE       Run one consent; repeat to run each separately. Defaults to all.
-  --count-schema NAME   Count base-table rows in a schema after builds; repeat for more.
+  --count-schema NAME   Include an additional schema in each run's counts; repeat for more.
   --list                List configured consent values and matching snapshots.
   --dry-run             Print the dbt commands without running them.
   --schema-prefix NAME  Schema prefix (default: cmg).
@@ -274,38 +275,38 @@ for group_line in "${group_lines[@]}"; do
     printf '  command:'
     printf ' %q' "${command[@]}"
     printf '\n'
-    continue
+  else
+    printf '[%s/%s] sites=%s consent=%s schema=%s access_schema=%s sources=%s\n' \
+      "$index" "$total" "$site_scope" "$consent" "$schema" "$access_schema" "$source_count"
+    "${command[@]}"
   fi
 
-  printf '[%s/%s] sites=%s consent=%s schema=%s access_schema=%s sources=%s\n' \
-    "$index" "$total" "$site_scope" "$consent" "$schema" "$access_schema" "$source_count"
-  "${command[@]}"
-done
-
-if ((${#COUNT_SCHEMAS[@]} > 0)); then
   count_args="$(
-    python - "${COUNT_SCHEMAS[@]}" <<'PY'
+    python - "$schema" "$access_schema" "${COUNT_SCHEMAS[@]}" <<'PY'
 import json
 import sys
 
-print(json.dumps({"schemas": sys.argv[1:]}, separators=(",", ":")))
+schema, access_schema, *extra_schemas = sys.argv[1:]
+print(json.dumps({
+    "schemas": list(dict.fromkeys([schema, access_schema, *extra_schemas])),
+    "output_schema": schema,
+}, separators=(",", ":")))
 PY
   )"
   count_command=("$DBT_BIN" run-operation count_schema_tables --profiles-dir "$PROFILES_DIR")
   [[ -n "$PROFILE" ]] && count_command+=(--profile "$PROFILE")
   [[ -n "$TARGET" ]] && count_command+=(--target "$TARGET")
   [[ -n "$THREADS" ]] && count_command+=(--threads "$THREADS")
-  count_command+=(--args "$count_args")
+  count_command+=(--vars "$vars_json" --args "$count_args")
 
   if [[ "$MODE" == "dry-run" ]]; then
-    printf 'Table-count analysis schemas: %s\n' "$(IFS=', '; printf '%s' "${COUNT_SCHEMAS[*]}")"
+    printf 'Table-count results: %s.schema_table_counts\n' "$schema"
     printf '  count args=%s\n' "$count_args"
     printf '  command:'
     printf ' %q' "${count_command[@]}"
     printf '\n'
   else
-    printf 'Running table-count analysis for schemas: %s\n' \
-      "$(IFS=', '; printf '%s' "${COUNT_SCHEMAS[*]}")"
+    printf 'Saving table counts to %s.schema_table_counts\n' "$schema"
     "${count_command[@]}"
   fi
-fi
+done
