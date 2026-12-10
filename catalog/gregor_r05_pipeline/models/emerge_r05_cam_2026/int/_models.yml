@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  # - name: cmg_int_concepts
+  #   description: >-
+  #     Unified Concept table combining the access model enums and ontology
+  #     concepts.
+  #   columns:
+  #     - name: concept_curie
+  #       tests:
+  #         - not_null
+  #         - unique
+  #         - curie_format

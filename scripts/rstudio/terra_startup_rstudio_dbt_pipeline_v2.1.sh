@@ -1,13 +1,10 @@
 #!/bin/bash
 
-'''
-Setup script for Terra RStudio environment with dbt pipeline.
-Requires R 4.5.1, Bioconductor 3.21, and Python 3.12.3.
-
-Requirements are satisfied for:
-Developing and running dbt pipelines
-"AnVIL-DD-Extract" - Pull data from DUOS and TDR apis
-'''
+#Setup script for Terra RStudio environment with dbt pipeline.
+#Requires R 4.5.1, Bioconductor 3.21, and Python 3.12.3.
+#Requirements are satisfied for:
+#Developing and running dbt pipelines
+#"AnVIL-DD-Extract" - Pull data from DUOS and TDR apis
 
 set -euo pipefail
 
