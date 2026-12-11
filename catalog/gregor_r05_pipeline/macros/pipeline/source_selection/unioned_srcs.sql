@@ -1,6 +1,6 @@
 {# Returns the harmonization's complete snapshot. #}
 {%- macro unioned_srcs() -%}
-  {%- set configured_names = tdr_parquet_sources().keys() | list -%}
+  {%- set configured_names = parquet_sources().keys() | list -%}
   {%- set names = var('unioned_srcs', configured_names) -%}
   {%- if names is none -%}
     {%- set names = configured_names -%}
@@ -14,7 +14,7 @@
     {{- exceptions.raise_compiler_error('No configured Parquet snapshots are available to union') -}}
   {%- endif -%}
   {%- for name in names -%}
-    {%- do tdr_snapshot_config(name) -%}
+    {%- do parquet_snapshot_config(name) -%}
   {%- endfor -%}
   {{- return(names) -}}
 {%- endmacro -%}

@@ -1,5 +1,5 @@
 {%- macro src_model_key(name) -%}
-  {%- set cfg = tdr_snapshot_config(name) -%}
+  {%- set cfg = parquet_snapshot_config(name) -%}
   {%- set prefix = cfg.get('site') ~ '_' -%}
   {%- if not name.startswith(prefix) -%}
     {{- exceptions.raise_compiler_error(

@@ -45,11 +45,11 @@ union all by name
         {%- do seen.append(row[0] | lower) -%}
       {%- endfor -%}
     {%- endif -%}
-    {%- set disabled_tables = var('disabled_src_tables', []) -%}
+    {%- set disabled_tables = var('disabled_src_tables', []) or [] -%}
     {%- for name in schema_only_names -%}
       {%- if (name ~ '.' ~ table_name) not in disabled_tables -%}
-        {%- set rename_map = tdr_snapshot_config(name).get('column_renames', {}).get(table_name, {}) -%}
-        {%- set path = tdr_snapshot_path(name, table_name) -%}
+        {%- set rename_map = parquet_snapshot_config(name).get('column_renames', {}).get(table_name, {}) -%}
+        {%- set path = parquet_snapshot_path(name, table_name) -%}
         {%- set columns = run_query(
           "describe select * from read_parquet('" ~ (path | replace("'", "''")) ~ "')"
         ) -%}

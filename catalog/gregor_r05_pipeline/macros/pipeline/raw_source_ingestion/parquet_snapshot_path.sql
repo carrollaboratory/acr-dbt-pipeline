@@ -1,6 +1,6 @@
 {# Architecture-owned: resolves a snapshot/table pair to a local Parquet glob. #}
-{%- macro tdr_snapshot_path(name, table_name) -%}
-  {%- set snapshot = tdr_snapshot_config(name) -%}
+{%- macro parquet_snapshot_path(name, table_name) -%}
+  {%- set snapshot = parquet_snapshot_config(name) -%}
   {%- set path = snapshot.get('path', '') | trim -%}
   {%- if not path -%}
     {{- exceptions.raise_compiler_error(
@@ -22,7 +22,7 @@
       "Parquet path for snapshot '" ~ name ~ "' must be local, not a URL: " ~ path
     ) -}}
   {%- endif -%}
-  {%- set path = tdr_parquet_root(snapshot.get('root', '')) ~ '/' ~ path.lstrip('/') -%}
+  {%- set path = parquet_root(snapshot.get('root', '')) ~ '/' ~ path.lstrip('/') -%}
   {%- set export_table = snapshot.get('table_names', {}).get(table_name, table_name) -%}
   {{- return(path | replace('{table}', export_table)) -}}
 {%- endmacro -%}

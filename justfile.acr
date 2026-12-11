@@ -1,14 +1,17 @@
 import "pipeline.just"
 
 # ACR/AnVIL study configuration. Override defaults with NAME=value on the command line.
-# Only STB is generated from data dictionaries: SRC and MAIN are Parquet macro
-# models, and INT and _global_id_map are hand-written.
+# STB is generated from data dictionaries; SRC models use Parquet macros.
 PROGRAM_ID := "acr"
 STUDY_ID := "gr05"
 PIPELINE_STAGES := "stb"
 # Stage folders resolve to MODELS_STAGE_ROOT/STUDY_ID/<stage>.
 MODELS_STAGE_ROOT := "catalog/gregor_r05_pipeline/models/gregor_r05_cam_2026"
 SEEDS_DIR := "catalog/gregor_r05_pipeline/seeds/vocabulary"
+SRC_TABLES := "participant condition"
+SRC_PROJECT := "catalog/gregor_r05_pipeline/dbt_project.yml"
+SRC_OUTPUT := "catalog/gregor_r05_pipeline/models/gregor_r05_cam_2026/src"
+SRC_SOURCE_NAME := "gr05_sources"
 
 DD_FORMAT := "ftd_dd"
 # Optional DD version/hash log; blank disables it.
@@ -56,6 +59,16 @@ TEST_MATCH_PREFIX := ""
 RELEASE_REPO := PROGRAM_RELEASE_REPO
 RELEASE_INTERNAL_PATH := ""
 RELEASE_OUTPUT_PATH := ""
+
+generate-parquet-sources:
+    python -m dbt_pipeline_utils.p_utils.actions.generate_parquet_src \
+        --project "$SRC_PROJECT" --output "$SRC_OUTPUT" \
+        --source-name "$SRC_SOURCE_NAME" --tables "$SRC_TABLES" --only sources
+
+generate-parquet-src:
+    python -m dbt_pipeline_utils.p_utils.actions.generate_parquet_src \
+        --project "$SRC_PROJECT" --output "$SRC_OUTPUT" \
+        --source-name "$SRC_SOURCE_NAME" --tables "$SRC_TABLES"
 
 # Ad hoc common access model SQL from the CAM data dictionaries, via the stb stage.
 generate-access-sql:
