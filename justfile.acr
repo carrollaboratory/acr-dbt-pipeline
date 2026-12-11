@@ -1,14 +1,14 @@
 import "pipeline.just"
 
-# ACR/AnVIL CMG configuration. Override defaults with NAME=value on the command line.
+# ACR/AnVIL study configuration. Override defaults with NAME=value on the command line.
 # Only STB is generated from data dictionaries: SRC and MAIN are Parquet macro
 # models, and INT and _global_id_map are hand-written.
 PROGRAM_ID := "acr"
-STUDY_ID := "cmg"
+STUDY_ID := "gr05"
 PIPELINE_STAGES := "stb"
-# Stage folders resolve to MODELS_STAGE_ROOT/STUDY_ID/<stage>, e.g. models/cmg/stb.
-MODELS_STAGE_ROOT := "cmg_yale_uwash_pipeline/models"
-SEEDS_DIR := "cmg_yale_uwash_pipeline/seeds/vocabulary"
+# Stage folders resolve to MODELS_STAGE_ROOT/STUDY_ID/<stage>.
+MODELS_STAGE_ROOT := "catalog/gregor_r05_pipeline/models/gregor_r05_cam_2026"
+SEEDS_DIR := "catalog/gregor_r05_pipeline/seeds/vocabulary"
 
 DD_FORMAT := "ftd_dd"
 # Optional DD version/hash log; blank disables it.
@@ -62,7 +62,7 @@ generate-access-sql:
     just -f {{justfile()}} \
         STB_DD_DIR=utils_resources/data_dictionaries/cam \
         STB_RELEASE_ASSETS="" \
-        STB_STAGE_DIR=cmg_yale_uwash_pipeline/models/cmg/cmg_access \
-        STB_TABLE_PREFIX_STAGE=cmg_access \
-        STB_FROM_CLAUSE_TEMPLATE="{{ '{{' }} ref('cmg_stb_{base_name}') {{ '}}' }}" \
+        STB_STAGE_DIR=catalog/gregor_r05_pipeline/models/gregor_r05_cam_2026/gr05_access \
+        STB_TABLE_PREFIX_STAGE=gr05_access \
+        STB_FROM_CLAUSE_TEMPLATE="{{ '{{' }} ref('gr05_stb_{base_name}') {{ '}}' }}" \
         generate-stage-model-sql stb
