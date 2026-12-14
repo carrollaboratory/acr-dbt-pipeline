@@ -8,7 +8,7 @@ sources:
       # - name: tt_concepts
       #   tags: ["gr05_enrichment"]
       #   meta:
-      #     external_location: "read_csv('../../data/gregor_gr05/enrichment/term_trawler/concepts.csv')"
+      #     external_location: "read_csv('~/pipelines/data/gregor_gr05/enrichment/term_trawler/concepts.csv')"
       #   description: >-
       #     Term-trawler Concept export, already shaped for gr05_stb_concept.
       #     Ontology labels, definitions, and canonical CURIEs are used as supplied.
@@ -29,7 +29,7 @@ sources:
       # - name: tt_vocabulary
       #   tags: ["gr05_enrichment"]
       #   meta:
-      #     external_location: "read_csv('../../data/gregor_gr05/enrichment/term_trawler/vocabulary.csv')"
+      #     external_location: "read_csv('~/pipelines/data/gregor_gr05/enrichment/term_trawler/vocabulary.csv')"
       #   description: Term-trawler Vocabulary export, already shaped for gr05_stb_vocabulary.
       #   columns:
       #     - name: vocabulary_prefix
@@ -41,7 +41,7 @@ sources:
       # - name: tt_curie_harmonization
       #   tags: ["gr05_enrichment"]
       #   meta:
-      #     external_location: "read_csv('../../data/gregor_gr05/enrichment/term_trawler/curie_harmonization.csv')"
+      #     external_location: "read_csv('~/pipelines/data/gregor_gr05/enrichment/term_trawler/curie_harmonization.csv')"
       #   description: >-
       #     Supplied source-to-canonical CURIE crosswalk. Used only for metadata
       #     lookup; original source codes are retained and no repairs are inferred.
@@ -57,7 +57,7 @@ sources:
       # - name: tt_unmatched_curies
       #   tags: ["gr05_enrichment"]
       #   meta:
-      #     external_location: "read_csv('../../data/gregor_gr05/enrichment/term_trawler/unmatched_curies.csv')"
+      #     external_location: "read_csv('~/pipelines/data/gregor_gr05/enrichment/term_trawler/unmatched_curies.csv')"
       #   description: >-
       #     Term-trawler report of source codes for which metadata was not retrieved.
       #     Retained for review, not used to repair source data or exclude source rows.
@@ -66,7 +66,7 @@ sources:
       - name: mapdragon_annotations_talon
         tags: ["gr05_enrichment"]
         meta:
-          external_location: "read_csv('../../data/gregor_gr05/enrichment/mapdragon_annotations_talon_gr05.csv')"
+          external_location: "read_csv('~/pipelines/data/gregor_gr05/enrichment/mapdragon_annotations_talon_gr05.csv')"
         description: >-
           Mappings retrieved from MapDragon for dataset-level annotations.
           Talon was used to export the mappings from MapDragon.
