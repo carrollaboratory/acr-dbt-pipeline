@@ -10,7 +10,7 @@
 
 source("~/pipelines/acr-dbt-pipeline/scripts/rstudio/query_helpers.R")
 
-drv <- duckdb(dbdir = "~/pipelines/data/gregor_r05_gru_hmb_2026.duckdb")
+drv <- duckdb(dbdir = "~/pipelines/data/gregor_r05/harmonized/gregor_r05_gru_hmb_2026.duckdb")
 con <- dbConnect(drv)
 # dbDisconnect(con)
 
@@ -53,7 +53,7 @@ order by source_system
 
 table_names <- execute(
   "SELECT * FROM information_schema.tables 
-  where table_schema like '%cmg_yale_uwash_cam'
+
   "
 )
 
