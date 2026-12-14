@@ -80,19 +80,19 @@ models:
     int:
       +materialized: table
       +tags: ["int"]
-      +disabled: true
+      +enabled: false
     stb:
       +materialized: table
       +tags: ["stb"]
-      +disabled: true
+      +enabled: false
     gr05_access:
       +materialized: table
       +tags: ["access"]
-      +disabled: true
+      +enabled: false
     helpers:
       +materialized: table
       +tags: ["helpers"]
-      +disabled: true
+      +enabled: false
 
 flags:
   fail_fast: true
