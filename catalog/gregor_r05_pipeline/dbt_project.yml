@@ -70,29 +70,30 @@ vars:
 
 models:
   gregor_r05_cam_2026:
-    +tags: ["gr05"]
-    src:
-      +materialized: table
-      +tags: ["src"]
-    main:
-      +materialized: table
-      +tags: ["main"]
-    int:
-      +materialized: table
-      +tags: ["int"]
-      +enabled: false
-    stb:
-      +materialized: table
-      +tags: ["stb"]
-      +enabled: false
-    gr05_access:
-      +materialized: table
-      +tags: ["access"]
-      +enabled: false
-    helpers:
-      +materialized: table
-      +tags: ["helpers"]
-      +enabled: false
+    gregor_r05_cam_2026:
+      +tags: ["gr05"]
+      src:
+        +materialized: table
+        +tags: ["src"]
+      main:
+        +materialized: table
+        +tags: ["main"]
+      int:
+        +materialized: table
+        +tags: ["int"]
+        +enabled: false
+      stb:
+        +materialized: table
+        +tags: ["stb"]
+        +enabled: false
+      gr05_access:
+        +materialized: table
+        +tags: ["access"]
+        +enabled: false
+      helpers:
+        +materialized: table
+        +tags: ["helpers"]
+        +enabled: false
 
 flags:
   fail_fast: true
