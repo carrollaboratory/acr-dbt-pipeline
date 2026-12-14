@@ -49,13 +49,13 @@ vars:
   # --select tag:gru+ or --select tag:gr05,tag:gru
   parquet_sources:
     gr05_gru:
-      root: "~/pipelines/data/gregor_r05/gregor_raw"
+      root: "~/pipelines/data/gregor_r05/gregor_raw/AnVIL_GREGoR_R05_GRU_HMB_202612"
       path: "ANVIL_GREGoR_R05_GRU_20260402_ANV5_202604171312/{table}-*.parquet"
       snapshot_id: "0c725a57-9c23-4489-bcab-9a692de19e09"
       site: gr05
       consent: gru
     gr05_hmb:
-      root: "~/pipelines/data/gregor_r05/gregor_raw"
+      root: "~/pipelines/data/gregor_r05/gregor_raw//AnVIL_GREGoR_R05_GRU_HMB_202612"
       path: "ANVIL_GREGoR_R05_HMB_20260402_ANV5_202604171325/{table}-*.parquet"
       snapshot_id: "23c98acf-28f3-47bf-8c57-33e26d6010ff"
       site: gr05
