@@ -1,3 +1,16 @@
+
+if(!require("duckdb")) install.packages("duckdb")
+if(!require("DBI")) install.packages("DBI")
+if(!require("tidyverse")) install.packages("tidyverse")
+if(!require("openxlsx")) install.packages("openxlsx")
+if(!require("knitr")) install.packages("knitr")
+library(duckdb)
+library(DBI)
+library(tidyverse)
+library(openxlsx)
+library(knitr)
+
+
 bucket <- Sys.getenv("WORKSPACE_BUCKET")
 if (bucket == "") {
   bucket <- "bucket_placeholder"

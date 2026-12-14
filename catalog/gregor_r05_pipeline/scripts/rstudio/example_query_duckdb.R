@@ -1,28 +1,18 @@
 # ============================================================================
 # Tool to query tables in the duckdb database.
-# ============================================================================
 
-if(!require("duckdb")) install.packages("duckdb")
-if(!require("DBI")) install.packages("DBI")
-if(!require("tidyverse")) install.packages("tidyverse")
-if(!require("openxlsx")) install.packages("openxlsx")
-if(!require("knitr")) install.packages("knitr")
-library(duckdb)
-library(DBI)
-library(tidyverse)
-library(openxlsx)
-library(knitr)
-
-drv <- duckdb(dbdir = "~/pipelines/data/cmg_yale_uwash/acr_dbt_pipeline.duckdb")
-con <- dbConnect(drv)
-# dbDisconnect(con)
-
-source("~/acr-dbt-pipeline/scripts/rstudio/query_helpers.R")
 # Helpers Usage:
 #   r <- execute("select ...")
 #   print_table(r)                                  # copy into a Google Doc
 #   save_csv(r)                                     # default file
 #   save_csv(r, "yale_gru_files.csv", dir = "~/pipelines/data/analysis/cmg")
+# ============================================================================
+
+source("~/pipelines/acr-dbt-pipeline/scripts/rstudio/query_helpers.R")
+
+drv <- duckdb(dbdir = "~/pipelines/data/gregor_r05_gru_hmb_2026.duckdb")
+con <- dbConnect(drv)
+# dbDisconnect(con)
 
 # ============================================================================
 # Analysis 
