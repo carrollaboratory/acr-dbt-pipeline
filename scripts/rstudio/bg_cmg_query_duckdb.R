@@ -20,7 +20,7 @@ if (bucket == "") {
   bucket <- "bucket_placeholder"
 }
 
-drv <- duckdb(dbdir = "~/pipelines/data/acr_dbt_pipeline.duckdb")
+drv <- duckdb(dbdir = "~/pipelines/data/cmg_yale_uwash/acr_dbt_pipeline.duckdb")
 con <- dbConnect(drv)
 # dbDisconnect(con)
 
@@ -460,8 +460,44 @@ r <- execute(
 
 table_names <- execute(
   "SELECT * FROM information_schema.tables 
-   WHERE (table_name like '%cmg_main%')"
+  where table_schema like '%cmg_yale_uwash_cam'
+  "
 )
+
+# ------------------------------------------
+
+schema <- execute(
+  "
+SELECT 
+    table_name,
+    column_name,
+    data_type,
+    ordinal_position
+FROM information_schema.columns
+WHERE table_schema = 'cmg_yale_uwash_cam'
+ORDER BY table_name, ordinal_position;
+  "
+)
+save_csv(r, "cam_access_schema.csv", dir = "~/pipelines/data/cmg_yale_uwash")
+
+
+
+table_metadata <- execute(
+  "
+SELECT 
+    c.table_name,
+    c.column_name,
+    c.data_type
+FROM information_schema.columns c
+JOIN information_schema.tables t 
+    ON c.table_schema = t.table_schema 
+    AND c.table_name = t.table_name
+WHERE c.table_schema = 'cmg_yale_uwash_cam'
+  AND t.table_type = 'BASE TABLE'
+ORDER BY c.table_name, c.ordinal_position;
+  "
+)
+save_csv(table_metadata, "cam_access_columns.csv", dir = "~/pipelines/data/cmg_yale_uwash")
 
 
 # ------------------------------------------
