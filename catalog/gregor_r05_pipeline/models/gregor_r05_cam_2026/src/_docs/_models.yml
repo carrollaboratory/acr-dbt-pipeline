@@ -3,11 +3,7 @@ version: 2
 models:
 - name: gr05_src_gru_participant
   description: Normalizes a raw source table.
-- name: gr05_src_gru_condition
-  description: Normalizes a raw source table.
 - name: gr05_src_hmb_participant
-  description: Normalizes a raw source table.
-- name: gr05_src_hmb_condition
   description: Normalizes a raw source table.
 - name: gr05_src_gru_anvil_dataset
   description: Normalizes a raw source table.
