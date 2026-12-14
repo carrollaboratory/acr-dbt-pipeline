@@ -7,4 +7,4 @@ select
     concept_code::text as concept_code,
     display::text as display,
     definition::text as definition
-from {{ ref('cmg_int_concepts') }}
+from {{ ref('gr05_int_concepts') }}

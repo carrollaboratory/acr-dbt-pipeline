@@ -11,5 +11,5 @@ select distinct
     cast(null as integer) as "age_at_first_engagement",
     access_policy_gid::text as "access_policy_id",
     study_gid::text as "study_id"
-from {{ ref('cmg_int_subject') }}
+from {{ ref('gr05_int_subject') }}
 where subject_id is not null

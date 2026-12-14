@@ -6,5 +6,5 @@ select distinct
     email::text as "email",
     access_policy_gid::text as "access_policy_id",
     study_gid::text as "study_id"
-from {{ ref('cmg_int_investigator') }}
+from {{ ref('gr05_int_investigator') }}
 where study_gid is not null

@@ -4,5 +4,5 @@ select distinct
     website::text as "website",
     access_policy_gid::text as "access_policy_id",
     study_gid::text as "study_id"
-from {{ ref('cmg_int_publication') }}
+from {{ ref('gr05_int_publication') }}
 where study_gid is not null

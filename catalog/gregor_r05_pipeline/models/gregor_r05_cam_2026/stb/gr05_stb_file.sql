@@ -14,5 +14,5 @@ select distinct
     cast(null as text) as "availability",
     access_policy_gid::text as "access_policy_id",
     study_gid::text as "study_id"
-from {{ ref('cmg_int_file_inventory') }}
+from {{ ref('gr05_int_file_inventory') }}
 where file_id is not null

@@ -1,272 +1,1139 @@
+version: 2
 models:
-- name: gr05_stb_virtualbiorepository_contact
-  description: Linking table generated for a multivalued slot on 
-    VirtualBiorepository.
-  columns:
-  - name: virtualbiorepository_vbr_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_virtualbiorepository')
-          field: '"vbr_id"'
-          column_name: '"VirtualBiorepository_vbr_id"'
-  - name: contact_id
-    description: 'The individual to contact with questions about this record.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_investigator')
-          field: '"id"'
-          column_name: '"contact_id"'
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"VirtualBiorepository_vbr_id"'
-        - '"contact_id"'
-- name: gr05_stb_encounterdefinition_activity_definition_id
-  description: Linking table generated for a multivalued slot on 
-    EncounterDefinition.
-  columns:
-  - name: encounterdefinition_encounter_definition_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_encounterdefinition')
-          field: '"encounter_definition_id"'
-          column_name: '"EncounterDefinition_encounter_definition_id"'
-  - name: activity_definition_id_activity_definition_id
-    description: 'Unique identifier for this Activity Definition.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_activitydefinition')
-          field: '"activity_definition_id"'
-          column_name: '"activity_definition_id_activity_definition_id"'
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"EncounterDefinition_encounter_definition_id"'
-        - '"activity_definition_id_activity_definition_id"'
-- name: gr05_stb_synonym
-  description: Alternate display names for concepts.
+- name: any
+  description: Table for Any
+  config:
+    contract:
+      enforced: true
   columns:
   - name: id
-    tests:
+    description: ''
+    data_type: integer
+    data_tests:
+    - not_null
+    - unique
+- name: accesspolicy
+  description: The access policy that describes the controls around use of data
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: access_policy_id
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
+    - not_null
+    - unique
+  - name: data_use_accession
+    description: Accession used to provision access to the record, eg, a dbGaP phsID.
+    data_type: text
+    data_tests:
+    - uri_or_curie_format
+  - name: data_use_permission
+    description: Broad category of restrictions on data use.
+    data_type: text
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - DUO:0000004
+          - DUO:0000006
+          - DUO:0000007
+          - DUO:0000011
+          - DUO:0000042
+  - name: disease_limitation_source_code
+    description: If the access is limited to a specific disease purpose, it is specified here. This is a short code that may be used.
+    data_type: text
+  - name: disease_limitation_source_text
+    description: If the access is limited to a specific disease purpose, it is specified here. This is the original text description.
+    data_type: text
+  - name: disease_limitation_concept
+    description: If the access is limited to a specific disease purpose, it is specified here. This is an assigned standardized term. It may be assigned secondhand and therefore not be guaranteed computable with respect to the original limitations.
+    data_type: text
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('concept')
+          field: concept_curie
+          column_name: disease_limitation_concept
+  - name: access_description
+    description: Any additional information to support access requests.
+    data_type: text
+  - name: website
+    description: Website with more information about this entity.
+    data_type: text
+    data_tests:
+    - valid_uri_format
+- name: study
+  description: Study Metadata
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: parent_study
+    description: The parent study for this study, if it is a nested study.
+    data_type: text
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: parent_study
+  - name: study_title
+    description: Full Study Title
+    data_type: text
+    data_tests:
+    - not_null
+  - name: study_code
+    description: Unique identifier for the study (generally a short acronym)
+    data_type: text
+    data_tests:
+    - not_null
+  - name: study_short_name
+    description: Short name for the study
+    data_type: text
+  - name: study_description
+    description: Brief description of the study (2-4 sentences)
+    data_type: text
+    data_tests:
+    - not_null
+  - name: website
+    description: Website with more information about this entity.
+    data_type: text
+    data_tests:
+    - valid_uri_format
+  - name: acknowledgments
+    description: Funding statement and acknowledgments for this study
+    data_type: text
+  - name: citation_statement
+    description: Statement that secondary data users should use to acknowledge use of this study or dataset. E.g., "The results analyzed and <published or shown> here are based in whole or in part upon data generated by the INCLUDE (INvestigation of Co-occurring conditions across the Lifespan to Understand Down syndromeE) Project <insert accession number(s) and/or study DOI(s)>, and were accessed from the INCLUDE Data Hub and <insert other database(s)>."
+    data_type: text
+  - name: do_id
+    description: Digital Object Identifier (DOI) for this Record.
+    data_type: text
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('doi')
+          field: do_id
+          column_name: do_id
+  - name: access_policy_id
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
+  - name: study_id
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
+    - not_null
+    - unique
+- name: studymetadata
+  description: Additional features about studies that may not apply to all studies
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: study_id
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
+    - not_null
+    - unique
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+  - name: selection_criteria
+    description: Brief description of inclusion and/or exclusion criteria for the study
+    data_type: text
+  - name: vbr_id
+    description: Information about the study's Virtual Biorepository, if participating
+    data_type: text
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('virtualbiorepository')
+          field: vbr_id
+          column_name: vbr_id
+  - name: expected_number_of_participants
+    description: Total expected number of participants to be recruited.
+    data_type: integer
+    data_tests:
+    - not_null
+  - name: actual_number_of_participants
+    description: Total participants included at this time.
+    data_type: integer
+    data_tests:
+    - not_null
+  - name: access_policy_id
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
+- name: virtualbiorepository
+  description: An organization that can provide access to specimen for further analysis.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: vbr_id
+    description: Information about the study's Virtual Biorepository, if participating
+    data_type: text
+    data_tests:
+    - not_null
+    - unique
+  - name: name
+    description: Name of the entity.
+    data_type: text
+  - name: institution
+    description: Name of the institution this record is associated with.
+    data_type: text
+  - name: website
+    description: Website with more information about this entity.
+    data_type: text
+    data_tests:
+    - valid_uri_format
+  - name: vbr_readme
+    description: Instructions for contacting or requesting samples from Virtual Biorepository, if participating
+    data_type: text
+  - name: access_policy_id
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
+  - name: study_id
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: doi
+  description: A DOI is a permanent reference with metadata about a digital object.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: do_id
+    description: Digital Object Identifier (DOI) for this Record.
+    data_type: text
+    data_tests:
+    - not_null
+    - unique
+    - valid_uri_format
+  - name: bibliographic_reference
+    description: Text use to reference this Record.
+    data_type: text
+  - name: access_policy_id
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
+  - name: study_id
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: investigator
+  description: An individual who made contributions to the collection, analysis, or sharing of data.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: id
+    description: ''
+    data_type: integer
+    data_tests:
+    - not_null
+    - unique
+  - name: name
+    description: Name of the entity.
+    data_type: text
+  - name: institution
+    description: Name of the institution this record is associated with.
+    data_type: text
+  - name: investigator_title
+    description: The title of the Investigator, eg, "Assistant Professor"
+    data_type: text
+  - name: email
+    description: An email address to reach the entity.
+    data_type: text
+  - name: access_policy_id
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
+  - name: study_id
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: publication
+  description: Information about a specific publication.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: id
+    description: ''
+    data_type: integer
+    data_tests:
+    - not_null
+    - unique
+  - name: bibliographic_reference
+    description: Text use to reference this Record.
+    data_type: text
+  - name: website
+    description: Website with more information about this entity.
+    data_type: text
+    data_tests:
+    - valid_uri_format
+  - name: access_policy_id
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
+  - name: study_id
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: subject
+  description: This entity is the subject about which data or references are recorded. This includes the idea of a human participant in a study, a cell line, an animal model, or any other similar entity.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: subject_id
+    description: INCLUDE Global ID for the Subject
+    data_type: text
+    data_tests:
+    - not_null
+    - unique
+  - name: subject_type
+    description: Type of entity this record represents
+    data_type: text
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - CAMO:0000024
+          - CAMO:0000025
+          - CAMO:0000026
+          - CAMO:0000027
+          - CAMO:0000028
+          - snomedct:261665006
+          - snomedct:74964007
+  - name: organism_type
+    description: Organism Type, typically from NCBITaxon.
+    data_type: text
+    data_tests:
+    - uri_or_curie_format
+  - name: access_policy_id
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
+  - name: study_id
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: demographics
+  description: Basic participant demographics summary
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: subject_id
+    description: INCLUDE Global ID for the Subject
+    data_type: text
+    data_tests:
+    - not_null
+    - unique
+    - relationships:
+        arguments:
+          to: ref('subject')
+          field: subject_id
+          column_name: subject_id
+  - name: sex
+    description: Sex of Participant
+    data_type: text
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - snomedct:248152002
+          - snomedct:248153007
+          - snomedct:261665006
+          - snomedct:74964007
+  - name: ethnicity
+    description: Ethnicity of Participant
+    data_type: text
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - CDCREC:2135-2
+          - CDCREC:2186-5
+          - snomedct:261665006
+          - snomedct:74964007
+  - name: age_at_last_vital_status
+    description: Age in days when participant's vital status was last recorded
+    data_type: integer
+  - name: vital_status
+    description: Whether participant is alive or dead
+    data_type: text
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - snomedct:419099009
+          - snomedct:438949009
+          - snomedct:261665006
+  - name: age_at_first_engagement
+    description: Age in days of Participant at first recorded study event (enrollment, visit, observation, sample collection, survey completion, etc.). Age at enrollment is preferred, if available.
+    data_type: integer
+  - name: access_policy_id
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
+  - name: study_id
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: person
+  description: Links Subjects across study contexts. All Subjects in a given person record are known to be the same individual.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: person_id
+    description: Global ID for the Person record
+    data_type: text
+    data_tests:
+    - not_null
+    - unique
+  - name: access_policy_id
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
+  - name: study_id
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: family
+  description: A group of individuals of some relation who are grouped together in a study.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: family_id
+    description: Global ID for the Family
+    data_type: text
+    data_tests:
+    - not_null
+    - unique
+  - name: family_type
+    description: Describes the 'type' of study family, eg, trio.
+    data_type: text
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - CAMO:0000002
+          - CAMO:0000003
+          - CAMO:0000004
+          - CAMO:0000005
+          - CAMO:0000006
+          - CAMO:0000007
+          - CAMO:0000008
+  - name: family_description
+    description: Free text describing the study family, such as potential inheritance or details about consanguinity
+    data_type: text
+  - name: consanguinity
+    description: Is there known or suspected consanguinity in this study family?
+    data_type: text
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - snomedct:410515003
+          - snomedct:410516002
+          - snomedct:410590009
+          - snomedct:410591008
+          - snomedct:410592001
+          - snomedct:410593006
+          - snomedct:410594000
+          - snomedct:410605003
+          - snomedct:415684004
+          - snomedct:428263003
+          - snomedct:723511001
+  - name: family_study_focus
+    description: The specific focus of the investigation, eg, a condition.
+    data_type: text
+    data_tests:
+    - uri_or_curie_format
+  - name: access_policy_id
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
+  - name: study_id
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: familyrelationship
+  description: A relationship between two Subjects. Directed as follows <family_member_id> <relationship> <subject_id> <Mother's id> <KIN:027 "isBiologicalMotherOf"> <subject_id>
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: family_relationship_id
+    description: Global ID for the Family Relationship
+    data_type: text
+    data_tests:
+    - not_null
+    - unique
+  - name: family_member_id
+    description: The family member Subject who is the relationship "subject".
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('subject')
+          field: subject_id
+          column_name: family_member_id
+  - name: relation
+    description: Code definting the relationship predicate. Relationship of the "Family Member" to the "Subject", eg, mother of. Ideally uses KIN ontology.
+    data_type: text
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - KIN:001
+          - KIN:053
+          - KIN:022
+          - KIN:027
+          - KIN:039
+          - KIN:038
+          - KIN:051
+          - KIN:010
+          - KIN:055
+          - KIN:008
+          - KIN:052
+          - KIN:028
+          - KIN:013
+          - KIN:003
+          - KIN:059
+          - KIN:005
+          - KIN:023
+          - KIN:036
+          - KIN:025
+          - KIN:058
+          - KIN:004
+          - KIN:024
+          - KIN:009
+          - KIN:061
+          - KIN:060
+          - KIN:029
+          - KIN:047
+          - KIN:021
+          - KIN:057
+          - KIN:030
+          - KIN:046
+          - KIN:012
+          - KIN:014
+          - KIN:015
+          - KIN:050
+          - KIN:056
+          - KIN:032
+          - KIN:020
+          - KIN:007
+          - KIN:002
+          - KIN:018
+          - KIN:011
+          - KIN:006
+          - KIN:017
+          - KIN:016
+          - KIN:026
+          - KIN:019
+          - KIN:054
+          - snomedct:261665006
+  - name: subject_id
+    description: The family member Subject who is the relationship "object".
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('subject')
+          field: subject_id
+          column_name: subject_id
+  - name: access_policy_id
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
+  - name: study_id
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: familymembership
+  description: Designates a Subject as a member of a family with a specified role.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: family_membership_id
+    description: ID for the Family Relationship
+    data_type: text
+    data_tests:
+    - not_null
+    - unique
+  - name: family_id
+    description: Global ID for the Family
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('family')
+          field: family_id
+          column_name: family_id
+  - name: subject_id
+    description: INCLUDE Global ID for the Subject
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('subject')
+          field: subject_id
+          column_name: subject_id
+  - name: family_role
+    description: The "role" of this individual in this family. Could include terms like "proband", "mother", etc.
+    data_type: text
+    data_tests:
+    - curie_format
+  - name: access_policy_id
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
+  - name: study_id
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: subjectassertion
+  description: Assertion about a particular Subject. May include Conditions, Measurements, etc.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: assertion_id
+    description: INCLUDE Global ID for the Assertion
+    data_type: text
+    data_tests:
+    - not_null
+    - unique
+    - accepted_id_prefix:
+        arguments:
+          prefixes:
+          - de-
+          - ms-
+          - ob-
+  - name: subject_id
+    description: INCLUDE Global ID for the Subject
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('subject')
+          field: subject_id
+          column_name: subject_id
+  - name: encounter_id
+    description: Unique identifier for this Encounter.
+    data_type: text
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('encounter')
+          field: encounter_id
+          column_name: encounter_id
+  - name: asserter_type
+    description: The original asserter of this information
+    data_type: text
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - CAMO:0000016
+          - CAMO:0000017
+          - CAMO:0000018
+          - CAMO:0000019
+          - CAMO:0000020
+          - CAMO:0000021
+  - name: assertion_source_type
+    description: The source of this assertion from the original data
+    data_type: text
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - CAMO:0000014
+          - CAMO:0000010
+          - CAMO:0000011
+          - CAMO:0000012
+          - CAMO:0000013
+  - name: age_at_assertion
+    description: The age in days of the Subject when the assertion was made.
+    data_type: integer
+  - name: age_at_event
+    description: The age in days of the Subject at the time point which the assertion describes, eg, age of onset or when a measurement was performed.
+    data_type: integer
+  - name: age_at_resolution
+    description: The age in days of the Subject when the asserted state was resolved.
+    data_type: integer
+  - name: concept_source
+    description: The source text yielding the standardized concept.
+    data_type: text
+  - name: value_number
+    description: The numeric value of the assertion.
+    data_type: double precision
+  - name: value_source
+    description: The source text yielding the value.
+    data_type: text
+  - name: value_unit
+    description: The structured term defining the units of the value.
+    data_type: text
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('concept')
+          field: concept_curie
+          column_name: value_unit
+  - name: value_unit_source
+    description: The source text yielding the value's units.
+    data_type: text
+  - name: access_policy_id
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
+  - name: study_id
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: concept
+  description: A standardized concept with display information.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: concept_curie
+    description: The standardized curie for the term.
+    data_type: text
+    data_tests:
+    - not_null
+    - unique
+    - uri_or_curie_format
+  - name: concept_id
+    description: The OMOP Concept ID for the term, if applicable
+    data_type: integer
+  - name: vocabulary_prefix
+    description: The authoritative namespace prefix allocated to the vocabulary. Used to resolve compact identifiers (CURIEs) to their full semantic URIs or FHIR system URLs.
+    data_type: text
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('vocabulary')
+          field: vocabulary_prefix
+          column_name: vocabulary_prefix
+  - name: concept_code
+    description: Identifier as it is defined within the ontology
+    data_type: text
+    data_tests:
+    - not_null
+  - name: display
+    description: The friendly display string of the coded term.
+    data_type: text
+  - name: definition
+    description: Detailed definition or description for the term
+    data_type: text
+- name: synonym
+  description: Alternate display names for concepts.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: id
+    description: ''
+    data_type: integer
+    data_tests:
     - not_null
     - unique
   - name: concept_curie
-    description: 'The standardized curie for the term.'
-    tests:
+    description: The standardized curie for the term.
+    data_type: text
+    data_tests:
     - relationships:
         arguments:
-          to: ref('gr05_stb_concept')
-          field: '"concept_curie"'
-          column_name: '"concept_curie"'
+          to: ref('concept')
+          field: concept_curie
+          column_name: concept_curie
   - name: display
-    description: 'The friendly display string of the coded term.'
+    description: The friendly display string of the coded term.
+    data_type: text
   - name: display_type
-    description: 'The type of display name, eg, "Preferred".'
+    description: The type of display name, eg, "Preferred".
+    data_type: text
   - name: language
-    description: 'The ISO 639 language code of this entity.'
-- name: gr05_stb_dataset_publication
-  description: Linking table generated for a multivalued slot on Dataset.
+    description: The ISO 639 language code of this entity.
+    data_type: text
+- name: deprecatedconcept
+  description: Identifies concepts that are not currently valid.
+  config:
+    contract:
+      enforced: true
   columns:
-  - name: dataset_dataset_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_dataset')
-          field: '"dataset_id"'
-          column_name: '"Dataset_dataset_id"'
-  - name: publication_id
-    description: 'Publications associated with this Record.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_publication')
-          field: '"id"'
-          column_name: '"publication_id"'
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Dataset_dataset_id"'
-        - '"publication_id"'
-- name: gr05_stb_familyrelationship_external_id
-  description: Linking table generated for a multivalued slot on 
-    FamilyRelationship.
-  columns:
-  - name: familyrelationship_family_relationship_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_familyrelationship')
-          field: '"family_relationship_id"'
-          column_name: '"FamilyRelationship_family_relationship_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"FamilyRelationship_family_relationship_id"'
-        - '"external_id"'
-- name: gr05_stb_file_sample_id
-  description: Linking table generated for a multivalued slot on File.
-  columns:
-  - name: file_file_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_file')
-          field: '"file_id"'
-          column_name: '"File_file_id"'
-  - name: sample_id_sample_id
-    description: 'The unique identifier for this Sample.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_sample')
-          field: '"sample_id"'
-          column_name: '"sample_id_sample_id"'
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"File_file_id"'
-        - '"sample_id_sample_id"'
-- name: gr05_stb_subjectassertion_external_id
-  description: Linking table generated for a multivalued slot on 
-    SubjectAssertion.
-  columns:
-  - name: subjectassertion_assertion_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_subjectassertion')
-          field: '"assertion_id"'
-          column_name: '"SubjectAssertion_assertion_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"SubjectAssertion_assertion_id"'
-        - '"external_id"'
-- name: gr05_stb_sample_processing
-  description: Linking table generated for a multivalued slot on Sample.
-  columns:
-  - name: sample_sample_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_sample')
-          field: '"sample_id"'
-          column_name: '"Sample_sample_id"'
-  - name: processing
-    description: 'Processing that was applied to the Parent Sample or from the Biospecimen
-      Collection that yielded this distinct sample. OBI is recommended.'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Sample_sample_id"'
-        - '"processing"'
-- name: gr05_stb_encounter
-  description: An event at which data was collected about a participant, an 
-    intervention was made, or information about a participant was recorded.
-  columns:
-  - name: encounter_id
-    description: 'Unique identifier for this Encounter.'
-    tests:
+  - name: id
+    description: ''
+    data_type: integer
+    data_tests:
     - not_null
     - unique
+  - name: concept_curie
+    description: The standardized curie for the term.
+    data_type: text
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('concept')
+          field: concept_curie
+          column_name: concept_curie
+  - name: deprecation_type
+    description: The type of or reason for deprecation, if known.
+    data_type: text
+  - name: replacement_curie
+    description: A replacement curie for this deprecated concept, if applicable.
+    data_type: text
+- name: vocabulary
+  description: Flat table containing each of the ontologies used for dataset annotations
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: vocabulary_prefix
+    description: The authoritative namespace prefix allocated to the vocabulary. Used to resolve compact identifiers (CURIEs) to their full semantic URIs or FHIR system URLs.
+    data_type: text
+    data_tests:
+    - not_null
+    - unique
+  - name: name
+    description: Name of the entity.
+    data_type: text
+  - name: vocabulary_uri
+    description: Official URI associated with the vocabulary
+    data_type: text
+    data_tests:
+    - not_null
+    - valid_uri_format
+  - name: vocabulary_id
+    description: The OMOP Vocabulary ID associated with the vocabulary, if applicable
+    data_type: text
+  - name: fhir_system
+    description: System used within FHIR valuesets and codings
+    data_type: text
+    data_tests:
+    - not_null
+    - valid_uri_format
+  - name: description
+    description: Description for this entity.
+    data_type: text
+  - name: version
+    description: Version associated with the current vocabulary content
+    data_type: text
+  - name: vocabulary_source
+    description: Source used for accessing the vocabulary's content
+    data_type: text
+- name: conceptrelationship
+  description: Relationships between two terms.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: id
+    description: ''
+    data_type: integer
+    data_tests:
+    - not_null
+    - unique
+  - name: concept_curie
+    description: The standardized curie for the term.
+    data_type: text
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('concept')
+          field: concept_curie
+          column_name: concept_curie
+  - name: target_concept_curie
+    description: The concept to which this term relates
+    data_type: text
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('concept')
+          field: concept_curie
+          column_name: target_concept_curie
+  - name: relationship_curie
+    description: The relationship between the subject (this term) and the object (target_concept_id).
+    data_type: text
+    data_tests:
+    - uri_or_curie_format
+- name: sample
+  description: A functionally equivalent specimen taken from a participant or processed from such a sample.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: sample_id
+    description: The unique identifier for this Sample.
+    data_type: text
+    data_tests:
+    - not_null
+    - unique
+  - name: biospecimen_collection_id
+    description: Biospecimen Collection during which this sample was generated.
+    data_type: text
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('biospecimencollection')
+          field: biospecimen_collection_id
+          column_name: biospecimen_collection_id
+  - name: parent_sample_id
+    description: Sample from which this sample is derived
+    data_type: text
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('sample')
+          field: sample_id
+          column_name: parent_sample_id
+  - name: sample_type
+    description: Type of material of which this Sample is comprised. UBERON is recommended.
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
   - name: subject_id
-    description: 'INCLUDE Global ID for the Subject'
-    tests:
+    description: INCLUDE Global ID for the Subject
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_subject')
-          field: '"subject_id"'
-          column_name: '"subject_id"'
-  - name: encounter_definition_id
-    description: 'Unique identifier for this Encounter Definition.'
-    tests:
+          to: ref('subject')
+          field: subject_id
+          column_name: subject_id
+  - name: availability_status
+    description: Can this Sample be requested for further analysis?
+    data_type: text
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - snomedct:103328004
+          - snomedct:103329007
+  - name: quantity_number
+    description: The total quantity of the specimen
+    data_type: double precision
+  - name: quantity_unit
+    description: The structured term defining the units of the quantity.
+    data_type: text
+    data_tests:
     - relationships:
         arguments:
-          to: ref('gr05_stb_encounterdefinition')
-          field: '"encounter_definition_id"'
-          column_name: '"encounter_definition_id"'
-  - name: age_at_event
-    description: 'The age in days of the Subject at the time point which the assertion
-      describes, eg, age of onset or when a measurement was performed.'
+          to: ref('concept')
+          field: concept_curie
+          column_name: quantity_unit
   - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
   - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_biospecimencollection
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: biospecimencollection
   description: A biospecimen collection event which yields one or more Samples.
+  config:
+    contract:
+      enforced: true
   columns:
   - name: biospecimen_collection_id
-    description: 'Unique identifier for this Biospecimen Collection.'
-    tests:
+    description: Unique identifier for this Biospecimen Collection.
+    data_type: text
+    data_tests:
     - not_null
     - unique
   - name: age_at_collection
-    description: 'The age at which this biospecimen was collected in decimal years.'
+    description: The age at which this biospecimen was collected in decimal years.
+    data_type: double precision
   - name: method
-    description: 'The approach used to collect the biospecimen.'
-    tests:
+    description: The approach used to collect the biospecimen.
+    data_type: text
+    data_tests:
     - accepted_values:
-        name: accepted_values_gr05_stb_biospecimencollection_method
         arguments:
           values:
           - snomedct:1048003
@@ -406,712 +1273,294 @@ models:
           - snomedct:840566006
           - snomedct:86326008
   - name: site
-    description: 'The location of the specimen collection.'
-    tests:
+    description: The location of the specimen collection.
+    data_type: text
+    data_tests:
     - curie_format
   - name: spatial_qualifier
-    description: 'Qualifier that further refine the specific location of biospecimen
-      collection'
-    tests:
+    description: Qualifier that further refine the specific location of biospecimen collection
+    data_type: text
+    data_tests:
     - curie_format
   - name: laterality
-    description: 'Laterality that further refine the specific location of biospecimen
-      collection'
-    tests:
+    description: Laterality that further refine the specific location of biospecimen collection
+    data_type: text
+    data_tests:
     - curie_format
   - name: encounter_id
-    description: 'Unique identifier for this Encounter.'
-    tests:
+    description: Unique identifier for this Encounter.
+    data_type: text
+    data_tests:
     - relationships:
         arguments:
-          to: ref('gr05_stb_encounter')
-          field: '"encounter_id"'
-          column_name: '"encounter_id"'
+          to: ref('encounter')
+          field: encounter_id
+          column_name: encounter_id
   - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
   - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_encounter_external_id
-  description: Linking table generated for a multivalued slot on Encounter.
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: aliquot
+  description: A specific tube or amount of a biospecimen associated with a Sample.
+  config:
+    contract:
+      enforced: true
   columns:
-  - name: encounter_encounter_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_encounter')
-          field: '"encounter_id"'
-          column_name: '"Encounter_encounter_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Encounter_encounter_id"'
-        - '"external_id"'
-- name: gr05_stb_virtualbiorepository
-  description: An organization that can provide access to specimen for further 
-    analysis.
-  columns:
-  - name: vbr_id
-    description: 'Information about the study''s Virtual Biorepository, if participating'
-    tests:
+  - name: aliquot_id
+    description: Unique identifier for an Aliquot.
+    data_type: text
+    data_tests:
     - not_null
     - unique
-  - name: name
-    description: 'Name of the entity.'
-  - name: institution
-    description: 'Name of the institution this record is associated with.'
-  - name: website
-    description: 'Website with more information about this entity.'
-    tests:
-    - valid_http_uri
-    - valid_uri_format
-  - name: vbr_readme
-    description: 'Instructions for contacting or requesting samples from Virtual Biorepository,
-      if participating'
-  - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
+  - name: sample_id
+    description: The unique identifier for this Sample.
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
-  - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_subjectassertion_concept
-  description: Linking table generated for a multivalued slot on 
-    SubjectAssertion.
-  columns:
-  - name: subjectassertion_assertion_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_subjectassertion')
-          field: '"assertion_id"'
-          column_name: '"SubjectAssertion_assertion_id"'
-  - name: concept_concept_curie
-    description: 'The structured term defining the meaning of the assertion.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_concept')
-          field: '"concept_curie"'
-          column_name: '"concept_concept_curie"'
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"SubjectAssertion_assertion_id"'
-        - '"concept_concept_curie"'
-- name: gr05_stb_subjectassertion_value_concept
-  description: Linking table generated for a multivalued slot on 
-    SubjectAssertion.
-  columns:
-  - name: subjectassertion_assertion_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_subjectassertion')
-          field: '"assertion_id"'
-          column_name: '"SubjectAssertion_assertion_id"'
-  - name: value_concept_concept_curie
-    description: 'The structured term defining the value of the assertion.'
-    tests:
-    - not_null
-    - curie_format
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_concept')
-          field: '"concept_curie"'
-          column_name: '"value_concept_concept_curie"'
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"SubjectAssertion_assertion_id"'
-        - '"value_concept_concept_curie"'
-- name: gr05_stb_aliquot_external_id
-  description: Linking table generated for a multivalued slot on Aliquot.
-  columns:
-  - name: aliquot_aliquot_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_aliquot')
-          field: '"aliquot_id"'
-          column_name: '"Aliquot_aliquot_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Aliquot_aliquot_id"'
-        - '"external_id"'
-- name: gr05_stb_subject
-  description: This entity is the subject about which data or references are 
-    recorded. This includes the idea of a human participant in a study, a cell 
-    line, an animal model, or any other similar entity.
-  columns:
-  - name: subject_id
-    description: 'INCLUDE Global ID for the Subject'
-    tests:
-    - not_null
-    - unique
-  - name: subject_type
-    description: 'Type of entity this record represents'
-    tests:
-    - not_null
+          to: ref('sample')
+          field: sample_id
+          column_name: sample_id
+  - name: availability_status
+    description: Can this Sample be requested for further analysis?
+    data_type: text
+    data_tests:
     - accepted_values:
-        name: accepted_values_gr05_stb_subject_subject_type
         arguments:
           values:
-          - CAMO:0000024
-          - CAMO:0000025
-          - CAMO:0000026
-          - CAMO:0000027
-          - CAMO:0000028
-          - snomedct:261665006
-          - snomedct:74964007
-  - name: organism_type
-    description: 'Organism Type, typically from NCBITaxon.'
-    tests:
-    - uri_or_curie_format
+          - snomedct:103328004
+          - snomedct:103329007
+  - name: quantity_number
+    description: The total quantity of the specimen
+    data_type: double precision
+  - name: quantity_unit
+    description: The structured term defining the units of the quantity.
+    data_type: text
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('concept')
+          field: concept_curie
+          column_name: quantity_unit
+  - name: concentration_number
+    description: What is the concentration of the analyte in the Aliquot?
+    data_type: double precision
+  - name: concentration_unit
+    description: Units associated with the concentration of the analyte in the Aliquot.
+    data_type: text
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('concept')
+          field: concept_curie
+          column_name: concentration_unit
   - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
   - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_vocabulary
-  description: Flat table containing each of the ontologies used for dataset 
-    annotations
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: encounter
+  description: An event at which data was collected about a participant, an intervention was made, or information about a participant was recorded.
+  config:
+    contract:
+      enforced: true
   columns:
-  - name: vocabulary_prefix
-    description: 'The authoritative namespace prefix allocated to the vocabulary.
-      Used to resolve compact identifiers (CURIEs) to their full semantic URIs or
-      FHIR system URLs.'
-    tests:
+  - name: encounter_id
+    description: Unique identifier for this Encounter.
+    data_type: text
+    data_tests:
+    - not_null
+    - unique
+  - name: subject_id
+    description: INCLUDE Global ID for the Subject
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('subject')
+          field: subject_id
+          column_name: subject_id
+  - name: encounter_definition_id
+    description: Unique identifier for this Encounter Definition.
+    data_type: text
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('encounterdefinition')
+          field: encounter_definition_id
+          column_name: encounter_definition_id
+  - name: age_at_event
+    description: The age in days of the Subject at the time point which the assertion describes, eg, age of onset or when a measurement was performed.
+    data_type: integer
+  - name: access_policy_id
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
+  - name: study_id
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: encounterdefinition
+  description: A definition of an encounter type in this study, ie, an event at which data was collected about a participant, an intervention was made, or information about a participant was recorded. This may be something planned by a study or a type of data collection.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: encounter_definition_id
+    description: Unique identifier for this Encounter Definition.
+    data_type: text
+    data_tests:
     - not_null
     - unique
   - name: name
-    description: 'Name of the entity.'
-  - name: vocabulary_uri
-    description: 'Official URI associated with the vocabulary'
-    tests:
-    - not_null
-    - valid_uri_format
-  - name: vocabulary_id
-    description: 'The OMOP Vocabulary ID associated with the vocabulary, if applicable'
-  - name: fhir_system
-    description: 'System used within FHIR valuesets and codings'
-    tests:
-    - not_null
-    - valid_uri_format
+    description: Name of the entity.
+    data_type: text
   - name: description
-    description: 'Description for this entity.'
-  - name: version
-    description: 'Version associated with the current vocabulary content'
-  - name: vocabulary_source
-    description: 'Source used for accessing the vocabulary''s content'
-- name: gr05_stb_record_external_id
-  description: Linking table generated for a multivalued slot on Record.
-  columns:
-  - name: record_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Record_id"'
-        - '"external_id"'
-- name: gr05_stb_study_external_id
-  description: Linking table generated for a multivalued slot on Study.
-  columns:
-  - name: study_study_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"Study_study_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Study_study_id"'
-        - '"external_id"'
-- name: gr05_stb_file_hash
-  description: Linking table generated for a multivalued slot on File.
-  columns:
-  - name: file_file_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_file')
-          field: '"file_id"'
-          column_name: '"File_file_id"'
-  - name: hash_id
-    description: 'File hash information'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_hashdigest')
-          field: '"id"'
-          column_name: '"hash_id"'
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"File_file_id"'
-        - '"hash_id"'
-- name: gr05_stb_person_subject_id
-  description: Linking table generated for a multivalued slot on Person.
-  columns:
-  - name: person_person_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_person')
-          field: '"person_id"'
-          column_name: '"Person_person_id"'
-  - name: subject_id_subject_id
-    description: 'INCLUDE Global ID for the Subject'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_subject')
-          field: '"subject_id"'
-          column_name: '"subject_id_subject_id"'
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Person_person_id"'
-        - '"subject_id_subject_id"'
-- name: gr05_stb_activitydefinition_external_id
-  description: Linking table generated for a multivalued slot on 
-    ActivityDefinition.
-  columns:
-  - name: activitydefinition_activity_definition_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_activitydefinition')
-          field: '"activity_definition_id"'
-          column_name: '"ActivityDefinition_activity_definition_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"ActivityDefinition_activity_definition_id"'
-        - '"external_id"'
-- name: gr05_stb_family_external_id
-  description: Linking table generated for a multivalued slot on Family.
-  columns:
-  - name: family_family_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_family')
-          field: '"family_id"'
-          column_name: '"Family_family_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Family_family_id"'
-        - '"external_id"'
-- name: gr05_stb_study
-  description: Study Metadata
-  columns:
-  - name: parent_study
-    description: 'The parent study for this study, if it is a nested study.'
-    tests:
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"parent_study"'
-  - name: study_title
-    description: 'Full Study Title'
-    tests:
-    - not_null
-  - name: study_code
-    description: 'Unique identifier for the study (generally a short acronym)'
-    tests:
-    - not_null
-  - name: study_short_name
-    description: 'Short name for the study'
-  - name: study_description
-    description: 'Brief description of the study (2-4 sentences)'
-    tests:
-    - not_null
-  - name: website
-    description: 'Website with more information about this entity.'
-    tests:
-    - valid_http_uri
-    - valid_uri_format
-  - name: acknowledgments
-    description: 'Funding statement and acknowledgments for this study'
-  - name: citation_statement
-    description: 'Statement that secondary data users should use to acknowledge use
-      of this study or dataset. E.g., "The results analyzed and <published or shown>
-      here are based in whole or in part upon data generated by the INCLUDE (INvestigation
-      of Co-occurring conditions across the Lifespan to Understand Down syndromeE)
-      Project <insert accession number(s) and/or study DOI(s)>, and were accessed
-      from the INCLUDE Data Hub and <insert other database(s)>."'
-  - name: do_id
-    description: 'Digital Object Identifier (DOI) for this Record.'
-    tests:
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_doi')
-          field: '"do_id"'
-          column_name: '"do_id"'
+    description: Description for this entity.
+    data_type: text
   - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
   - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: activitydefinition
+  description: A definition of an activity in this study, eg, a biospecimen collection, assay, intervention, survey, or assessment.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: activity_definition_id
+    description: Unique identifier for this Activity Definition.
+    data_type: text
+    data_tests:
     - not_null
     - unique
-- name: gr05_stb_publication_external_id
-  description: Linking table generated for a multivalued slot on Publication.
-  columns:
-  - name: publication_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_publication')
-          field: '"id"'
-          column_name: '"Publication_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Publication_id"'
-        - '"external_id"'
-- name: gr05_stb_conceptrelationship
-  description: Relationships between two terms.
-  columns:
-  - name: id
-    tests:
-    - not_null
-    - unique
-  - name: concept_curie
-    description: 'The standardized curie for the term.'
-    tests:
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_concept')
-          field: '"concept_curie"'
-          column_name: '"concept_curie"'
-  - name: target_concept_curie
-    description: 'The concept to which this term relates'
-    tests:
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_concept')
-          field: '"concept_curie"'
-          column_name: '"target_concept_curie"'
-  - name: relationship_curie
-    description: 'The relationship between the subject (this term) and the object
-      (target_concept_id).'
-    tests:
-    - uri_or_curie_format
-- name: gr05_stb_familymembership_external_id
-  description: Linking table generated for a multivalued slot on 
-    FamilyMembership.
-  columns:
-  - name: familymembership_family_membership_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_familymembership')
-          field: '"family_membership_id"'
-          column_name: '"FamilyMembership_family_membership_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"FamilyMembership_family_membership_id"'
-        - '"external_id"'
-- name: gr05_stb_publication
-  description: Information about a specific publication.
-  columns:
-  - name: id
-    tests:
-    - not_null
-    - unique
-  - name: bibliographic_reference
-    description: 'Text use to reference this Record.'
-  - name: website
-    description: 'Website with more information about this entity.'
-    tests:
-    - valid_http_uri
-    - valid_uri_format
+  - name: name
+    description: Name of the entity.
+    data_type: text
+  - name: description
+    description: Description for this entity.
+    data_type: text
   - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
   - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_study_funding_source
-  description: Linking table generated for a multivalued slot on Study.
-  columns:
-  - name: study_study_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"Study_study_id"'
-  - name: funding_source
-    description: 'The funding source(s) of the study.'
-    tests:
-    - not_null
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Study_study_id"'
-        - '"funding_source"'
-- name: gr05_stb_studymetadata
-  description: Additional features about studies that may not apply to all 
-    studies
-  columns:
-  - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
-    - not_null
-    - unique
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-  - name: selection_criteria
-    description: 'Brief description of inclusion and/or exclusion criteria for the
-      study'
-  - name: vbr_id
-    description: 'Information about the study''s Virtual Biorepository, if participating'
-    tests:
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_virtualbiorepository')
-          field: '"vbr_id"'
-          column_name: '"vbr_id"'
-  - name: expected_number_of_participants
-    description: 'Total expected number of participants to be recruited.'
-    tests:
-    - not_null
-  - name: actual_number_of_participants
-    description: 'Total participants included at this time.'
-    tests:
-    - not_null
-  - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
-- name: gr05_stb_studymetadata_external_id
-  description: Linking table generated for a multivalued slot on StudyMetadata.
-  columns:
-  - name: studymetadata_study_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_studymetadata')
-          field: '"study_id"'
-          column_name: '"StudyMetadata_study_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"StudyMetadata_study_id"'
-        - '"external_id"'
-- name: gr05_stb_file
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: file
   description: File
+  config:
+    contract:
+      enforced: true
   columns:
   - name: file_id
-    description: 'Unique identifier for this File.'
-    tests:
+    description: Unique identifier for this File.
+    data_type: text
+    data_tests:
     - not_null
     - unique
   - name: file_content_access_policy_id
-    description: 'The access policy that applies to the content of the file. This is
-      separate from the access policy that applies to the file metadata.'
-    tests:
+    description: The access policy that applies to the content of the file. This is separate from the access policy that applies to the file metadata.
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"file_content_access_policy_id"'
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: file_content_access_policy_id
   - name: filename
-    description: 'The name of the file.'
+    description: The name of the file.
+    data_type: text
   - name: file_extension
-    description: 'Typically a 3-4 letter code at the end of a filename that identifies
-      the file format. Empty string for no extension.'
-    tests:
+    description: Typically a 3-4 letter code at the end of a filename that identifies the file format. Empty string for no extension.
+    data_type: text
+    data_tests:
     - not_null
   - name: data_category
-    description: 'General category of data in this Record (e.g. Clinical, Genomics,
-      etc)'
-    tests:
+    description: General category of data in this Record (e.g. Clinical, Genomics, etc)
+    data_type: text
+    data_tests:
     - curie_format
   - name: data_type
-    description: 'The type of data within this file.'
-    tests:
+    description: The type of data within this file.
+    data_type: text
+    data_tests:
     - accepted_values:
-        name: accepted_values_gr05_stb_file_data_type
         arguments:
           values:
           - edam:data_0582
@@ -2064,10 +2513,10 @@ models:
           - edam:data_4040
           - edam:data_4075
   - name: format
-    description: 'The format of the file.'
-    tests:
+    description: The format of the file.
+    data_type: text
+    data_tests:
     - accepted_values:
-        name: accepted_values_gr05_stb_file_format
         arguments:
           values:
           - edam:format_1196
@@ -2703,88 +3152,99 @@ models:
           - edam:format_4072
           - edam:format_4073
   - name: size
-    description: 'Size of the file, in Bytes. May require BigInt or similar.'
+    description: Size of the file, in Bytes. May require BigInt or similar.
+    data_type: integer
   - name: internal_uri
-    description: 'URI/URL for internal access to the data. May be temporary.'
-    tests:
+    description: URI/URL for internal access to the data. May be temporary.
+    data_type: text
+    data_tests:
     - uri_or_curie_format
   - name: release_uri
-    description: 'URI/URL for controlled or open access to the data.'
-    tests:
+    description: URI/URL for controlled or open access to the data.
+    data_type: text
+    data_tests:
     - uri_or_curie_format
   - name: drs_uri
-    description: 'DRS location to access the data.'
-    tests:
+    description: DRS location to access the data.
+    data_type: text
+    data_tests:
     - uri_or_curie_format
   - name: storage_class
-    description: 'Storage class of the object, reflecting cost and access characteristics.'
+    description: Storage class of the object, reflecting cost and access characteristics.
+    data_type: text
   - name: availability
-    description: 'Is or was this file available to users?'
-    tests:
+    description: Is or was this file available to users?
+    data_type: text
+    data_tests:
     - accepted_values:
-        name: accepted_values_gr05_stb_file_availability
         arguments:
           values:
           - snomedct:103328004
           - snomedct:103329007
   - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
   - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_investigator_external_id
-  description: Linking table generated for a multivalued slot on Investigator.
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: hashdigest
+  description: Type and value of a file content hash.
+  config:
+    contract:
+      enforced: true
   columns:
-  - name: investigator_id
-    description: 'Autocreated FK slot'
-    tests:
+  - name: id
+    description: ''
+    data_type: integer
+    data_tests:
     - not_null
-    - relationships:
+    - unique
+  - name: hash_type
+    description: The type of file hash, eg, md5
+    data_type: text
+    data_tests:
+    - accepted_values:
         arguments:
-          to: ref('gr05_stb_investigator')
-          field: '"id"'
-          column_name: '"Investigator_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Investigator_id"'
-        - '"external_id"'
-- name: gr05_stb_assay
-  description: A specific assay that was performed on given subject(s) or 
-    sample(s).
+          values:
+          - MS:1000568
+          - CAMO:0000022
+          - MS:1000569
+          - MS:1003151
+  - name: hash_value
+    description: The value of the file hash
+    data_type: text
+- name: assay
+  description: A specific assay that was performed on given subject(s) or sample(s).
+  config:
+    contract:
+      enforced: true
   columns:
   - name: assay_id
-    description: 'The unique identifier for the Assay.'
-    tests:
+    description: The unique identifier for the Assay.
+    data_type: text
+    data_tests:
     - not_null
     - unique
   - name: assay_type
-    description: 'The type of assay performed.'
-    tests:
+    description: The type of assay performed.
+    data_type: text
+    data_tests:
     - not_null
     - accepted_values:
-        name: accepted_values_gr05_stb_assay_assay_type
         arguments:
           values:
           - OBI:0000070
@@ -4591,283 +5051,110 @@ models:
           - OBI:2100402
           - OBI:9999994
   - name: assay_source
-    description: 'The original description of the Assay performed.'
+    description: The original description of the Assay performed.
+    data_type: text
   - name: activity_definition_id
-    description: 'Unique identifier for this Activity Definition.'
-    tests:
+    description: Unique identifier for this Activity Definition.
+    data_type: text
+    data_tests:
     - relationships:
         arguments:
-          to: ref('gr05_stb_activitydefinition')
-          field: '"activity_definition_id"'
-          column_name: '"activity_definition_id"'
+          to: ref('activitydefinition')
+          field: activity_definition_id
+          column_name: activity_definition_id
   - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
   - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_study_principal_investigator
-  description: Linking table generated for a multivalued slot on Study.
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: dataset
+  description: Set of files grouped together for release.
+  config:
+    contract:
+      enforced: true
   columns:
-  - name: study_study_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"Study_study_id"'
-  - name: principal_investigator_id
-    description: 'The Principal Investigator(s) responsible for the study.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_investigator')
-          field: '"id"'
-          column_name: '"principal_investigator_id"'
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Study_study_id"'
-        - '"principal_investigator_id"'
-- name: gr05_stb_investigator
-  description: An individual who made contributions to the collection, analysis,
-    or sharing of data.
-  columns:
-  - name: id
-    tests:
+  - name: dataset_id
+    description: Unique identifier for a Dataset.
+    data_type: text
+    data_tests:
     - not_null
     - unique
   - name: name
-    description: 'Name of the entity.'
-  - name: institution
-    description: 'Name of the institution this record is associated with.'
-  - name: investigator_title
-    description: 'The title of the Investigator, eg, "Assistant Professor"'
-  - name: email
-    description: 'An email address to reach the entity.'
+    description: Name of the entity.
+    data_type: text
+  - name: description
+    description: Description for this entity.
+    data_type: text
+  - name: do_id
+    description: Digital Object Identifier (DOI) for this Record.
+    data_type: text
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('doi')
+          field: do_id
+          column_name: do_id
+  - name: data_collection_start
+    description: The date that data collection started. May include only a year.
+    data_type: text
+  - name: data_collection_end
+    description: The date that data collection started. May include only a year.
+    data_type: text
   - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
+    description: Global identifier for the access policy that applies to this row of data.
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: access_policy_id
   - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
+    description: INCLUDE Global ID for the study
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_subjectassertion
-  description: >-
-    Assertions from individual source records. Separate records asserting the
-    same thing remain separate rows.
-  columns:
-  - name: assertion_id
-    description: 'INCLUDE Global ID for the Assertion'
-    tests:
-    - not_null
-    - unique
-    - accepted_id_prefix:
-        arguments:
-          prefixes:
-          - de-
-          - ms-
-          - ob-
-  - name: subject_id
-    description: 'INCLUDE Global ID for the Subject'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_subject')
-          field: '"subject_id"'
-          column_name: '"subject_id"'
-  - name: encounter_id
-    description: 'Unique identifier for this Encounter.'
-    tests:
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_encounter')
-          field: '"encounter_id"'
-          column_name: '"encounter_id"'
-  - name: asserter_type
-    description: 'The original asserter of this information'
-    tests:
-    - accepted_values:
-        name: accepted_values_gr05_stb_subjectassertion_asserter_type
-        arguments:
-          values:
-          - CAMO:0000016
-          - CAMO:0000017
-          - CAMO:0000018
-          - CAMO:0000019
-          - CAMO:0000020
-          - CAMO:0000021
-  - name: assertion_source_type
-    description: 'The source of this assertion from the original data'
-    tests:
-    - accepted_values:
-        name: accepted_values_gr05_stb_subjectassertion_assertion_source_type
-        arguments:
-          values:
-          - CAMO:0000014
-          - CAMO:0000010
-          - CAMO:0000011
-          - CAMO:0000012
-          - CAMO:0000013
-  - name: age_at_assertion
-    description: 'The age in days of the Subject when the assertion was made.'
-  - name: age_at_event
-    description: 'The age in days of the Subject at the time point which the assertion
-      describes, eg, age of onset or when a measurement was performed.'
-  - name: age_at_resolution
-    description: 'The age in days of the Subject when the asserted state was resolved.'
-  - name: concept_source
-    description: 'The source text yielding the standardized concept.'
-  - name: value_number
-    description: 'The numeric value of the assertion.'
-  - name: value_source
-    description: 'The source text yielding the value.'
-  - name: value_unit
-    description: 'The structured term defining the units of the value.'
-    tests:
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_concept')
-          field: '"concept_curie"'
-          column_name: '"value_unit"'
-  - name: value_unit_source
-    description: 'The source text yielding the value''s units.'
-  - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
-  - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_sample_storage_method
-  description: Linking table generated for a multivalued slot on Sample.
-  columns:
-  - name: sample_sample_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_sample')
-          field: '"sample_id"'
-          column_name: '"Sample_sample_id"'
-  - name: storage_method
-    description: 'Sample storage method, eg, Frozen or with additives. OBI may be
-      suitable, or ChEBI for additives.'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Sample_sample_id"'
-        - '"storage_method"'
-- name: gr05_stb_accesspolicy
-  description: The access policy that describes the controls around use of data
-  columns:
-  - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
-    - not_null
-    - unique
-  - name: data_use_accession
-    description: 'Accession used to provision access to the record, eg, a dbGaP phsID.'
-    tests:
-    - uri_or_curie_format
-  - name: data_use_permission
-    description: 'Broad category of restrictions on data use.'
-    tests:
-    - not_null
-    - accepted_values:
-        name: accepted_values_gr05_stb_accesspolicy_data_use_permission
-        arguments:
-          values:
-          - DUO:0000004
-          - DUO:0000006
-          - DUO:0000007
-          - DUO:0000011
-          - DUO:0000042
-  - name: disease_limitation_source_code
-    description: 'If the access is limited to a specific disease purpose, it is specified
-      here. This is a short code that may be used.'
-  - name: disease_limitation_source_text
-    description: 'If the access is limited to a specific disease purpose, it is specified
-      here. This is the original text description.'
-  - name: disease_limitation_concept
-    description: 'If the access is limited to a specific disease purpose, it is specified
-      here. This is an assigned standardized term.'
-    tests:
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_concept')
-          field: '"concept_curie"'
-          column_name: '"disease_limitation_concept"'
-  - name: access_description
-    description: 'Any additional information to support access requests.'
-  - name: website
-    description: 'Website with more information about this entity.'
-    tests:
-    - valid_http_uri
-    - valid_uri_format
-- name: gr05_stb_accesspolicy_data_use_modifier
+          to: ref('study')
+          field: study_id
+          column_name: study_id
+- name: accesspolicy_data_use_modifier
   description: Linking table generated for a multivalued slot on AccessPolicy.
+  config:
+    contract:
+      enforced: true
   columns:
   - name: accesspolicy_access_policy_id
-    description: 'Autocreated FK slot'
-    tests:
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"AccessPolicy_access_policy_id"'
+          to: ref('accesspolicy')
+          field: access_policy_id
+          column_name: accesspolicy_access_policy_id
   - name: data_use_modifier
-    description: 'Additional modifiers that limit data use.'
-    tests:
+    description: Additional modifiers that limit data use.
+    data_type: text
+    data_tests:
     - not_null
     - accepted_values:
         arguments:
@@ -4890,1093 +5177,213 @@ models:
           - DUO:0000043
           - DUO:0000045
           - DUO:0000046
-  tests:
+  data_tests:
   - dbt_utils.unique_combination_of_columns:
       arguments:
         combination_of_columns:
-        - '"AccessPolicy_access_policy_id"'
-        - '"data_use_modifier"'
-- name: gr05_stb_encounterdefinition
-  description: A definition of an encounter type in this study, ie, an event at 
-    which data was collected about a participant, an intervention was made, or 
-    information about a participant was recorded. This may be something planned 
-    by a study or a type of data collection.
-  columns:
-  - name: encounter_definition_id
-    description: 'Unique identifier for this Encounter Definition.'
-    tests:
-    - not_null
-    - unique
-  - name: name
-    description: 'Name of the entity.'
-  - name: description
-    description: 'Description for this entity.'
-  - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
-  - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_subject_external_id
-  description: Linking table generated for a multivalued slot on Subject.
-  columns:
-  - name: subject_subject_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_subject')
-          field: '"subject_id"'
-          column_name: '"Subject_subject_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Subject_subject_id"'
-        - '"external_id"'
-- name: gr05_stb_any
-  description: Table for Any
-  columns:
-  - name: id
-    tests:
-    - not_null
-    - unique
-- name: gr05_stb_assay_subject_id
-  description: Linking table generated for a multivalued slot on Assay.
-  columns:
-  - name: assay_assay_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_assay')
-          field: '"assay_id"'
-          column_name: '"Assay_assay_id"'
-  - name: subject_id_subject_id
-    description: 'INCLUDE Global ID for the Subject'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_subject')
-          field: '"subject_id"'
-          column_name: '"subject_id_subject_id"'
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Assay_assay_id"'
-        - '"subject_id_subject_id"'
-- name: gr05_stb_person
-  description: Links Subjects across study contexts. All Subjects in a given 
-    person record are known to be the same individual.
-  columns:
-  - name: person_id
-    description: 'Global ID for the Person record'
-    tests:
-    - not_null
-    - unique
-  - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
-  - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_aliquot
-  description: A specific tube or amount of a biospecimen associated with a 
-    Sample.
-  columns:
-  - name: aliquot_id
-    description: 'Unique identifier for an Aliquot.'
-    tests:
-    - not_null
-    - unique
-  - name: sample_id
-    description: 'The unique identifier for this Sample.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_sample')
-          field: '"sample_id"'
-          column_name: '"sample_id"'
-  - name: availability_status
-    description: 'Can this Sample be requested for further analysis?'
-    tests:
-    - accepted_values:
-        name: accepted_values_gr05_stb_aliquot_availability_status
-        arguments:
-          values:
-          - snomedct:103328004
-          - snomedct:103329007
-  - name: quantity_number
-    description: 'The total quantity of the specimen'
-  - name: quantity_unit
-    description: 'The structured term defining the units of the quantity.'
-    tests:
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_concept')
-          field: '"concept_curie"'
-          column_name: '"quantity_unit"'
-  - name: concentration_number
-    description: 'What is the concentration of the analyte in the Aliquot?'
-  - name: concentration_unit
-    description: 'Units associated with the concentration of the analyte in the Aliquot.'
-    tests:
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_concept')
-          field: '"concept_curie"'
-          column_name: '"concentration_unit"'
-  - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
-  - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_study_program
+        - accesspolicy_access_policy_id
+        - data_use_modifier
+- name: study_program
   description: Linking table generated for a multivalued slot on Study.
+  config:
+    contract:
+      enforced: true
   columns:
   - name: study_study_id
-    description: 'Autocreated FK slot'
-    tests:
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"Study_study_id"'
+          to: ref('study')
+          field: study_id
+          column_name: study_study_id
   - name: program
-    description: 'Funding source(s) for the study'
-    tests:
+    description: Funding source(s) for the study
+    data_type: text
+    data_tests:
     - not_null
     - uri_or_curie_format
-  tests:
+  data_tests:
   - dbt_utils.unique_combination_of_columns:
       arguments:
         combination_of_columns:
-        - '"Study_study_id"'
-        - '"program"'
-- name: gr05_stb_dataset_external_id
-  description: Linking table generated for a multivalued slot on Dataset.
-  columns:
-  - name: dataset_dataset_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_dataset')
-          field: '"dataset_id"'
-          column_name: '"Dataset_dataset_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Dataset_dataset_id"'
-        - '"external_id"'
-- name: gr05_stb_hashdigest
-  description: Type and value of a file content hash.
-  columns:
-  - name: id
-    tests:
-    - not_null
-    - unique
-  - name: hash_type
-    description: 'The type of file hash, eg, md5'
-    tests:
-    - accepted_values:
-        name: accepted_values_gr05_stb_hashdigest_hash_type
-        arguments:
-          values:
-          - MS:1000568
-          - CAMO:0000022
-          - MS:1000569
-          - MS:1003151
-  - name: hash_value
-    description: 'The value of the file hash'
-- name: gr05_stb_familymembership
-  description: Designates a Subject as a member of a family with a specified 
-    role.
-  columns:
-  - name: family_membership_id
-    description: 'ID for the Family Relationship'
-    tests:
-    - not_null
-    - unique
-  - name: family_id
-    description: 'Global ID for the Family'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_family')
-          field: '"family_id"'
-          column_name: '"family_id"'
-  - name: subject_id
-    description: 'INCLUDE Global ID for the Subject'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_subject')
-          field: '"subject_id"'
-          column_name: '"subject_id"'
-  - name: family_role
-    description: 'The "role" of this individual in this family. Could include terms
-      like "proband", "mother", etc.'
-    tests:
-    - curie_format
-  - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
-  - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_studymetadata_research_domain
-  description: Linking table generated for a multivalued slot on StudyMetadata.
-  columns:
-  - name: studymetadata_study_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_studymetadata')
-          field: '"study_id"'
-          column_name: '"StudyMetadata_study_id"'
-  - name: research_domain_concept_curie
-    description: 'Main research domain(s) of the study'
-    tests:
-    - not_null
-    - curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"StudyMetadata_study_id"'
-        - '"research_domain_concept_curie"'
-- name: gr05_stb_studymetadata_study_design
-  description: Linking table generated for a multivalued slot on StudyMetadata.
-  columns:
-  - name: studymetadata_study_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_studymetadata')
-          field: '"study_id"'
-          column_name: '"StudyMetadata_study_id"'
-  - name: study_design_concept_curie
-    description: 'Overall design of study, including whether it is longitudinal and
-      whether family members/unrelated controls are also enrolled'
-    tests:
-    - not_null
-    - curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"StudyMetadata_study_id"'
-        - '"study_design_concept_curie"'
-- name: gr05_stb_assay_external_id
-  description: Linking table generated for a multivalued slot on Assay.
-  columns:
-  - name: assay_assay_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_assay')
-          field: '"assay_id"'
-          column_name: '"Assay_assay_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Assay_assay_id"'
-        - '"external_id"'
-- name: gr05_stb_assay_sample_id
-  description: Linking table generated for a multivalued slot on Assay.
-  columns:
-  - name: assay_assay_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_assay')
-          field: '"assay_id"'
-          column_name: '"Assay_assay_id"'
-  - name: sample_id_sample_id
-    description: 'The unique identifier for this Sample.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_sample')
-          field: '"sample_id"'
-          column_name: '"sample_id_sample_id"'
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Assay_assay_id"'
-        - '"sample_id_sample_id"'
-- name: gr05_stb_demographics
-  description: Basic participant demographics summary
-  columns:
-  - name: subject_id
-    description: 'INCLUDE Global ID for the Subject'
-    tests:
-    - not_null
-    - unique
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_subject')
-          field: '"subject_id"'
-          column_name: '"subject_id"'
-  - name: sex
-    description: 'Sex of Participant'
-    tests:
-    - not_null
-    - accepted_values:
-        name: accepted_values_gr05_stb_demographics_sex
-        arguments:
-          values:
-          - snomedct:248152002
-          - snomedct:248153007
-          - snomedct:261665006
-          - snomedct:74964007
-  - name: ethnicity
-    description: 'Ethnicity of Participant'
-    tests:
-    - not_null
-    - accepted_values:
-        name: accepted_values_gr05_stb_demographics_ethnicity
-        arguments:
-          values:
-          - CDCREC:2135-2
-          - CDCREC:2186-5
-          - snomedct:261665006
-          - snomedct:74964007
-  - name: age_at_last_vital_status
-    description: 'Age in days when participant''s vital status was last recorded'
-  - name: vital_status
-    description: 'Whether participant is alive or dead'
-    tests:
-    - accepted_values:
-        name: accepted_values_gr05_stb_demographics_vital_status
-        arguments:
-          values:
-          - snomedct:419099009
-          - snomedct:438949009
-          - snomedct:261665006
-  - name: age_at_first_engagement
-    description: 'Age in days of Participant at first recorded study event (enrollment,
-      visit, observation, sample collection, survey completion, etc.). Age at enrollment
-      is preferred, if available.'
-  - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
-  - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_dataset
-  description: Set of files grouped together for release.
-  columns:
-  - name: dataset_id
-    description: 'Unique identifier for a Dataset.'
-    tests:
-    - not_null
-    - unique
-  - name: name
-    description: 'Name of the entity.'
-  - name: description
-    description: 'Description for this entity.'
-  - name: do_id
-    description: 'Digital Object Identifier (DOI) for this Record.'
-    tests:
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_doi')
-          field: '"do_id"'
-          column_name: '"do_id"'
-  - name: data_collection_start
-    description: 'The date that data collection started. May include only a year.'
-  - name: data_collection_end
-    description: 'The date that data collection started. May include only a year.'
-  - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
-  - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_studymetadata_data_category
-  description: Linking table generated for a multivalued slot on StudyMetadata.
-  columns:
-  - name: studymetadata_study_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_studymetadata')
-          field: '"study_id"'
-          column_name: '"StudyMetadata_study_id"'
-  - name: data_category_concept_curie
-    description: 'General category of data in this Record (e.g. Clinical, Genomics,
-      etc)'
-    tests:
-    - not_null
-    - curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"StudyMetadata_study_id"'
-        - '"data_category_concept_curie"'
-- name: gr05_stb_family
-  description: A group of individuals of some relation who are grouped together 
-    in a study.
-  columns:
-  - name: family_id
-    description: 'Global ID for the Family'
-    tests:
-    - not_null
-    - unique
-  - name: family_type
-    description: 'Describes the ''type'' of study family, eg, trio.'
-    tests:
-    - accepted_values:
-        name: accepted_values_gr05_stb_family_family_type
-        arguments:
-          values:
-          - CAMO:0000002
-          - CAMO:0000003
-          - CAMO:0000004
-          - CAMO:0000005
-          - CAMO:0000006
-          - CAMO:0000007
-          - CAMO:0000008
-  - name: family_description
-    description: 'Free text describing the study family, such as potential inheritance
-      or details about consanguinity'
-  - name: consanguinity
-    description: 'Is there known or suspected consanguinity in this study family?'
-    tests:
-    - accepted_values:
-        name: accepted_values_gr05_stb_family_consanguinity
-        arguments:
-          values:
-          - snomedct:410515003
-          - snomedct:410516002
-          - snomedct:410590009
-          - snomedct:410591008
-          - snomedct:410592001
-          - snomedct:410593006
-          - snomedct:410594000
-          - snomedct:410605003
-          - snomedct:415684004
-          - snomedct:428263003
-          - snomedct:723511001
-  - name: family_study_focus
-    description: 'The specific focus of the investigation, eg, a condition.'
-    tests:
-    - uri_or_curie_format
-  - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
-  - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_biospecimencollection_external_id
-  description: Linking table generated for a multivalued slot on 
-    BiospecimenCollection.
-  columns:
-  - name: biospecimencollection_biospecimen_collection_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_biospecimencollection')
-          field: '"biospecimen_collection_id"'
-          column_name: '"BiospecimenCollection_biospecimen_collection_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"BiospecimenCollection_biospecimen_collection_id"'
-        - '"external_id"'
-- name: gr05_stb_dataset_file_id
-  description: Linking table generated for a multivalued slot on Dataset.
-  columns:
-  - name: dataset_dataset_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_dataset')
-          field: '"dataset_id"'
-          column_name: '"Dataset_dataset_id"'
-  - name: file_id_file_id
-    description: 'The list of files comprising this dataset.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_file')
-          field: '"file_id"'
-          column_name: '"file_id_file_id"'
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Dataset_dataset_id"'
-        - '"file_id_file_id"'
-- name: gr05_stb_person_external_id
-  description: Linking table generated for a multivalued slot on Person.
-  columns:
-  - name: person_person_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_person')
-          field: '"person_id"'
-          column_name: '"Person_person_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Person_person_id"'
-        - '"external_id"'
-- name: gr05_stb_study_publication
+        - study_study_id
+        - program
+- name: study_funding_source
   description: Linking table generated for a multivalued slot on Study.
+  config:
+    contract:
+      enforced: true
   columns:
   - name: study_study_id
-    description: 'Autocreated FK slot'
-    tests:
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"Study_study_id"'
+          to: ref('study')
+          field: study_id
+          column_name: study_study_id
+  - name: funding_source
+    description: The funding source(s) of the study.
+    data_type: text
+    data_tests:
+    - not_null
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - study_study_id
+        - funding_source
+- name: study_principal_investigator
+  description: Linking table generated for a multivalued slot on Study.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: study_study_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_study_id
+  - name: principal_investigator_id
+    description: The Principal Investigator(s) responsible for the study.
+    data_type: integer
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('investigator')
+          field: id
+          column_name: principal_investigator_id
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - study_study_id
+        - principal_investigator_id
+- name: study_contact
+  description: Linking table generated for a multivalued slot on Study.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: study_study_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_study_id
+  - name: contact_id
+    description: The individual to contact with questions about this record.
+    data_type: integer
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('investigator')
+          field: id
+          column_name: contact_id
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - study_study_id
+        - contact_id
+- name: study_publication
+  description: Linking table generated for a multivalued slot on Study.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: study_study_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('study')
+          field: study_id
+          column_name: study_study_id
   - name: publication_id
-    description: 'Publications associated with this Record.'
-    tests:
+    description: Publications associated with this Record.
+    data_type: integer
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_publication')
-          field: '"id"'
-          column_name: '"publication_id"'
-  tests:
+          to: ref('publication')
+          field: id
+          column_name: publication_id
+  data_tests:
   - dbt_utils.unique_combination_of_columns:
       arguments:
         combination_of_columns:
-        - '"Study_study_id"'
-        - '"publication_id"'
-- name: gr05_stb_activitydefinition
-  description: A definition of an activity in this study, eg, a biospecimen 
-    collection, assay, intervention, survey, or assessment.
+        - study_study_id
+        - publication_id
+- name: study_external_id
+  description: Linking table generated for a multivalued slot on Study.
+  config:
+    contract:
+      enforced: true
   columns:
-  - name: activity_definition_id
-    description: 'Unique identifier for this Activity Definition.'
-    tests:
-    - not_null
-    - unique
-  - name: name
-    description: 'Name of the entity.'
-  - name: description
-    description: 'Description for this entity.'
-  - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
+  - name: study_study_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
-  - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
+          to: ref('study')
+          field: study_id
+          column_name: study_study_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
     - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_deprecatedconcept
-  description: Identifies concepts that are not currently valid.
-  columns:
-  - name: id
-    tests:
-    - not_null
-    - unique
-  - name: concept_curie
-    description: 'The standardized curie for the term.'
-    tests:
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_concept')
-          field: '"concept_curie"'
-          column_name: '"concept_curie"'
-  - name: deprecation_type
-    description: 'The type of or reason for deprecation, if known.'
-  - name: replacement_curie
-    description: 'A replacement curie for this deprecated concept, if applicable.'
-- name: gr05_stb_studymetadata_clinical_data_source_type
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - study_study_id
+        - external_id
+- name: studymetadata_participant_lifespan_stage
   description: Linking table generated for a multivalued slot on StudyMetadata.
+  config:
+    contract:
+      enforced: true
   columns:
   - name: studymetadata_study_id
-    description: 'Autocreated FK slot'
-    tests:
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_studymetadata')
-          field: '"study_id"'
-          column_name: '"StudyMetadata_study_id"'
-  - name: clinical_data_source_type
-    description: 'Source(s) of data collected from study participants'
-    tests:
-    - not_null
-    - accepted_values:
-        name: 
-          accepted_values_gr05_stb_studymetadata_clinical_data_source_type_clinical_data_source_type
-        arguments:
-          values:
-          - CAMO:0000014
-          - CAMO:0000010
-          - CAMO:0000011
-          - CAMO:0000012
-          - CAMO:0000013
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"StudyMetadata_study_id"'
-        - '"clinical_data_source_type"'
-- name: gr05_stb_demographics_external_id
-  description: Linking table generated for a multivalued slot on Demographics.
-  columns:
-  - name: demographics_subject_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_demographics')
-          field: '"subject_id"'
-          column_name: '"Demographics_subject_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Demographics_subject_id"'
-        - '"external_id"'
-- name: gr05_stb_assay_file_id
-  description: Linking table generated for a multivalued slot on Assay.
-  columns:
-  - name: assay_assay_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_assay')
-          field: '"assay_id"'
-          column_name: '"Assay_assay_id"'
-  - name: file_id_file_id
-    description: 'Unique identifier for this File.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_file')
-          field: '"file_id"'
-          column_name: '"file_id_file_id"'
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Assay_assay_id"'
-        - '"file_id_file_id"'
-- name: gr05_stb_virtualbiorepository_external_id
-  description: Linking table generated for a multivalued slot on 
-    VirtualBiorepository.
-  columns:
-  - name: virtualbiorepository_vbr_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_virtualbiorepository')
-          field: '"vbr_id"'
-          column_name: '"VirtualBiorepository_vbr_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"VirtualBiorepository_vbr_id"'
-        - '"external_id"'
-- name: gr05_stb_encounterdefinition_external_id
-  description: Linking table generated for a multivalued slot on 
-    EncounterDefinition.
-  columns:
-  - name: encounterdefinition_encounter_definition_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_encounterdefinition')
-          field: '"encounter_definition_id"'
-          column_name: '"EncounterDefinition_encounter_definition_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"EncounterDefinition_encounter_definition_id"'
-        - '"external_id"'
-- name: gr05_stb_doi_external_id
-  description: Linking table generated for a multivalued slot on DOI.
-  columns:
-  - name: doi_do_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_doi')
-          field: '"do_id"'
-          column_name: '"DOI_do_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"DOI_do_id"'
-        - '"external_id"'
-- name: gr05_stb_doi
-  description: A DOI is a permanent reference with metadata about a digital 
-    object.
-  columns:
-  - name: do_id
-    description: 'Digital Object Identifier (DOI) for this Record.'
-    tests:
-    - not_null
-    - unique
-    - valid_doi_format
-    - valid_uri_format
-  - name: bibliographic_reference
-    description: 'Text use to reference this Record.'
-  - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
-  - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_file_external_id
-  description: Linking table generated for a multivalued slot on File.
-  columns:
-  - name: file_file_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_file')
-          field: '"file_id"'
-          column_name: '"File_file_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"File_file_id"'
-        - '"external_id"'
-- name: gr05_stb_sample_external_id
-  description: Linking table generated for a multivalued slot on Sample.
-  columns:
-  - name: sample_sample_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_sample')
-          field: '"sample_id"'
-          column_name: '"Sample_sample_id"'
-  - name: external_id
-    description: 'Other identifiers for this entity, eg, from the submitting study
-      or in systems like dbGaP'
-    tests:
-    - not_null
-    - uri_or_curie_format
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Sample_sample_id"'
-        - '"external_id"'
-- name: gr05_stb_concept
-  description: A standardized concept with display information.
-  columns:
-  - name: concept_curie
-    description: 'The standardized curie for the term.'
-    tests:
-    - not_null
-    - unique
-    - uri_or_curie_format
-  - name: concept_id
-    description: 'The OMOP Concept ID for the term, if applicable'
-  - name: vocabulary_prefix
-    description: 'The authoritative namespace prefix allocated to the vocabulary.
-      Used to resolve compact identifiers (CURIEs) to their full semantic URIs or
-      FHIR system URLs.'
-    tests:
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_vocabulary')
-          field: '"vocabulary_prefix"'
-          column_name: '"vocabulary_prefix"'
-  - name: concept_code
-    description: 'Identifier as it is defined within the ontology'
-    tests:
-    - not_null
-  - name: display
-    description: 'The friendly display string of the coded term.'
-  - name: definition
-    description: 'Detailed definition or description for the term'
-- name: gr05_stb_demographics_race
-  description: Linking table generated for a multivalued slot on Demographics.
-  columns:
-  - name: demographics_subject_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_demographics')
-          field: '"subject_id"'
-          column_name: '"Demographics_subject_id"'
-  - name: race_concept_curie
-    description: 'Race of Participant'
-    tests:
-    - not_null
-    - accepted_values:
-        name: accepted_values_gr05_stb_demographics_race_race_concept_curie
-        arguments:
-          values:
-          - CDCREC:1002-5
-          - CDCREC:2028-9
-          - CDCREC:2054-5
-          - CDCREC:2076-8
-          - CDCREC:2106-3
-          - CDCREC:2118-8
-          - snomedct:261665006
-          - snomedct:74964007
-  tests:
-  - dbt_utils.unique_combination_of_columns:
-      arguments:
-        combination_of_columns:
-        - '"Demographics_subject_id"'
-        - '"race_concept_curie"'
-- name: gr05_stb_studymetadata_participant_lifespan_stage
-  description: Linking table generated for a multivalued slot on StudyMetadata.
-  columns:
-  - name: studymetadata_study_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_studymetadata')
-          field: '"study_id"'
-          column_name: '"StudyMetadata_study_id"'
+          to: ref('studymetadata')
+          field: study_id
+          column_name: studymetadata_study_id
   - name: participant_lifespan_stage
-    description: 'Focus age group(s) of the study population'
-    tests:
+    description: Focus age group(s) of the study population
+    data_type: text
+    data_tests:
     - not_null
     - accepted_values:
-        name: 
-          accepted_values_gr05_stb_studymetadata_participant_lifespan_stage_participant_lifespan_stage
         arguments:
           values:
           - NCIT:C176390
@@ -5997,245 +5404,1222 @@ models:
           - NCIT:C90339
           - NCIT:C90340
           - NCIT:C99135
-  tests:
+  data_tests:
   - dbt_utils.unique_combination_of_columns:
       arguments:
         combination_of_columns:
-        - '"StudyMetadata_study_id"'
-        - '"participant_lifespan_stage"'
-- name: gr05_stb_sample
-  description: A functionally equivalent specimen taken from a participant or 
-    processed from such a sample.
+        - studymetadata_study_id
+        - participant_lifespan_stage
+- name: studymetadata_study_design
+  description: Linking table generated for a multivalued slot on StudyMetadata.
+  config:
+    contract:
+      enforced: true
   columns:
-  - name: sample_id
-    description: 'The unique identifier for this Sample.'
-    tests:
+  - name: studymetadata_study_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
     - not_null
-    - unique
-  - name: biospecimen_collection_id
-    description: 'Biospecimen Collection during which this sample was generated.'
-    tests:
     - relationships:
         arguments:
-          to: ref('gr05_stb_biospecimencollection')
-          field: '"biospecimen_collection_id"'
-          column_name: '"biospecimen_collection_id"'
-  - name: parent_sample_id
-    description: 'Sample from which this sample is derived'
-    tests:
+          to: ref('studymetadata')
+          field: study_id
+          column_name: studymetadata_study_id
+  - name: study_design_concept_curie
+    description: Overall design of study, including whether it is longitudinal and whether family members/unrelated controls are also enrolled
+    data_type: text
+    data_tests:
+    - not_null
+    - curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - studymetadata_study_id
+        - study_design_concept_curie
+- name: studymetadata_clinical_data_source_type
+  description: Linking table generated for a multivalued slot on StudyMetadata.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: studymetadata_study_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_sample')
-          field: '"sample_id"'
-          column_name: '"parent_sample_id"'
-  - name: sample_type
-    description: 'Type of material of which this Sample is comprised. UBERON is recommended.'
-    tests:
+          to: ref('studymetadata')
+          field: study_id
+          column_name: studymetadata_study_id
+  - name: clinical_data_source_type
+    description: Source(s) of data collected from study participants
+    data_type: text
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - CAMO:0000014
+          - CAMO:0000010
+          - CAMO:0000011
+          - CAMO:0000012
+          - CAMO:0000013
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - studymetadata_study_id
+        - clinical_data_source_type
+- name: studymetadata_data_category
+  description: Linking table generated for a multivalued slot on StudyMetadata.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: studymetadata_study_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('studymetadata')
+          field: study_id
+          column_name: studymetadata_study_id
+  - name: data_category_concept_curie
+    description: General category of data in this Record (e.g. Clinical, Genomics, etc)
+    data_type: text
+    data_tests:
+    - not_null
+    - curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - studymetadata_study_id
+        - data_category_concept_curie
+- name: studymetadata_research_domain
+  description: Linking table generated for a multivalued slot on StudyMetadata.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: studymetadata_study_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('studymetadata')
+          field: study_id
+          column_name: studymetadata_study_id
+  - name: research_domain_concept_curie
+    description: Main research domain(s) of the study
+    data_type: text
+    data_tests:
+    - not_null
+    - curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - studymetadata_study_id
+        - research_domain_concept_curie
+- name: studymetadata_external_id
+  description: Linking table generated for a multivalued slot on StudyMetadata.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: studymetadata_study_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('studymetadata')
+          field: study_id
+          column_name: studymetadata_study_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
     - not_null
     - uri_or_curie_format
-  - name: subject_id
-    description: 'INCLUDE Global ID for the Subject'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_subject')
-          field: '"subject_id"'
-          column_name: '"subject_id"'
-  - name: availability_status
-    description: 'Can this Sample be requested for further analysis?'
-    tests:
-    - accepted_values:
-        name: accepted_values_gr05_stb_sample_availability_status
-        arguments:
-          values:
-          - snomedct:103328004
-          - snomedct:103329007
-  - name: quantity_number
-    description: 'The total quantity of the specimen'
-  - name: quantity_unit
-    description: 'The structured term defining the units of the quantity.'
-    tests:
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_concept')
-          field: '"concept_curie"'
-          column_name: '"quantity_unit"'
-  - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
-  - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_familyrelationship
-  description: A relationship between two Subjects. Directed as follows 
-    <family_member_id> <relationship> <subject_id> <Mother's id> <KIN:027 
-    "isBiologicalMotherOf"> <subject_id>
-  columns:
-  - name: family_relationship_id
-    description: 'Global ID for the Family Relationship'
-    tests:
-    - not_null
-    - unique
-  - name: family_member_id
-    description: 'The family member Subject who is the relationship "subject".'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_subject')
-          field: '"subject_id"'
-          column_name: '"family_member_id"'
-  - name: relation
-    description: 'Code definting the relationship predicate. Relationship of the "Family
-      Member" to the "Subject", eg, mother of. Ideally uses KIN ontology.'
-    tests:
-    - not_null
-    - accepted_values:
-        name: accepted_values_gr05_stb_familyrelationship_relation
-        arguments:
-          values:
-          - KIN:001
-          - KIN:053
-          - KIN:022
-          - KIN:027
-          - KIN:039
-          - KIN:038
-          - KIN:051
-          - KIN:010
-          - KIN:055
-          - KIN:008
-          - KIN:052
-          - KIN:028
-          - KIN:013
-          - KIN:003
-          - KIN:059
-          - KIN:005
-          - KIN:023
-          - KIN:036
-          - KIN:025
-          - KIN:058
-          - KIN:004
-          - KIN:024
-          - KIN:009
-          - KIN:061
-          - KIN:060
-          - KIN:029
-          - KIN:047
-          - KIN:021
-          - KIN:057
-          - KIN:030
-          - KIN:046
-          - KIN:012
-          - KIN:014
-          - KIN:015
-          - KIN:050
-          - KIN:056
-          - KIN:032
-          - KIN:020
-          - KIN:007
-          - KIN:002
-          - KIN:018
-          - KIN:011
-          - KIN:006
-          - KIN:017
-          - KIN:016
-          - KIN:026
-          - KIN:019
-          - KIN:054
-          - snomedct:261665006
-  - name: subject_id
-    description: 'The family member Subject who is the relationship "object".'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_subject')
-          field: '"subject_id"'
-          column_name: '"subject_id"'
-  - name: access_policy_id
-    description: 'Global identifier for the access policy that applies to this row
-      of data.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_accesspolicy')
-          field: '"access_policy_id"'
-          column_name: '"access_policy_id"'
-  - name: study_id
-    description: 'INCLUDE Global ID for the study'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"study_id"'
-- name: gr05_stb_study_contact
-  description: Linking table generated for a multivalued slot on Study.
-  columns:
-  - name: study_study_id
-    description: 'Autocreated FK slot'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_study')
-          field: '"study_id"'
-          column_name: '"Study_study_id"'
-  - name: contact_id
-    description: 'The individual to contact with questions about this record.'
-    tests:
-    - not_null
-    - relationships:
-        arguments:
-          to: ref('gr05_stb_investigator')
-          field: '"id"'
-          column_name: '"contact_id"'
-  tests:
+  data_tests:
   - dbt_utils.unique_combination_of_columns:
       arguments:
         combination_of_columns:
-        - '"Study_study_id"'
-        - '"contact_id"'
-- name: gr05_stb_file_subject_id
+        - studymetadata_study_id
+        - external_id
+- name: virtualbiorepository_contact
+  description: Linking table generated for a multivalued slot on VirtualBiorepository.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: virtualbiorepository_vbr_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('virtualbiorepository')
+          field: vbr_id
+          column_name: virtualbiorepository_vbr_id
+  - name: contact_id
+    description: The individual to contact with questions about this record.
+    data_type: integer
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('investigator')
+          field: id
+          column_name: contact_id
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - virtualbiorepository_vbr_id
+        - contact_id
+- name: virtualbiorepository_external_id
+  description: Linking table generated for a multivalued slot on VirtualBiorepository.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: virtualbiorepository_vbr_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('virtualbiorepository')
+          field: vbr_id
+          column_name: virtualbiorepository_vbr_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - virtualbiorepository_vbr_id
+        - external_id
+- name: doi_external_id
+  description: Linking table generated for a multivalued slot on DOI.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: doi_do_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('doi')
+          field: do_id
+          column_name: doi_do_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - doi_do_id
+        - external_id
+- name: investigator_external_id
+  description: Linking table generated for a multivalued slot on Investigator.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: investigator_id
+    description: Autocreated FK slot
+    data_type: integer
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('investigator')
+          field: id
+          column_name: investigator_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - investigator_id
+        - external_id
+- name: publication_external_id
+  description: Linking table generated for a multivalued slot on Publication.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: publication_id
+    description: Autocreated FK slot
+    data_type: integer
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('publication')
+          field: id
+          column_name: publication_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - publication_id
+        - external_id
+- name: subject_external_id
+  description: Linking table generated for a multivalued slot on Subject.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: subject_subject_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('subject')
+          field: subject_id
+          column_name: subject_subject_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - subject_subject_id
+        - external_id
+- name: demographics_race
+  description: Linking table generated for a multivalued slot on Demographics.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: demographics_subject_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('demographics')
+          field: subject_id
+          column_name: demographics_subject_id
+  - name: race_concept_curie
+    description: Race of Participant
+    data_type: text
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - CDCREC:1002-5
+          - CDCREC:2028-9
+          - CDCREC:2054-5
+          - CDCREC:2076-8
+          - CDCREC:2106-3
+          - CDCREC:2118-8
+          - snomedct:261665006
+          - snomedct:74964007
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - demographics_subject_id
+        - race_concept_curie
+- name: demographics_external_id
+  description: Linking table generated for a multivalued slot on Demographics.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: demographics_subject_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('demographics')
+          field: subject_id
+          column_name: demographics_subject_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - demographics_subject_id
+        - external_id
+- name: person_subject_id
+  description: Linking table generated for a multivalued slot on Person.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: person_person_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('person')
+          field: person_id
+          column_name: person_person_id
+  - name: subject_id_subject_id
+    description: INCLUDE Global ID for the Subject
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('subject')
+          field: subject_id
+          column_name: subject_id_subject_id
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - person_person_id
+        - subject_id_subject_id
+- name: person_external_id
+  description: Linking table generated for a multivalued slot on Person.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: person_person_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('person')
+          field: person_id
+          column_name: person_person_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - person_person_id
+        - external_id
+- name: family_external_id
+  description: Linking table generated for a multivalued slot on Family.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: family_family_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('family')
+          field: family_id
+          column_name: family_family_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - family_family_id
+        - external_id
+- name: familyrelationship_external_id
+  description: Linking table generated for a multivalued slot on FamilyRelationship.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: familyrelationship_family_relationship_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('familyrelationship')
+          field: family_relationship_id
+          column_name: familyrelationship_family_relationship_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - familyrelationship_family_relationship_id
+        - external_id
+- name: familymembership_external_id
+  description: Linking table generated for a multivalued slot on FamilyMembership.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: familymembership_family_membership_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('familymembership')
+          field: family_membership_id
+          column_name: familymembership_family_membership_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - familymembership_family_membership_id
+        - external_id
+- name: subjectassertion_concept
+  description: Linking table generated for a multivalued slot on SubjectAssertion.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: subjectassertion_assertion_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('subjectassertion')
+          field: assertion_id
+          column_name: subjectassertion_assertion_id
+  - name: concept_concept_curie
+    description: The structured term defining the meaning of the assertion.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('concept')
+          field: concept_curie
+          column_name: concept_concept_curie
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - subjectassertion_assertion_id
+        - concept_concept_curie
+- name: subjectassertion_value_concept
+  description: Linking table generated for a multivalued slot on SubjectAssertion.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: subjectassertion_assertion_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('subjectassertion')
+          field: assertion_id
+          column_name: subjectassertion_assertion_id
+  - name: value_concept_concept_curie
+    description: The structured term defining the value of the assertion.
+    data_type: text
+    data_tests:
+    - not_null
+    - curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - subjectassertion_assertion_id
+        - value_concept_concept_curie
+- name: subjectassertion_external_id
+  description: Linking table generated for a multivalued slot on SubjectAssertion.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: subjectassertion_assertion_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('subjectassertion')
+          field: assertion_id
+          column_name: subjectassertion_assertion_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - subjectassertion_assertion_id
+        - external_id
+- name: sample_processing
+  description: Linking table generated for a multivalued slot on Sample.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: sample_sample_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('sample')
+          field: sample_id
+          column_name: sample_sample_id
+  - name: processing
+    description: Processing that was applied to the Parent Sample or from the Biospecimen Collection that yielded this distinct sample. OBI is recommended.
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - sample_sample_id
+        - processing
+- name: sample_storage_method
+  description: Linking table generated for a multivalued slot on Sample.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: sample_sample_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('sample')
+          field: sample_id
+          column_name: sample_sample_id
+  - name: storage_method
+    description: Sample storage method, eg, Frozen or with additives. OBI may be suitable, or ChEBI for additives.
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - sample_sample_id
+        - storage_method
+- name: sample_external_id
+  description: Linking table generated for a multivalued slot on Sample.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: sample_sample_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('sample')
+          field: sample_id
+          column_name: sample_sample_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - sample_sample_id
+        - external_id
+- name: biospecimencollection_external_id
+  description: Linking table generated for a multivalued slot on BiospecimenCollection.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: biospecimencollection_biospecimen_collection_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('biospecimencollection')
+          field: biospecimen_collection_id
+          column_name: biospecimencollection_biospecimen_collection_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - biospecimencollection_biospecimen_collection_id
+        - external_id
+- name: aliquot_external_id
+  description: Linking table generated for a multivalued slot on Aliquot.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: aliquot_aliquot_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('aliquot')
+          field: aliquot_id
+          column_name: aliquot_aliquot_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - aliquot_aliquot_id
+        - external_id
+- name: encounter_external_id
+  description: Linking table generated for a multivalued slot on Encounter.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: encounter_encounter_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('encounter')
+          field: encounter_id
+          column_name: encounter_encounter_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - encounter_encounter_id
+        - external_id
+- name: encounterdefinition_activity_definition_id
+  description: Linking table generated for a multivalued slot on EncounterDefinition.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: encounterdefinition_encounter_definition_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('encounterdefinition')
+          field: encounter_definition_id
+          column_name: encounterdefinition_encounter_definition_id
+  - name: activity_definition_id_activity_definition_id
+    description: Unique identifier for this Activity Definition.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('activitydefinition')
+          field: activity_definition_id
+          column_name: activity_definition_id_activity_definition_id
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - encounterdefinition_encounter_definition_id
+        - activity_definition_id_activity_definition_id
+- name: encounterdefinition_external_id
+  description: Linking table generated for a multivalued slot on EncounterDefinition.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: encounterdefinition_encounter_definition_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('encounterdefinition')
+          field: encounter_definition_id
+          column_name: encounterdefinition_encounter_definition_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - encounterdefinition_encounter_definition_id
+        - external_id
+- name: activitydefinition_external_id
+  description: Linking table generated for a multivalued slot on ActivityDefinition.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: activitydefinition_activity_definition_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('activitydefinition')
+          field: activity_definition_id
+          column_name: activitydefinition_activity_definition_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - activitydefinition_activity_definition_id
+        - external_id
+- name: file_subject_id
   description: Linking table generated for a multivalued slot on File.
+  config:
+    contract:
+      enforced: true
   columns:
   - name: file_file_id
-    description: 'Autocreated FK slot'
-    tests:
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_file')
-          field: '"file_id"'
-          column_name: '"File_file_id"'
+          to: ref('file')
+          field: file_id
+          column_name: file_file_id
   - name: subject_id_subject_id
-    description: 'INCLUDE Global ID for the Subject'
-    tests:
+    description: INCLUDE Global ID for the Subject
+    data_type: text
+    data_tests:
     - not_null
     - relationships:
         arguments:
-          to: ref('gr05_stb_subject')
-          field: '"subject_id"'
-          column_name: '"subject_id_subject_id"'
-  tests:
+          to: ref('subject')
+          field: subject_id
+          column_name: subject_id_subject_id
+  data_tests:
   - dbt_utils.unique_combination_of_columns:
       arguments:
         combination_of_columns:
-        - '"File_file_id"'
-        - '"subject_id_subject_id"'
+        - file_file_id
+        - subject_id_subject_id
+- name: file_sample_id
+  description: Linking table generated for a multivalued slot on File.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: file_file_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('file')
+          field: file_id
+          column_name: file_file_id
+  - name: sample_id_sample_id
+    description: The unique identifier for this Sample.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('sample')
+          field: sample_id
+          column_name: sample_id_sample_id
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - file_file_id
+        - sample_id_sample_id
+- name: file_hash
+  description: Linking table generated for a multivalued slot on File.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: file_file_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('file')
+          field: file_id
+          column_name: file_file_id
+  - name: hash_id
+    description: File hash information
+    data_type: integer
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('hashdigest')
+          field: id
+          column_name: hash_id
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - file_file_id
+        - hash_id
+- name: file_external_id
+  description: Linking table generated for a multivalued slot on File.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: file_file_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('file')
+          field: file_id
+          column_name: file_file_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - file_file_id
+        - external_id
+- name: assay_subject_id
+  description: Linking table generated for a multivalued slot on Assay.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: assay_assay_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('assay')
+          field: assay_id
+          column_name: assay_assay_id
+  - name: subject_id_subject_id
+    description: INCLUDE Global ID for the Subject
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('subject')
+          field: subject_id
+          column_name: subject_id_subject_id
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - assay_assay_id
+        - subject_id_subject_id
+- name: assay_sample_id
+  description: Linking table generated for a multivalued slot on Assay.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: assay_assay_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('assay')
+          field: assay_id
+          column_name: assay_assay_id
+  - name: sample_id_sample_id
+    description: The unique identifier for this Sample.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('sample')
+          field: sample_id
+          column_name: sample_id_sample_id
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - assay_assay_id
+        - sample_id_sample_id
+- name: assay_file_id
+  description: Linking table generated for a multivalued slot on Assay.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: assay_assay_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('assay')
+          field: assay_id
+          column_name: assay_assay_id
+  - name: file_id_file_id
+    description: Unique identifier for this File.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('file')
+          field: file_id
+          column_name: file_id_file_id
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - assay_assay_id
+        - file_id_file_id
+- name: assay_external_id
+  description: Linking table generated for a multivalued slot on Assay.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: assay_assay_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('assay')
+          field: assay_id
+          column_name: assay_assay_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - assay_assay_id
+        - external_id
+- name: dataset_file_id
+  description: Linking table generated for a multivalued slot on Dataset.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: dataset_dataset_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dataset')
+          field: dataset_id
+          column_name: dataset_dataset_id
+  - name: file_id_file_id
+    description: The list of files comprising this dataset.
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('file')
+          field: file_id
+          column_name: file_id_file_id
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - dataset_dataset_id
+        - file_id_file_id
+- name: dataset_publication
+  description: Linking table generated for a multivalued slot on Dataset.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: dataset_dataset_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dataset')
+          field: dataset_id
+          column_name: dataset_dataset_id
+  - name: publication_id
+    description: Publications associated with this Record.
+    data_type: integer
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('publication')
+          field: id
+          column_name: publication_id
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - dataset_dataset_id
+        - publication_id
+- name: dataset_external_id
+  description: Linking table generated for a multivalued slot on Dataset.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: dataset_dataset_id
+    description: Autocreated FK slot
+    data_type: text
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dataset')
+          field: dataset_id
+          column_name: dataset_dataset_id
+  - name: external_id
+    description: Other identifiers for this entity, eg, from the submitting study or in systems like dbGaP
+    data_type: text
+    data_tests:
+    - not_null
+    - uri_or_curie_format
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - dataset_dataset_id
+        - external_id

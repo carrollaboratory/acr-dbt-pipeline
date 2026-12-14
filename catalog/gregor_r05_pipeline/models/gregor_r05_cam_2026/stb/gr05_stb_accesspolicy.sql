@@ -7,4 +7,4 @@ select distinct
     disease_limitation_concept::text as "disease_limitation_concept",
     cast(null as text) as "access_description",
     cast(null as text) as "website"
-from {{ ref('cmg_int_access_policy') }}
+from {{ ref('gr05_int_access_policy') }}

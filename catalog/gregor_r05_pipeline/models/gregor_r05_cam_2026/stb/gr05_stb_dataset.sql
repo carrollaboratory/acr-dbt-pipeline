@@ -7,5 +7,5 @@ select distinct
     cast(null as text) as "data_collection_end",
     access_policy_gid::text as "access_policy_id",
     study_gid::text as "study_id"
-from {{ ref('cmg_int_anvil_dataset') }}
+from {{ ref('gr05_int_anvil_dataset') }}
 where source_snapshot_id is not null

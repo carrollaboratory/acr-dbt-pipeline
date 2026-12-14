@@ -5,5 +5,5 @@ select distinct
     cast(null as text) as "activity_definition_id",
     access_policy_gid::text as "access_policy_id",
     study_gid::text as "study_id"
-from {{ ref('cmg_int_sequencing') }}
+from {{ ref('gr05_int_sequencing') }}
 where sequencing_id is not null

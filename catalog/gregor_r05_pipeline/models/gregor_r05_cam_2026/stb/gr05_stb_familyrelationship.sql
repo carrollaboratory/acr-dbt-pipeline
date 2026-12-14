@@ -5,4 +5,4 @@ select
     subject_id::text as "subject_id",
     access_policy_id::text as "access_policy_id",
     study_id::text as "study_id"
-from {{ ref('cmg_int_family_relationships') }}
+from {{ ref('gr05_int_family_relationships') }}

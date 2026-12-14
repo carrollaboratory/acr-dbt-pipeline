@@ -9,5 +9,5 @@ select distinct
     cast(null as text) as "quantity_unit",
     access_policy_gid::text as "access_policy_id",
     study_gid::text as "study_id"
-from {{ ref('cmg_int_sample') }}
+from {{ ref('gr05_int_sample') }}
 where sample_id is not null

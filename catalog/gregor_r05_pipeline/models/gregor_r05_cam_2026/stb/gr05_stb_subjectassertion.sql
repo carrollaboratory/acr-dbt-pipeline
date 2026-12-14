@@ -16,4 +16,4 @@ select
     null::text as "value_unit_source",
     access_policy_id::text as "access_policy_id",
     study_id::text as "study_id"
-from {{ ref('cmg_int_subject_assertions') }}
+from {{ ref('gr05_int_subject_assertions') }}

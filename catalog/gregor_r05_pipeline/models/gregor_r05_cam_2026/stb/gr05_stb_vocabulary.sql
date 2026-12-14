@@ -9,4 +9,4 @@ select
     description,
     version,
     vocabulary_source
-from {{ ref('cmg_int_vocabulary') }}
+from {{ ref('gr05_int_vocabulary') }}
