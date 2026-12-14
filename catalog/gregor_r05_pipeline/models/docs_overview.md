@@ -4,7 +4,7 @@
 
 | dbt project | Data | Target models | Last harmonized |
 | --- | --- | --- | --- |
-| `cmg_yale_uwash_pipeline` | Yale and University of Washington CMG data from AnVIL snapshots | Common Access Model version 0.2.2 | - 2025 harmonization <br>- 2026 harmonization |
+| `gregor_r05_pipeline` | Gregor R05 data from AnVIL snapshots | Common Access Model version 0.2.3 | - 2026 harmonization |
 
 
 
