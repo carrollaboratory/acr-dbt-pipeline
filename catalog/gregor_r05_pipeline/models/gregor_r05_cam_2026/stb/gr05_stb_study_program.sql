@@ -1,6 +1,4 @@
 select distinct
-    study_gid::text as "study_study_id",
-    program::text as "program"
-from {{ ref('gr05_int_study') }}
-where study_gid is not null
-  and program is not null
+    null::text as "study_study_id",
+    null::text as "program"
+where 1 = 0

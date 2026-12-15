@@ -13,6 +13,6 @@ select distinct
     cast(null as text) as "storage_class",
     cast(null as text) as "availability",
     access_policy_gid::text as "access_policy_id",
-    study_gid::text as "study_id"
+    study_gid::text as "study_id" -- TODO: study_gid is not in the int file_inventory table. 
 from {{ ref('gr05_int_file_inventory') }}
 where file_id is not null

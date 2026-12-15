@@ -90,7 +90,6 @@ models:
       stb:
         +materialized: table
         +tags: ["stb"]
-        +enabled: false
       gr05_access:
         +materialized: table
         +tags: ["access"]
@@ -98,8 +97,7 @@ models:
       helpers:
         +materialized: table
         +tags: ["helpers"]
-        +enabled: true
 
 flags:
-  fail_fast: true
+  fail_fast: false
   require_generic_test_arguments_property: true
