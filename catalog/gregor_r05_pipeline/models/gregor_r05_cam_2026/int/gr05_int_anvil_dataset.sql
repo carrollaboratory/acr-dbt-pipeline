@@ -3,7 +3,7 @@ select
 c.*,
 replace(snapshot_url,'https://data.terra.bio/snapshots/','') as source_snapshot_url_id
 from {{ source('gr05_sources', 'consent_mapping_datasets') }} c
-where institution in ('Yale','UWash')
+where institution in ('GREGoR')
 ),
 
 dataset as (

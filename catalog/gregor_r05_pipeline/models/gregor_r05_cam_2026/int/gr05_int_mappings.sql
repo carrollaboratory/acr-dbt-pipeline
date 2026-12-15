@@ -85,8 +85,7 @@ source_concepts as (
 mapped_source_concepts as (
     {{ map_gr05_source_concepts(
         'source_concepts',
-        source('gr05_sources', 'mapdragon_annotations_talon'),
-        source('gr05_sources', 'uwash_split_text_mapping_disease_and_phenotype')
+        source('gr05_sources', 'mapdragon_annotations_talon')
     ) }}
 )
 select

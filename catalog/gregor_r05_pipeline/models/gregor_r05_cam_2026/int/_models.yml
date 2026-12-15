@@ -35,9 +35,6 @@ models:
     description: >-
       MapDragon mappings enriched with Concept and Vocabulary metadata.
 
-  - name: gr05_int_family_relationships
-    description: >-
-      Parent-to-child family relationships.
 
   - name: gr05_int_anvil_dataset
     description: >-
@@ -52,16 +49,6 @@ models:
           - not_null
           - unique
 
-  - name: gr05_int_access_policy_modifier
-    description: >-
-      Access policy data use modifiers, one row per policy and modifier code.
-    columns:
-      - name: access_policy_gid
-        tests:
-          - not_null
-      - name: modifier_duo_code
-        tests:
-          - not_null
 
   - name: gr05_int_study
     description: >-
@@ -78,54 +65,13 @@ models:
         tests:
           - not_null
 
-  - name: gr05_int_study_funding_source
-    description: >-
-      Study funding sources linked to studies.
-    columns:
-      - name: study_gid
-        tests:
-          - not_null
-
-  - name: gr05_int_investigator
-    description: >-
-      Study investigators with stable identifiers.
-    columns:
-      - name: investigator_gid
-        tests:
-          - not_null
-          - unique
-      - name: study_gid
-        tests:
-          - not_null
-
-  - name: gr05_int_publication
-    description: >-
-      Study publications with stable identifiers.
-    columns:
-      - name: publication_gid
-        tests:
-          - not_null
-          - unique
-      - name: study_gid
-        tests:
-          - not_null
-
   - name: gr05_int_subject
     description: >-
       Subject data with mappings, Concept metadata and stable identifiers.
 
-  - name: gr05_int_family
-    description: >-
-      Family data with mappings, Concept metadata and stable identifiers.
-
   - name: gr05_int_sample
     description: >-
       Sample data with subject and study links, mappings and Concept metadata.
-
-  - name: gr05_int_sequencing
-    description: >-
-      Sequencing data with sample and subject links, mappings and Concept
-      metadata.
 
   - name: gr05_int_source_concepts
     description: >-

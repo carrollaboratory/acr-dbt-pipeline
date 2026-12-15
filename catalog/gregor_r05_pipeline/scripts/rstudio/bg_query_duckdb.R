@@ -24,9 +24,51 @@ con <- dbConnect(drv)
 # --------------------------------------------------
 # --------------------------------------------------
 # --------------------------------------------------
+# --------------------------------------------------
+# --------------------------------------------------
+# --------------------------------------------------
+# --------------------------------------------------
+# --------------------------------------------------
+# --------------------------------------------------
+# --------------------------------------------------
+# --------------------------------------------------
+# --------------------------------------------------
+# --------------------------------------------------
+# --------------------------------------------------
+# --------------------------------------------------
 r <- execute("
-  SELECT *
-  FROM gr05_gru_hmb_dev.gr05_main_anvil_dataset  s
+  SELECT distinct term_id                                       
+  FROM gr05_gru_hmb_dev.gr05_main_phenotype  s
+  where term_id not like 'HP:%'
+")
+# --------------------------------------------------
+# --------------------------------------------------
+# --------------------------------------------------
+# --------------------------------------------------
+r <- execute("
+  SELECT distinct subject_id                                         
+  FROM gr05_gru_hmb_dev.gr05_main_subject  s
+")
+# --------------------------------------------------
+r <- execute("
+  SELECT distinct phenotype_description,                                         
+  FROM gr05_gru_hmb_dev.gr05_main_subject  s
+")
+# --------------------------------------------------
+r <- execute("
+  SELECT distinct phenotype_description,                                         
+  FROM gr05_gru_hmb_dev.gr05_main_subject  s
+")
+# --------------------------------------------------
+r <- execute("
+  SELECT distinct ancestry_detail, reported_ethnicity, reported_race,sex,sex_detail                  
+  FROM gr05_gru_hmb_dev.gr05_main_subject  s
+")
+# --------------------------------------------------
+r <- execute("
+  SELECT distinct affected_status,consent_code,  gregor_center , missing_variant_case, proband_relationship,proband_relationship_detail,recontactable,solve_status 
+  -- phenotype_description,                                         
+  FROM gr05_gru_hmb_dev.gr05_main_subject  s
 ")
 # --------------------------------------------------
 r <- execute("

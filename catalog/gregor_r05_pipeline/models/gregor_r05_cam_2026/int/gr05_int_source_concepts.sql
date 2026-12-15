@@ -1,19 +1,7 @@
 {%- set concept_sources = {
-    ref('gr05_main_subject'): [
+    ref('gr05_main_phenotype'): [
         {
-            'text_column': 'disease_description',
-            'concept_column': 'disease_id',
-            'text_delimiter': '|',
-            'concept_delimiter': '|',
-            'dataset_column': 'source_snapshot'
-        },
-        {
-            'text_column': 'phenotype_description',
-            'dataset_column': 'source_snapshot'
-        },
-        {
-            'concept_column': 'hpo_present',
-            'concept_delimiter': '|',
+            'concept_column': 'term_id',
             'dataset_column': 'source_snapshot'
         }
     ],
