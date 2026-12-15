@@ -10,8 +10,10 @@ sources:
         meta:
           external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/term-trawler/concepts.csv')"
         description: >-
-          Term-trawler Concept export, already shaped for gr05_stb_concept.
-          Ontology labels, definitions, and canonical CURIEs are used as supplied.
+          Term Trawler ontology catalog of canonical CURIEs, labels, definitions,
+          and vocabulary prefixes. gr05_int_concepts joins this source by
+          concept_curie before the rows feed gr05_stb_concept. This is Concept
+          metadata, not the inventory of source values to be mapped.
         columns:
           - name: concept_curie
             description: Canonical concept key supplied by term-trawler.
@@ -30,7 +32,10 @@ sources:
         tags: ["gr05_enrichment"]
         meta:
           external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/term-trawler/vocabulary.csv')"
-        description: Term-trawler Vocabulary export, already shaped for gr05_stb_vocabulary.
+        description: >-
+          Term Trawler vocabulary metadata. gr05_int_vocabulary combines it
+          with vocabulary_details by vocabulary_prefix, then supplies metadata
+          to Concepts and gr05_stb_vocabulary.
         columns:
           - name: vocabulary_prefix
             description: Canonical vocabulary key used by the Concept export.
@@ -43,8 +48,9 @@ sources:
         meta:
           external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/term-trawler/curie_harmonization.csv')"
         description: >-
-          Supplied source-to-canonical CURIE crosswalk. Used only for metadata
-          lookup; original source codes are retained and no repairs are inferred.
+          Supplied source-to-canonical CURIE crosswalk. gr05_int_concept_metadata
+          uses it to find the canonical Concept for a source or mapped CURIE;
+          it does not rewrite source values in the domain models.
         columns:
           - name: curie
             description: Original source or mapping code.
@@ -59,16 +65,21 @@ sources:
         meta:
           external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/term-trawler/unmatched_curies.csv')"
         description: >-
-          Term-trawler report of source codes for which metadata was not retrieved.
-          Retained for review, not used to repair source data or exclude source rows.
+          Term Trawler report of source codes without retrieved metadata.
+          Kept for review only; no INT model currently consumes it to change or
+          filter source values.
           
       - name: mapdragon_annotations_talon
         tags: ["gr05_enrichment"]
         meta:
           external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/mapdragon_annotations_talon_gr05.csv')"
         description: >-
-          Mappings retrieved from MapDragon for dataset-level annotations.
-          Talon was used to export the mappings from MapDragon.
+          MapDragon/Talon mappings from source columns to mapped codes.
+          gr05_int_mappings matches normalized source values using
+          parent_varname and source_system to identify the column, then matches
+          source_text and carries mapped_code plus display/system metadata.
+          gr05_int_mapdragon_annotations joins mapped_code to
+          gr05_int_concept_metadata for subject-field mappings.
         columns:
           - name: table_id
             data_type: varchar
@@ -113,9 +124,9 @@ sources:
         meta:
           external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/consent/AnVIL Consent, DUO and MeSH Mapping - Datasets.csv')"
         description: >-
-          Dataset-level consent mapping information, including DUO and MeSH terms. 
-          Each row corresponds to a dataset and its associated consent details. Data retrieved from
-          dbGaP, TDR, and other relevant sources.
+          Consent and dataset enrichment keyed by snapshot_url. gr05_int_anvil_dataset
+          matches it to MAIN AnVIL dataset snapshots, and gr05_int_access_policy
+          uses its consent group, DUO permission, and disease-limitation fields.
         columns:
           - name: institution
             data_type: varchar
@@ -159,8 +170,8 @@ sources:
         meta:
           external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/consent/AnVIL Consent, DUO and MeSH Mapping - Disease_MeSH.csv')"
         description: >-
-          Dataset-level consent mapping information, including DUO and MeSH terms. 
-          Data retrieved from dbGaP, TDR, and other relevant sources.
+          Disease-shortcode to MeSH reference rows. No INT model currently
+          consumes this table.
         columns:
           - name: disease_shortcode
             data_type: varchar
@@ -190,8 +201,8 @@ sources:
         meta:
           external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/consent/AnVIL Consent, DUO and MeSH Mapping - Modifiers.csv')"
         description: >-
-          Dataset-level consent mapping information, including DUO and MeSH terms. 
-          Data retrieved from dbGaP, TDR, and other relevant sources.
+          Consent-modifier labels and their DUO codes. No INT model currently
+          consumes this table.
         columns:
           - name: modifier
             data_type: varchar
@@ -209,7 +220,9 @@ sources:
         meta:
           external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/gr05 study - from dbgap - study.csv')"
         description: >-
-          Study-level metadata found in dbGaP study records.
+          dbGaP study metadata used by gr05_int_study. That model joins
+          registered_identifier and consent_group to gr05_int_access_policy to
+          attach the study and access-policy identifiers.
         columns:
           - name: consent_group
             data_type: varchar

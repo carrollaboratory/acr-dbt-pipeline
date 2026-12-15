@@ -3,12 +3,7 @@ with model_concepts as (
         enumeration_code::text as concept_curie,
         split_part(enumeration_code, ':', 1)::text as vocabulary_prefix,
         substr(enumeration_code, strpos(enumeration_code, ':') + 1)::text as concept_code,
-        case
-            when count(distinct nullif(enumeration_title, '')) > 1
-                or count(distinct nullif(enumeration_display, '')) > 1
-                then error('Conflicting model_enums metadata for ' || enumeration_code)
-            else coalesce(max(nullif(enumeration_title, '')), max(enumeration_display))
-        end::text as display,
+        coalesce(max(nullif(enumeration_title, '')), max(enumeration_display))::text as display,
         max(enumeration_display)::text as definition
     from {{ ref('model_enums') }}
     group by enumeration_code

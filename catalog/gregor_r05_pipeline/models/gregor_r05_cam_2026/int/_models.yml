@@ -3,8 +3,9 @@ version: 2
 models:
   - name: gr05_int_concepts
     description: >-
-      Unified Concept table combining the access model enums and ontology
-      concepts.
+      Concept records assembled from model_enums, hardcoded_concepts, and
+      Term Trawler tt_concepts. Joins vocabulary metadata for the Concept rows
+      emitted by gr05_stb_concept.
     columns:
       - name: concept_curie
         tests:
@@ -14,7 +15,8 @@ models:
 
   - name: gr05_int_vocabulary
     description: >-
-      Unified Vocabulary metadata for the concepts.
+      Combines Term Trawler tt_vocabulary with vocabulary_details. Joined to
+      concepts by vocabulary_prefix and used by gr05_stb_vocabulary.
     columns:
       - name: vocabulary_prefix
         tests:
@@ -23,8 +25,9 @@ models:
 
   - name: gr05_int_concept_metadata
     description: >-
-      Source-code lookup that links source and mapped codes to Concept and
-      Vocabulary metadata.
+      Resolves source and mapped CURIEs through tt_curie_harmonization, then
+      joins to gr05_int_concepts and gr05_int_vocabulary. Adds Concept and
+      Vocabulary metadata to subject, access-policy, mapping, and assertion rows.
     columns:
       - name: source_concept
         tests:
@@ -33,16 +36,21 @@ models:
 
   - name: gr05_int_mapdragon_annotations
     description: >-
-      MapDragon mappings enriched with Concept and Vocabulary metadata.
-
+      MapDragon annotation rows enriched with metadata for mapped_code.
+      gr05_int_subject uses these rows to map affected_status, sex, and
+      proband_relationship; phenotype source-concept mapping uses the raw
+      mapdragon_annotations_talon source through gr05_int_mappings.
 
   - name: gr05_int_anvil_dataset
     description: >-
-      Dataset, consent, and stable identifiers with early DUO metadata links.
+      Joins MAIN AnVIL dataset snapshots to consent_mapping_datasets using
+      snapshot identifiers. Supplies dataset, study, consent, and policy keys
+      to gr05_int_access_policy, gr05_int_subject, and gr05_int_file_inventory.
 
   - name: gr05_int_access_policy
     description: >-
-      Access policies, one row per study and consent group.
+      Combines dataset consent details and DUO Concept metadata into one row
+      per study and consent group. Feeds gr05_stb_accesspolicy and gr05_int_study.
     columns:
       - name: access_policy_gid
         tests:
@@ -52,7 +60,8 @@ models:
 
   - name: gr05_int_study
     description: >-
-      Study metadata and stable study identifiers from the enrichment study file.
+      Joins dbGaP study metadata from gr05_src_study to access-policy keys by
+      study and consent_group; feeds gr05_stb_study.
     columns:
       - name: study_gid
         tests:
@@ -67,19 +76,27 @@ models:
 
   - name: gr05_int_subject
     description: >-
-      Subject data with mappings, Concept metadata and stable identifiers.
+      Combines MAIN participant rows with dataset and policy identifiers, and
+      uses enriched MapDragon annotations for mapped subject fields. Feeds
+      Subject, Person, Demographics, and subject-assertion joins.
 
   - name: gr05_int_source_concepts
     description: >-
-      Distinct source concept values used by the pipeline.
+      Supporting inventory of phenotype term_id values from gr05_main_phenotype,
+      with source snapshot provenance. Stored under int/helpers because it feeds
+      gr05_int_mappings rather than a domain model directly.
 
   - name: gr05_int_mappings
     description: >-
-      Source concepts linked to their Concept metadata.
+      Maps normalized phenotype term_id values from gr05_int_source_concepts to
+      MapDragon codes using the source column and source text, then adds Concept
+      metadata. gr05_int_subject_assertions joins these results to subjects by
+      participant_id and source_snapshot_id.
 
   - name: gr05_int_subject_assertions
     description: >-
-      Subject-level assertions with Concept mappings.
+      Preserves phenotype records and presence values, joining mapped terms to
+      subjects by participant_id and source_snapshot_id for STB SubjectAssertion.
     columns:
       - name: assertion_id
         tests:
