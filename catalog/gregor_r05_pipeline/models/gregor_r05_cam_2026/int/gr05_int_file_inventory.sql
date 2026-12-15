@@ -1,6 +1,19 @@
 with base as (
 select
-  {{ dbt_utils.star(ref('gr05_main_file_inventory'), relation_alias='fi') }},
+  fi.ingest_provenance,
+  fi.content_type,
+  fi.crc32c,
+  fi.datarepo_row_id,
+  fi.file_id,
+  fi.file_ref,
+  fi.full_extension,
+  fi.md5_hash,
+  fi.name,
+  fi.path,
+  fi.size_in_bytes,
+  fi.source_snapshot,
+  fi.source_snapshot_id,
+  fi.uri,
   {{ generate_md5_global_id(prefix='fi', descriptor=['fi.file_id','ad.consent_group']) }}::text as file_gid,
   {{ generate_descriptor_for_analysis(prefix='fi', descriptor=['fi.file_id','ad.consent_group']) }}::text as file_id_descriptor
 from {{ ref('gr05_main_file_inventory') }} fi

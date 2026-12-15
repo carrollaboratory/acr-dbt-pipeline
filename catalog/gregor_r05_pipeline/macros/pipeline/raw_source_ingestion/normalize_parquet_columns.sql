@@ -4,9 +4,9 @@
   Builds a src-layer select list straight from the Parquet schema, normalizing
   every column name to lower snake case and applying optional semantic overrides.
 
-  Names and types are normalized here. Value cleaning happens in the int stage, after
-  cmg_main has unioned the snapshots, so it runs once per table instead of once
-  per snapshot.
+  Names and types are normalized here. Value cleaning happens in the int stage,
+  after MAIN has unioned the snapshots, so it runs once per table instead of
+  once per snapshot.
 
   Use it from a src model over a raw CTE. The CTE name is not introspectable by
   dbt, so this macro inspects the Parquet schema directly and qualifies each

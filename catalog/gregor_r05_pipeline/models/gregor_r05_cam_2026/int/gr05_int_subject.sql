@@ -5,13 +5,47 @@
   'concept_curie', 'concept_display', 'concept_definition', 'vocabulary_prefix',
   'fhir_system', 'concept_uri_or_curie'
 ] -%}
-{%- set null_as = {'ancestry': 'NA NULL'} -%}
 
 
 with base as ( -- join the base table to anvil_dataset
   select 
-    {{ dbt_utils.star(ref('gr05_main_subject'), relation_alias='s') }},
-    {{ dbt_utils.star(ref('gr05_int_anvil_dataset'), relation_alias='ad', except=['source_snapshot_id', 'source_snapshot', 'dataset_gid', 'dataset_id_descriptor', 'dataset_id', 'dataset_title', 'data_use_permission_duo_code', 'data_use_modifier_duo_codes', 'disease_limitation']) }},
+    s.ingest_provenance,
+    s.affected_status,
+    s.age_at_enrollment,
+    s.age_at_last_observation,
+    s.ancestry_detail,
+    s.consent_code,
+    s.datarepo_row_id,
+    s.family_id,
+    s.gregor_center,
+    s.internal_project_id,
+    s.maternal_id,
+    s.missing_variant_case,
+    s.missing_variant_details,
+    s.subject_id,
+    s.paternal_id,
+    s.phenotype_description,
+    s.pmid_id,
+    s.prior_testing,
+    s.proband_relationship,
+    s.proband_relationship_detail,
+    s.recontactable,
+    s.reported_ethnicity,
+    s.reported_race,
+    s.sex,
+    s.sex_detail,
+    s.solve_status,
+    s.twin_id,
+    s.source_snapshot,
+    s.source_snapshot_id,
+    ad.registered_identifier,
+    ad.study,
+    ad.consent_group,
+    ad.study_gid,
+    ad.access_policy_gid,
+    ad.study_id_descriptor,
+    ad.access_policy_descriptor,
+    ad.snapshot_url,
     {{ generate_md5_global_id(prefix='sb', descriptor=['subject_id','consent_group']) }}::text as subject_gid,
     {{ generate_descriptor_for_analysis(prefix='sb', descriptor=['subject_id','consent_group']) }}::text as subject_id_descriptor,
     {{ generate_md5_global_id(prefix='pr', descriptor=['subject_id','consent_group']) }}::text as person_gid,
@@ -80,9 +114,7 @@ select -- join the annotations
 from base
 {% for field in mapping_fields %}
 left join {{ field }}_mappings
-  {%- if field in null_as %}
-  on lower({{ field }}_mappings.{{ field }}) = lower(coalesce(base.{{ field }}, '{{ null_as[field] }}'))
-  {%- elif field == 'affected_status' %}
+  {%- if field == 'affected_status' %}
   on {{ field }}_mappings.{{ field }}_key = lower(base.{{ field }})
   {%- else %}
   using ({{ field }})

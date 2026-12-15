@@ -5,5 +5,5 @@
   To change this for every coded access column, change this macro.
 -#}
 {%- macro concept_if_valid(column) -%}
-case when {{ column }} in (select concept_curie from {{ ref('cmg_access_concept') }}) then {{ column }} end
+case when {{ column }} in (select concept_curie from {{ ref('gr05_access_concept') }}) then {{ column }} end
 {%- endmacro -%}

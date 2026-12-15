@@ -98,7 +98,7 @@ models:
       helpers:
         +materialized: table
         +tags: ["helpers"]
-        +enabled: false
+        +enabled: true
 
 flags:
   fail_fast: true

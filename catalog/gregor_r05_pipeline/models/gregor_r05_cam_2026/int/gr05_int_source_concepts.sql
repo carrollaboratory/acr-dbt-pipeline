@@ -4,19 +4,6 @@
             'concept_column': 'term_id',
             'dataset_column': 'source_snapshot'
         }
-    ],
-    source('gr05_sources', 'mapdragon_annotations_talon'): [
-        {
-            'text_column': 'source_text',
-            'concept_column': 'mapped_code',
-        },
-        {
-            'text_column': 'mapped_display',
-            'concept_column': 'mapped_code',
-        },
-        {
-            'concept_column': 'mapped_code'
-        }
     ]
 } -%}
 

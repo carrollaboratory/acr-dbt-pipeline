@@ -69,18 +69,13 @@ models:
     description: >-
       Subject data with mappings, Concept metadata and stable identifiers.
 
-  - name: gr05_int_sample
-    description: >-
-      Sample data with subject and study links, mappings and Concept metadata.
-
   - name: gr05_int_source_concepts
     description: >-
-      Inventory of distinct source text and code values for vocabulary review.
+      Distinct source concept values used by the pipeline.
 
   - name: gr05_int_mappings
     description: >-
-      Source concept and text values linked to their MapDragon mappings and
-      Concept metadata.
+      Source concepts linked to their Concept metadata.
 
   - name: gr05_int_subject_assertions
     description: >-
