@@ -55,7 +55,7 @@ vars:
       site: gr05
       consent: gru
       column_renames:
-        subject:
+        participant:
           participant_id: subject_id
     gr05_hmb:
       root: "~/pipelines/data/gregor_r05/gregor_raw//AnVIL_GREGoR_R05_GRU_HMB_202612"
@@ -64,7 +64,7 @@ vars:
       site: gr05
       consent: hmb
       column_renames:
-        subject:
+        participant:
           participant_id: subject_id
 
 

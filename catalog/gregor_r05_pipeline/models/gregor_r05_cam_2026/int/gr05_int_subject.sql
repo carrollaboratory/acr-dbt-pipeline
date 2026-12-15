@@ -1,7 +1,5 @@
 {%- set mapping_fields = [
-  'affected_status', 'ancestry', 'congenital_status', 'dbgap_submission',
-  'multiple_datasets', 'sex', 'phenotype_description',
-  'solve_state'
+  'affected_status', 'sex'
 ] -%}
 {%- set metadata_columns = [
   'concept_curie', 'concept_display', 'concept_definition', 'vocabulary_prefix',

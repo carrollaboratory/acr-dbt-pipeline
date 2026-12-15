@@ -207,7 +207,7 @@ sources:
       - name: gr05_src_study
         tags: ["gr05_enrichment"]
         meta:
-          external_location: "read_csv('data/gregor_r05/enrichment/gr05 study - from dbgap - study.csv')"
+          external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/gr05 study - from dbgap - study.csv')"
         description: >-
           Study-level metadata found in dbGaP study records.
         columns:
