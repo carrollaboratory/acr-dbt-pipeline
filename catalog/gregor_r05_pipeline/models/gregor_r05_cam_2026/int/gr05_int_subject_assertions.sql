@@ -1,4 +1,4 @@
-{%- set id_descriptor = [
+{%- set assertion_descriptor_cols = [
     'source_snapshot_id',
     'datarepo_row_id',
     'participant_id',

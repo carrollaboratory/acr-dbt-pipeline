@@ -36,7 +36,7 @@ select
   {{ generate_md5_global_id(prefix='st', descriptor=["study"]) }}::text  as study_gid,
   {{ generate_md5_global_id(prefix='co', descriptor=["study", "consent_group"]) }}::text  as access_policy_gid,
   {{ generate_descriptor_for_analysis(prefix='st', descriptor=["study"]) }}::text as study_id_descriptor,
-  {{ generate_descriptor_for_analysis(prefix='co', descriptor=["study", "consent_group"]) }}::text as access_policy_descriptor,
+  {{ generate_descriptor_for_analysis(prefix='co', descriptor=["study", "consent_group"]) }}::text as access_policy_id_descriptor,
   {{ generate_md5_global_id(prefix='ds', descriptor=["source_snapshot_id"]) }}::text  as dataset_gid,
   {{ generate_descriptor_for_analysis(prefix='ds', descriptor=["source_snapshot_id"]) }}::text as dataset_id_descriptor,
   dataset_id,

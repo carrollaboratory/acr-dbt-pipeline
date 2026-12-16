@@ -25,6 +25,12 @@ con <- dbConnect(drv)
 # --------------------------------------------------
 # --------------------------------------------------
 # --------------------------------------------------
+r <- execute("
+  SELECT *
+  FROM gr05_gru_hmb_dev.gr05_int_study
+limit 10
+")
+View(r)
 # --------------------------------------------------
 # --------------------------------------------------
 
@@ -37,10 +43,9 @@ r <- execute("
 View(r)
 # --------------------------------------------------
 r <- execute("
-  SELECT distinct family_id, count(subject_id) as n  
-  FROM gr05_gru_hmb_dev.gr05_int_family_membership
-  group by family_id
-  order by n desc
+  SELECT *
+  FROM gr05_gru_hmb_dev.gr05_int_file_inventory
+limit 10
 ")
 View(r)
 # --------------------------------------------------

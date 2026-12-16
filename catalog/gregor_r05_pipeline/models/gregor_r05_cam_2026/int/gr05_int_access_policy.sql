@@ -1,7 +1,7 @@
 with policy_source as (
 select distinct
   ad.access_policy_gid,
-  ad.access_policy_descriptor,
+  ad.access_policy_id_descriptor,
   ad.study,
   ad.consent_group,
   ad.data_use_permission_duo_code,
@@ -21,7 +21,7 @@ where ad.access_policy_gid is not null
 
 select
   access_policy_gid,
-  access_policy_descriptor,
+  access_policy_id_descriptor,
   study,
   consent_group,
   data_use_permission_duo_code,
