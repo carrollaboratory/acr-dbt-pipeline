@@ -1,5 +1,4 @@
 with consanguinity_mappings as (
-
   select
     source_text as consanguinity,
     mapped_code as consanguinity_mapped_code,
@@ -22,13 +21,10 @@ and consanguinity is not null
 )
 
 select distinct
-  family_id,
+  family_with_mappings.*,
   {{ generate_md5_global_id(prefix='fy', descriptor=["family_id"]) }}::text  as family_gid,
   {{ generate_descriptor_for_analysis(prefix='fy', descriptor=["family_id"]) }}::text as family_id_descriptor,
-  null as "family_type",
-  null as "family_description",
   consanguinity_mapped_code as "consanguinity", 
-  null as "family_study_focus",
   ad.study::text as "study", -- The 'study' column is the same as the 'registered_identifier' from ad
   ad.access_policy_gid,
   ad.study_gid

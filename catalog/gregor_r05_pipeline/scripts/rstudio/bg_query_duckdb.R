@@ -27,24 +27,20 @@ con <- dbConnect(drv)
 # --------------------------------------------------
 # --------------------------------------------------
 # --------------------------------------------------
+
+# --------------------------------------------------
 r <- execute("
-  SELECT *  
-  FROM gr05_gru_hmb_dev.distinct_curie_prefix_list
- where concept_display ilike '%sibling%'
+  SELECT * exclude(access_policy_gid, relation_concept_curie,  relation_vocabulary_prefix, study_gid)
+  FROM gr05_gru_hmb_dev.gr05_int_family_relationships
+  where subject_gid_1 like 'sb-9131442ba%'
 ")
 View(r)
 # --------------------------------------------------
 r <- execute("
-  SELECT *  
-  FROM gr05_gru_hmb_dev.gr05_int_concept_metadata
- where concept_display ilike '%sibling%'
-")
-View(r)
-# --------------------------------------------------
-r <- execute("
-  SELECT *  
-  FROM gr05_gru_hmb_dev.gr05_int_subject
-  limit 10
+  SELECT distinct family_id, count(subject_id) as n  
+  FROM gr05_gru_hmb_dev.gr05_int_family_membership
+  group by family_id
+  order by n desc
 ")
 View(r)
 # --------------------------------------------------

@@ -20,7 +20,7 @@ with base as ( -- join the base table to anvil_dataset and create gids
 
 proband_relationship_mappings as (
   select
-    source_text as proband_relationship,
+    {{ normalize_mapping_key('source_text') }} as proband_relationship_key,
     mapped_code as proband_relationship_mapped_code,
     concept_curie as proband_relationship_concept_curie, 
     concept_display as  proband_relationship_concept_display,
@@ -88,7 +88,7 @@ select -- join the annotations to the subject table
   *
 from base
   left join proband_relationship_mappings
-    using(proband_relationship)
+  on proband_relationship_key = {{ normalize_mapping_key('base.proband_relationship') }}
   left join sex_mappings
     using(sex)
   left join reported_race_mappings

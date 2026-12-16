@@ -34,17 +34,18 @@ relationships as (
     select * from proband_relationships
 )
 select distinct
-    {{ generate_md5_global_id(prefix='fr', descriptor=['p.family_member_source_id', 'p.relation_source', 'p.subject_id', 'c.consent_group']) }}::text as family_relationship_id,
-    par.subject_gid::text as family_member_id,
+    {{ generate_md5_global_id(prefix='fr', descriptor=['p.family_member_source_id', 'p.relation_source', 'p.subject_id', 'c.consent_group']) }}::text as family_relationship_gid,
+    {{ generate_descriptor_for_analysis(prefix='fr', descriptor=['p.family_member_source_id', 'p.relation_source', 'p.subject_id', 'c.consent_group']) }}::text as family_relationship_descriptor,
+    par.subject_gid as subject_gid_1, -- harmonizes to family_member_id(the relationship subject)
     p.relation_source::text as relation_source,
     metadata.concept_curie as relation_concept_curie,
     metadata.concept_display as relation_concept_display,
     metadata.concept_definition as relation_concept_definition,
     metadata.vocabulary_prefix as relation_vocabulary_prefix,
     metadata.fhir_system as relation_fhir_system,
-    c.subject_gid::text as subject_id,
-    c.access_policy_gid::text as access_policy_id,
-    c.study_gid::text as study_id
+    c.subject_gid as subject_gid_2, -- harmonizes to subject_id(the relationship object)
+    c.access_policy_gid,
+    c.study_gid
 from relationships p
 inner join {{ ref('gr05_int_subject') }} c
     on c.subject_id = p.subject_id
