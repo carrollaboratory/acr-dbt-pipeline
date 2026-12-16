@@ -1,43 +1,6 @@
-{%- set mapping_fields = [
-  'affected_status', 'sex'
-] -%}
-{%- set metadata_columns = [
-  'concept_curie', 'concept_display', 'concept_definition', 'vocabulary_prefix',
-  'fhir_system', 'concept_uri_or_curie'
-] -%}
-
-
-with base as ( -- join the base table to anvil_dataset
+with base as ( -- join the base table to anvil_dataset and create gids
   select 
-    s.ingest_provenance,
-    s.affected_status,
-    s.age_at_enrollment,
-    s.age_at_last_observation,
-    s.ancestry_detail,
-    s.consent_code,
-    s.datarepo_row_id,
-    s.family_id,
-    s.gregor_center,
-    s.internal_project_id,
-    s.maternal_id,
-    s.missing_variant_case,
-    s.missing_variant_details,
-    s.subject_id,
-    s.paternal_id,
-    s.phenotype_description,
-    s.pmid_id,
-    s.prior_testing,
-    s.proband_relationship,
-    s.proband_relationship_detail,
-    s.recontactable,
-    s.reported_ethnicity,
-    s.reported_race,
-    s.sex,
-    s.sex_detail,
-    s.solve_status,
-    s.twin_id,
-    s.source_snapshot,
-    s.source_snapshot_id,
+    s.*,
     ad.registered_identifier,
     ad.study,
     ad.consent_group,
@@ -49,77 +12,89 @@ with base as ( -- join the base table to anvil_dataset
     {{ generate_md5_global_id(prefix='sb', descriptor=['subject_id','consent_group']) }}::text as subject_gid,
     {{ generate_descriptor_for_analysis(prefix='sb', descriptor=['subject_id','consent_group']) }}::text as subject_id_descriptor,
     {{ generate_md5_global_id(prefix='pr', descriptor=['subject_id','consent_group']) }}::text as person_gid,
-    {{ generate_descriptor_for_analysis(prefix='pr', descriptor=['subject_id','consent_group']) }}::text as person_id_descriptor,
-    {{ model_enum_concept('Subject', 'subject_type', 'Participant') }}::text as subject_type_source,
-    {{ hardcoded_concept('organism_type') }}::text as organism_type_source
+    {{ generate_descriptor_for_analysis(prefix='pr', descriptor=['subject_id','consent_group']) }}::text as person_id_descriptor
   from {{ ref("gr05_main_subject")}} s
   left join {{ ref("gr05_int_anvil_dataset")}} ad
   using(source_snapshot_id)
   ),
-{% for field in mapping_fields %}
-{{ field }}_mappings as (
-  {% if field == 'affected_status' %}
-  select
-    lower(source_text::text) as affected_status_key,
-    mapped_code::text as affected_status_mapped_code,
-    {% for column in metadata_columns %}
-    {{ column }} as affected_status_{{ column }}{{ ',' if not loop.last }}
-    {% endfor %}
-  from {{ ref('gr05_int_mapdragon_annotations') }}
-  where source_system = 'https://anvilproject.org//affected_status'
-    and source_text is not null
-  {% else %}
-  select
-    source_text::text as {{ field }},
-    mapped_code::text as {{ field }}_mapped_code,
-    {% for column in metadata_columns %}
-    {{ column }} as {{ field }}_{{ column }}{{ ',' if not loop.last }}
-    {% endfor %}
-  from {{ ref('gr05_int_mapdragon_annotations') }}
-  where source_system = 'https://anvilproject.org//{{ field }}'
-  {% endif %}
-),
-{% endfor %}
 
--- proband_relationship requiresextra cleaning to join correctly
 proband_relationship_mappings as (
   select
-    {{ normalize_mapping_key('source_text', strip_trailing_number=true, typo_fixes={'materal': 'maternal'}) }} as proband_relationship_key,
-    mapped_code::text as proband_relationship_mapped_code,
-    {% for column in metadata_columns %}
-    {{ column }} as proband_relationship_{{ column }}{{ ',' if not loop.last }}
-    {% endfor %}
+    source_text as proband_relationship,
+    mapped_code as proband_relationship_mapped_code,
+    concept_curie as proband_relationship_concept_curie, 
+    concept_display as  proband_relationship_concept_display,
+    concept_definition as  proband_relationship_concept_definition, 
+    vocabulary_prefix as proband_relationship_vocabulary_prefix,
+    fhir_system as proband_relationship_fhir_system,
+    concept_uri_or_curie as proband_relationship_concept_uri_or_curie
   from {{ ref('gr05_int_mapdragon_annotations') }}
-  where source_system = 'https://anvilproject.org//proband_relationship'
+  where source_system = 'GREGoR/proband_relationship'
+),
+sex_mappings as (
+  select
+    source_text as sex,
+    mapped_code as sex_mapped_code,
+    concept_curie as sex_concept_curie, 
+    concept_display as  sex_concept_display,
+    concept_definition as  sex_concept_definition, 
+    vocabulary_prefix as sex_vocabulary_prefix,
+    fhir_system as sex_fhir_system,
+    concept_uri_or_curie as sex_concept_uri_or_curie
+  from {{ ref('gr05_int_mapdragon_annotations') }}
+  where source_system = 'GREGoR/sex'
+),
+reported_race_mappings as (
+  select
+    source_text as reported_race,
+    mapped_code as reported_race_mapped_code,
+    concept_curie as reported_race_concept_curie, 
+    concept_display as  reported_race_concept_display,
+    concept_definition as  reported_race_concept_definition, 
+    vocabulary_prefix as reported_race_vocabulary_prefix,
+    fhir_system as reported_race_fhir_system,
+    concept_uri_or_curie as reported_race_concept_uri_or_curie
+  from {{ ref('gr05_int_mapdragon_annotations') }}
+  where source_system = 'GREGoR/reported_race'
+),
+reported_ethnicity_mappings as (
+  select
+    source_text as reported_ethnicity,
+    mapped_code as reported_ethnicity_mappings_mapped_code,
+    concept_curie as reported_ethnicity_concept_curie, 
+    concept_display as  reported_ethnicity_concept_display,
+    concept_definition as  reported_ethnicity_concept_definition, 
+    vocabulary_prefix as reported_ethnicity_vocabulary_prefix,
+    fhir_system as reported_ethnicity_fhir_system,
+    concept_uri_or_curie as reported_ethnicity_concept_uri_or_curie
+  from {{ ref('gr05_int_mapdragon_annotations') }}
+  where source_system = 'GREGoR/reported_ethnicity'
+),
+affected_status_mappings as (
+  select
+    source_text as affected_status,
+    mapped_code as affected_status_mapped_code,
+    concept_curie as affected_status_concept_curie, 
+    concept_display as  affected_status_concept_display,
+    concept_definition as  affected_status_concept_definition, 
+    vocabulary_prefix as affected_status_vocabulary_prefix,
+    fhir_system as affected_status_fhir_system,
+    concept_uri_or_curie as affected_status_concept_uri_or_curie
+  from {{ ref('gr05_int_mapdragon_annotations') }}
+  where source_system = 'GREGoR/affected_status'
 )
 
-select -- join the annotations
-  base.*,
-  subject_type.concept_curie as subject_type_concept_curie,
-  organism_type.concept_curie as organism_type_concept_curie,
-  organism_type.concept_uri_or_curie as organism_type_concept_uri_or_curie,
-  {% for field in mapping_fields %}
-  {{ field }}_mapped_code,
-  {% for column in metadata_columns %}
-  {{ field }}_{{ column }},
-  {% endfor %}
-  {% endfor %}
-  proband_relationship_mapped_code,
-  {% for column in metadata_columns %}
-  proband_relationship_{{ column }},
-  {% endfor %}
+select -- join the annotations to the subject table
+  *
 from base
-{% for field in mapping_fields %}
-left join {{ field }}_mappings
-  {%- if field == 'affected_status' %}
-  on {{ field }}_mappings.{{ field }}_key = lower(base.{{ field }})
-  {%- else %}
-  using ({{ field }})
-  {%- endif %}
-{% endfor %}
-left join proband_relationship_mappings
-  on proband_relationship_mappings.proband_relationship_key = {{ normalize_mapping_key('base.proband_relationship', strip_trailing_number=true, typo_fixes={'materal': 'maternal'}) }}
-left join {{ ref('gr05_int_concept_metadata') }} as subject_type
-  on subject_type.source_concept = base.subject_type_source
-left join {{ ref('gr05_int_concept_metadata') }} as organism_type
-  on organism_type.source_concept = base.organism_type_source
+  left join proband_relationship_mappings
+    using(proband_relationship)
+  left join sex_mappings
+    using(sex)
+  left join reported_race_mappings
+    using(reported_race)
+  left join reported_ethnicity_mappings
+    using(reported_ethnicity)
+  left join affected_status_mappings
+    using(affected_status)
+

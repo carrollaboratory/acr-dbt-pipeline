@@ -11,6 +11,11 @@ with base as (
 
   select concept_curie as curie
   from {{ ref('hardcoded_concepts') }}
+  
+  union
+
+  select mapped_code as curie
+  from {{ source('gr05_sources', 'mapdragon_annotations_talon') }}
 )
 
 select distinct

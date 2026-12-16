@@ -27,9 +27,38 @@ con <- dbConnect(drv)
 # --------------------------------------------------
 # --------------------------------------------------
 # --------------------------------------------------
+r <- execute("
+  SELECT *  
+  FROM gr05_gru_hmb_dev.distinct_curie_prefix_list
+ where concept_display ilike '%sibling%'
+")
+View(r)
 # --------------------------------------------------
+r <- execute("
+  SELECT *  
+  FROM gr05_gru_hmb_dev.gr05_int_concept_metadata
+ where concept_display ilike '%sibling%'
+")
+View(r)
 # --------------------------------------------------
+r <- execute("
+  SELECT *  
+  FROM gr05_gru_hmb_dev.gr05_int_subject
+  limit 10
+")
+View(r)
 # --------------------------------------------------
+#Confirms subject didn't explode after joining annotations
+r <- execute("
+  SELECT 'main_subject' as tablename,
+  count(*) as n                  
+  FROM gr05_gru_hmb_dev.gr05_main_subject
+union
+  SELECT 'int_subject' as tablename,
+  count(*) as n                  
+  FROM gr05_gru_hmb_dev.gr05_int_subject
+")
+
 # --------------------------------------------------
 # --------------------------------------------------
 
