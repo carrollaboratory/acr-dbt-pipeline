@@ -1,15 +1,37 @@
+with consanguinity_mappings as (
+
+  select
+    source_text as consanguinity,
+    mapped_code as consanguinity_mapped_code,
+    concept_curie as consanguinity_concept_curie, 
+    concept_display as  consanguinity_concept_display,
+    concept_definition as  consanguinity_concept_definition, 
+    vocabulary_prefix as consanguinity_vocabulary_prefix,
+    fhir_system as consanguinity_fhir_system,
+    concept_uri_or_curie as consanguinity_concept_uri_or_curie
+  from {{ ref('gr05_int_mapdragon_annotations') }}
+  where source_system = 'GREGoR/consanguinity'
+),
+family_with_mappings as (
+select *
+from {{ ref('gr05_main_family') }}
+left join consanguinity_mappings 
+using(consanguinity)
+where family_id is not null
+and consanguinity is not null
+)
+
 select distinct
   family_id,
   {{ generate_md5_global_id(prefix='fy', descriptor=["family_id"]) }}::text  as family_gid,
   {{ generate_descriptor_for_analysis(prefix='fy', descriptor=["family_id"]) }}::text as family_id_descriptor,
-  cast(null as text) as "family_type",
-  cast(null as text) as "family_description",
-  null::text as "consanguinity", -- TODO : could get this from the family raw table
-  null::text as "family_study_focus",
-  access_policy_gid::text as "access_policy_id",
-  study_gid::text as "study_id",
-  study::text as "study",
-  access_policy_gid,
-  study_gid
-from {{ ref('gr05_int_subject') }}
-where family_id is not null
+  null as "family_type",
+  null as "family_description",
+  consanguinity_mapped_code as "consanguinity", 
+  null as "family_study_focus",
+  ad.study::text as "study", -- The 'study' column is the same as the 'registered_identifier' from ad
+  ad.access_policy_gid,
+  ad.study_gid
+from family_with_mappings
+left join {{ ref('gr05_int_anvil_dataset') }} ad
+  using(source_snapshot_id)

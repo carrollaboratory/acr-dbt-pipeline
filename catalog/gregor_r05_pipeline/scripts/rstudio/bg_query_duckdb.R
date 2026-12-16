@@ -13,6 +13,7 @@ source("~/pipelines/acr-dbt-pipeline/scripts/rstudio/query_helpers.R")
 drv <- duckdb(dbdir = "~/pipelines/data/gregor_r05/harmonized/gregor_r05_gru_hmb_2026.duckdb")
 con <- dbConnect(drv)
 # dbDisconnect(con)
+# View(r)
 
 # ============================================================================
 # Analysis 
@@ -31,7 +32,16 @@ con <- dbConnect(drv)
 # --------------------------------------------------
 # --------------------------------------------------
 # --------------------------------------------------
+
 # --------------------------------------------------
+# Take a look at the input to term-trawler before printing to csv
+# Null prefix rows will error term-trawler(current version - there is a GH Issue in for this change)
+r <- execute("
+  SELECT distinct *                                    
+  FROM gr05_gru_hmb_dev.distinct_curie_prefix_list  s
+  -- where prefix is null
+")
+save_csv(r, "pipeline_curie_list_for_term_trawler.csv", dir = "~/pipelines/data/gregor_r05/analysis")
 # --------------------------------------------------
 # --------------------------------------------------
 # --------------------------------------------------
