@@ -9,30 +9,36 @@
     'mapping_source_system',
     'mapping_source_text'
 ] -%}
-with assertion_rows as (
+with mapped_source_concepts as (
+    {{ map_source_concepts(
+        ref('gr05_int_source_concepts'),
+        source('gr05_sources', 'mapdragon_annotations_talon')
+    ) }}
+),
+assertion_rows as (
     select
         subject.subject_gid::text as subject_id,
-        mapping.source_snapshot_id::text as source_snapshot_id,
+        phenotype.source_snapshot_id::text as source_snapshot_id,
         subject.source_snapshot::text as source_snapshot,
         concat('gr05_', split_part(subject.source_snapshot, '_', 2))::text as source_site,
         subject.consent_group::text as consent_group,
         'term_id'::text as source_column,
         subject.access_policy_gid::text as access_policy_id,
         subject.study_gid::text as study_id,
-        mapping.concept_source::text as concept_source,
+        coalesce(mapping.mapped_code, mapping.normalized_concept, phenotype.term_id::text)::text as concept_source,
         mapping.mapped_code::text as mapped_code,
-        mapping.concept_curie::text as concept_curie,
-        mapping.concept_uri_or_curie::text as concept_uri_or_curie,
-        mapping.concept_display::text as concept_display,
-        mapping.concept_definition::text as concept_definition,
-        mapping.vocabulary_prefix::text as vocabulary_prefix,
-        mapping.fhir_system::text as fhir_system,
+        concept.concept_curie::text as concept_curie,
+        concept.concept_uri_or_curie::text as concept_uri_or_curie,
+        concept.concept_display::text as concept_display,
+        concept.concept_definition::text as concept_definition,
+        concept.vocabulary_prefix::text as vocabulary_prefix,
+        concept.fhir_system::text as fhir_system,
         case
-            when mapping.presence is not null then {{ hardcoded_concept('hpo_present_value') }}
+            when phenotype.presence is not null then {{ hardcoded_concept('hpo_present_value') }}
         end::text as value_concept_source,
-        mapping.presence::text as value_source_text,
+        phenotype.presence::text as value_source_text,
         null::text as raw_text,
-        mapping.raw_concept::text as raw_concept,
+        phenotype.term_id::text as raw_concept,
         null::text as normalized_text,
         mapping.normalized_concept::text as normalized_concept,
         mapping.token_position::integer as token_position,
@@ -40,18 +46,27 @@ with assertion_rows as (
         mapping.mapping_source_system::text as mapping_source_system,
         mapping.mapping_source_text::text as mapping_source_text,
         mapping.mapping_lookup_value::text as mapping_lookup_value,
-        mapping.datarepo_row_id::text as datarepo_row_id,
-        mapping.participant_id::text as participant_id,
-        mapping.phenotype_id::text as phenotype_id,
-        mapping.presence::text as presence
-    from {{ ref('gr05_int_mappings') }} as mapping
+        phenotype.datarepo_row_id::text as datarepo_row_id,
+        phenotype.participant_id::text as participant_id,
+        phenotype.phenotype_id::text as phenotype_id,
+        phenotype.presence::text as presence
+    from {{ ref('gr05_main_phenotype') }} as phenotype
     inner join {{ ref('gr05_int_subject') }} as subject
-        on subject.source_snapshot_id::text = mapping.source_snapshot_id::text
-        and subject.subject_id::text = mapping.participant_id::text
+        on subject.source_snapshot_id::text = phenotype.source_snapshot_id::text
+        and subject.subject_id::text = phenotype.participant_id::text
+    left join mapped_source_concepts as mapping
+        on mapping.concept_column = 'term_id'
+        and mapping.raw_concept::text = phenotype.term_id::text
+    left join {{ ref('gr05_int_concept_metadata') }} as concept
+        on concept.source_concept = coalesce(
+            mapping.mapped_code,
+            mapping.normalized_concept,
+            phenotype.term_id::text
+        )
 ),
 subject_assertions as (
     select
-        {{ generate_md5_global_id(prefix='ob', descriptor=id_descriptor) }}::text as assertion_id,
+        {{ generate_md5_global_id(prefix='ob', descriptor=assertion_descriptor_cols) }}::text as assertion_id,
         *
     from assertion_rows
 )

@@ -75,9 +75,8 @@ sources:
           external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/mapdragon_annotations_talon_gr05.csv')"
         description: >-
           MapDragon/Talon mappings from source columns to mapped codes.
-          gr05_int_mappings matches normalized source values using
-          parent_varname and source_system to identify the column, then matches
-          source_text and carries mapped_code plus display/system metadata.
+          gr05_int_subject_assertions matches normalized phenotype terms using
+          parent_varname, source_system, and source_text.
           gr05_int_mapdragon_annotations joins mapped_code to
           gr05_int_concept_metadata for subject-field mappings.
         columns:
