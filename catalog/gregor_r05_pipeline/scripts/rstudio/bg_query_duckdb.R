@@ -24,10 +24,16 @@ con <- dbConnect(drv)
 # --------------------------------------------------
 # --------------------------------------------------
 # --------------------------------------------------
+r <- execute("
+  SELECT *
+  FROM gr05_gru_hmb_dev.gr05_int_mappings
+limit 10
+")
+View(r)
 # --------------------------------------------------
 r <- execute("
   SELECT *
-  FROM gr05_gru_hmb_dev.gr05_int_study
+  FROM gr05_gru_hmb_dev.gr05_int_subject_assertions
 limit 10
 ")
 View(r)

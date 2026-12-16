@@ -7,7 +7,7 @@ with base as ( -- join the base table to anvil_dataset and create gids
     ad.study_gid,
     ad.access_policy_gid,
     ad.study_id_descriptor,
-    ad.access_policy_descriptor,
+    ad.access_policy_id_descriptor,
     ad.snapshot_url,
     {{ generate_md5_global_id(prefix='sb', descriptor=['subject_id','consent_group']) }}::text as subject_gid,
     {{ generate_descriptor_for_analysis(prefix='sb', descriptor=['subject_id','consent_group']) }}::text as subject_id_descriptor,

@@ -1,6 +1,6 @@
 with base as (
 select
-  fi.*
+  fi.*,
   {{ generate_md5_global_id(prefix='fi', descriptor=['fi.file_id','ad.consent_group']) }}::text as file_gid,
   {{ generate_descriptor_for_analysis(prefix='fi', descriptor=['fi.file_id','ad.consent_group']) }}::text as file_id_descriptor,
   access_policy_gid,
