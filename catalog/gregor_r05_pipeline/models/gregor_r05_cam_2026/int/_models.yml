@@ -78,7 +78,18 @@ models:
     description: >-
       Combines MAIN participant rows with dataset and policy identifiers, and
       uses enriched MapDragon annotations for mapped subject fields. Feeds
-      Subject, Person, Demographics, and subject-assertion joins.
+      Subject, Person, Demographics, family membership, and subject-assertion joins.
+
+  - name: gr05_int_family_membership
+    description: >-
+      Uses family identifiers and mapped proband relationships from
+      gr05_int_subject to prepare rows for gr05_stb_familymembership.
+
+  - name: gr05_int_family_relationships
+    description: >-
+      Uses parent identifiers and mapped proband relationships from
+      gr05_int_subject to prepare directed relationships for
+      gr05_stb_familyrelationship.
 
   - name: gr05_int_source_concepts
     description: >-

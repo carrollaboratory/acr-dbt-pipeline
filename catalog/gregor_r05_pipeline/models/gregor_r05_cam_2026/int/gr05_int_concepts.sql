@@ -1,12 +1,11 @@
 with model_concepts as (
-    select
+    select distinct
         enumeration_code::text as concept_curie,
         split_part(enumeration_code, ':', 1)::text as vocabulary_prefix,
         substr(enumeration_code, strpos(enumeration_code, ':') + 1)::text as concept_code,
-        coalesce(max(nullif(enumeration_title, '')), max(enumeration_display))::text as display,
-        max(enumeration_display)::text as definition
+        coalesce(nullif(enumeration_title, ''), enumeration_display)::text as display,
+        enumeration_display::text as definition
     from {{ ref('model_enums') }}
-    group by enumeration_code
 ),
 concepts as (
     select
