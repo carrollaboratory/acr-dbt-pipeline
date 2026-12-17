@@ -25,8 +25,8 @@ con <- dbConnect(drv)
 # --------------------------------------------------
 # --------------------------------------------------
 r <- execute("
-  SELECT *
-  FROM gr05_gru_hmb_dev.gr05_int_mappings
+  SELECT distinct presence
+  FROM gr05_gru_hmb_dev.gr05_main_phenotype
 limit 10
 ")
 View(r)

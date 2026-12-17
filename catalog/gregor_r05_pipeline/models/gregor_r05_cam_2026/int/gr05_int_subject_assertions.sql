@@ -5,16 +5,9 @@
     'phenotype.phenotype_id',
     'phenotype.term_id',
     'phenotype.presence',
-    'presence.affected_status_mapped_code'
+    'affected_status_mapped_code'
 ] -%}
-with presence_mappings as (
-  select
-    source_text as presence,
-    mapped_code as affected_status_mapped_code
-  from {{ ref('gr05_int_mapdragon_annotations') }}
-  where source_system = 'GREGoR/presence'
-),
-term_id_mappings as (
+with term_id_mappings as (
   select 
     concept_curie as term_id_concept_curie, 
     display as  term_id_concept_display,
@@ -41,8 +34,6 @@ term_id_mappings as (
         phenotype.presence::text as value_source_text,
         phenotype.term_id::text as raw_text
     from {{ ref('gr05_main_phenotype') }} as phenotype
-    left join presence_mappings as presence
-        using(presence)
     left join term_id_mappings
         on term_id_mappings.term_id_concept_curie = phenotype.term_id
     inner join {{ ref('gr05_int_subject') }} as subject
