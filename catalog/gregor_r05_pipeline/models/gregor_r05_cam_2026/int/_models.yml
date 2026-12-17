@@ -37,9 +37,8 @@ models:
   - name: gr05_int_mapdragon_annotations
     description: >-
       MapDragon annotation rows enriched with metadata for mapped_code.
-      gr05_int_subject uses these rows to map affected_status, sex, and
-      proband_relationship; phenotype source-concept mapping uses the raw
-      mapdragon_annotations_talon source through gr05_int_mappings.
+      gr05_int_subject uses these rows to map subject fields, and
+      gr05_int_subject_assertions uses them to map phenotype presence.
 
   - name: gr05_int_anvil_dataset
     description: >-
@@ -94,25 +93,18 @@ models:
   - name: gr05_int_source_concepts
     description: >-
       Supporting inventory of phenotype term_id values from gr05_main_phenotype,
-      with source snapshot provenance. Stored under int/helpers because it feeds
-      gr05_int_mappings rather than a domain model directly.
-
-  - name: gr05_int_mappings
-    description: >-
-      Maps normalized phenotype term_id values from gr05_int_source_concepts to
-      MapDragon codes using the source column and source text, then adds Concept
-      metadata. gr05_int_subject_assertions joins these results to subjects by
-      participant_id and source_snapshot_id.
+      with source snapshot provenance. Feeds the distinct CURIE-prefix helper.
 
   - name: gr05_int_subject_assertions
     description: >-
-      Preserves phenotype records and presence values, joining mapped terms to
-      subjects by participant_id and source_snapshot_id for STB SubjectAssertion.
+      Joins phenotypes to subjects by subject_id and source_snapshot_id,
+      links term_id directly to Concept, and maps phenotype presence for STB
+      SubjectAssertion.
     columns:
       - name: assertion_id
         tests:
           - not_null
           - unique
-      - name: subject_id
+      - name: subject_gid
         tests:
           - not_null

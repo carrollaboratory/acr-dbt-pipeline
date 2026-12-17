@@ -57,6 +57,8 @@ vars:
       column_renames:
         participant:
           participant_id: subject_id
+        phenotype:
+          participant_id: subject_id
     gr05_hmb:
       root: "~/pipelines/data/gregor_r05/gregor_raw//AnVIL_GREGoR_R05_GRU_HMB_202612"
       path: "ANVIL_GREGoR_R05_HMB_20260402_ANV5_202604171325/{table}-*.parquet"
@@ -65,6 +67,8 @@ vars:
       consent: hmb
       column_renames:
         participant:
+          participant_id: subject_id
+        phenotype:
           participant_id: subject_id
 
 
