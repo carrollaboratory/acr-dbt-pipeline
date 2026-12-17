@@ -60,7 +60,7 @@ reported_race_mappings as (
 reported_ethnicity_mappings as (
   select
     source_text as reported_ethnicity,
-    mapped_code as reported_ethnicity_mappings_mapped_code,
+    mapped_code as reported_ethnicity_mapped_code,
     concept_curie as reported_ethnicity_concept_curie, 
     concept_display as  reported_ethnicity_concept_display,
     concept_definition as  reported_ethnicity_concept_definition, 
@@ -85,7 +85,8 @@ affected_status_mappings as (
 )
 
 select -- join the annotations to the subject table
-  *
+  *,
+  'snomedct:261665006' as subject_type -- hardcoding UNKNOWN
 from base
   left join proband_relationship_mappings
   on proband_relationship_key = {{ normalize_mapping_key('base.proband_relationship') }}
