@@ -24,16 +24,11 @@ con <- dbConnect(drv)
 # --------------------------------------------------
 # --------------------------------------------------
 # --------------------------------------------------
-r <- execute("
-  SELECT distinct presence
-  FROM gr05_gru_hmb_dev.gr05_main_phenotype
-limit 10
-")
-View(r)
+
 # --------------------------------------------------
 r <- execute("
   SELECT *
-  FROM gr05_gru_hmb_dev.gr05_int_subject_assertions
+  FROM gr05_gru_hmb_dev.gr05_stb_accesspolicy
 limit 10
 ")
 View(r)
