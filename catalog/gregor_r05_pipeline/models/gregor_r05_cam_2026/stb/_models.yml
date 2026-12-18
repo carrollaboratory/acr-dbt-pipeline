@@ -5125,7 +5125,7 @@ models:
           to: ref('gr05_stb_accesspolicy')
           field: access_policy_id
           column_name: access_policy_id
-  - name: gr05_stb_study_id
+  - name: study_id
     description: INCLUDE Global ID for the study
     data_type: text
     data_tests:

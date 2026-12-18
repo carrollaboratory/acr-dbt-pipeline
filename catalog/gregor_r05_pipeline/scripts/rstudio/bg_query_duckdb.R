@@ -24,11 +24,18 @@ con <- dbConnect(drv)
 # --------------------------------------------------
 # --------------------------------------------------
 # --------------------------------------------------
-
+r <- execute("
+SELECT distinct concept_id::integer
+from gr05_gru_hmb_dev.gr05_int_concepts
+-- WHERE TRY_CAST(concept_id AS INTEGER) IS NULL
+-- and concept_id is not null
+-- AND TRY_CAST(concept_id AS BIGINT) IS NOT NULL;
+")
+View(r)
 # --------------------------------------------------
 r <- execute("
   SELECT *
-  FROM gr05_gru_hmb_dev.gr05_int_study
+  FROM gr05_gru_hmb_dev.gr05_vocabulary
 limit 10
 ")
 View(r)

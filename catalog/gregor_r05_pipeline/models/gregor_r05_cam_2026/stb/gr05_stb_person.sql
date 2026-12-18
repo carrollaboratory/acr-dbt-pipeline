@@ -3,4 +3,3 @@ select distinct
     access_policy_gid::text as "access_policy_id",
     study_gid::text as "study_id"
 from {{ ref('gr05_int_subject') }}
-where subject_gid is not null
