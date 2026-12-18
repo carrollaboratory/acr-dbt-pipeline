@@ -1,6 +1,6 @@
 version: 2
 models:
-- name: gr05_any
+- name: gr05_stb_any
   description: Table for Any
   config:
     contract:
@@ -54,7 +54,7 @@ models:
     data_tests:
     - relationships:
         arguments:
-          to: ref('gr05_stb_gr05_concept')
+          to: ref('gr05_stb_concept')
           field: concept_curie
           column_name: disease_limitation_concept
   - name: access_description
@@ -65,7 +65,7 @@ models:
     data_type: text
     data_tests:
     - valid_uri_format
-- name: gr05_study
+- name: gr05_stb_study
   description: Study Metadata
   config:
     contract:
@@ -77,7 +77,7 @@ models:
     data_tests:
     - relationships:
         arguments:
-          to: ref('gr05_stb_gr05_study')
+          to: ref('gr05_stb_study')
           field: study_id
           column_name: parent_study
   - name: study_title
@@ -115,7 +115,7 @@ models:
     data_tests:
     - relationships:
         arguments:
-          to: ref('gr05_stb_gr05_doi')
+          to: ref('gr05_stb_doi')
           field: do_id
           column_name: do_id
   - name: access_policy_id
@@ -134,7 +134,7 @@ models:
     data_tests:
     - not_null
     - unique
-- name: gr05_studymetadata
+- name: gr05_stb_studymetadata
   description: Additional features about studies that may not apply to all studies
   config:
     contract:
@@ -183,7 +183,7 @@ models:
           to: ref('gr05_stb_accesspolicy')
           field: access_policy_id
           column_name: access_policy_id
-- name: gr05_virtualbiorepository
+- name: gr05_stb_virtualbiorepository
   description: An organization that can provide access to specimen for further analysis.
   config:
     contract:
@@ -229,7 +229,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_doi
+- name: gr05_stb_doi
   description: A DOI is a permanent reference with metadata about a digital object.
   config:
     contract:
@@ -265,7 +265,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_investigator
+- name: gr05_stb_investigator
   description: An individual who made contributions to the collection, analysis, or sharing of data.
   config:
     contract:
@@ -309,7 +309,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_publication
+- name: gr05_stb_publication
   description: Information about a specific publication.
   config:
     contract:
@@ -349,7 +349,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_subject
+- name: gr05_stb_subject
   description: This entity is the subject about which data or references are recorded. This includes the idea of a human participant in a study, a cell line, an animal model, or any other similar entity.
   config:
     contract:
@@ -401,7 +401,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_demographics
+- name: gr05_stb_demographics
   description: Basic participant demographics summary
   config:
     contract:
@@ -478,7 +478,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_person
+- name: gr05_stb_person
   description: Links Subjects across study contexts. All Subjects in a given person record are known to be the same individual.
   config:
     contract:
@@ -510,7 +510,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_family
+- name: gr05_stb_family
   description: A group of individuals of some relation who are grouped together in a study.
   config:
     contract:
@@ -582,7 +582,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_familyrelationship
+- name: gr05_stb_familyrelationship
   description: A relationship between two Subjects. Directed as follows <family_member_id> <relationship> <subject_id> <Mother's id> <KIN:027 "isBiologicalMotherOf"> <subject_id>
   config:
     contract:
@@ -691,7 +691,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_familymembership
+- name: gr05_stb_familymembership
   description: Designates a Subject as a member of a family with a specified role.
   config:
     contract:
@@ -748,7 +748,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_subjectassertion
+- name: gr05_stb_subjectassertion
   description: Assertion about a particular Subject. May include Conditions, Measurements, etc.
   config:
     contract:
@@ -860,7 +860,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_concept
+- name: gr05_stb_concept
   description: A standardized concept with display information.
   config:
     contract:
@@ -896,7 +896,7 @@ models:
   - name: definition
     description: Detailed definition or description for the term
     data_type: text
-- name: gr05_synonym
+- name: gr05_stb_synonym
   description: Alternate display names for concepts.
   config:
     contract:
@@ -926,7 +926,7 @@ models:
   - name: language
     description: The ISO 639 language code of this entity.
     data_type: text
-- name: gr05_deprecatedconcept
+- name: gr05_stb_deprecatedconcept
   description: Identifies concepts that are not currently valid.
   config:
     contract:
@@ -953,7 +953,7 @@ models:
   - name: replacement_curie
     description: A replacement curie for this deprecated concept, if applicable.
     data_type: text
-- name: gr05_vocabulary
+- name: gr05_stb_vocabulary
   description: Flat table containing each of the ontologies used for dataset annotations
   config:
     contract:
@@ -992,7 +992,7 @@ models:
   - name: vocabulary_source
     description: Source used for accessing the vocabulary's content
     data_type: text
-- name: gr05_conceptrelationship
+- name: gr05_stb_conceptrelationship
   description: Relationships between two terms.
   config:
     contract:
@@ -1027,7 +1027,7 @@ models:
     data_type: text
     data_tests:
     - uri_or_curie_format
-- name: gr05_sample
+- name: gr05_stb_sample
   description: A functionally equivalent specimen taken from a participant or processed from such a sample.
   config:
     contract:
@@ -1114,7 +1114,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_biospecimencollection
+- name: gr05_stb_biospecimencollection
   description: A biospecimen collection event which yields one or more Samples.
   config:
     contract:
@@ -1316,7 +1316,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_aliquot
+- name: gr05_stb_aliquot
   description: A specific tube or amount of a biospecimen associated with a Sample.
   config:
     contract:
@@ -1391,7 +1391,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_encounter
+- name: gr05_stb_encounter
   description: An event at which data was collected about a participant, an intervention was made, or information about a participant was recorded.
   config:
     contract:
@@ -1445,7 +1445,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_encounterdefinition
+- name: gr05_stb_encounterdefinition
   description: A definition of an encounter type in this study, ie, an event at which data was collected about a participant, an intervention was made, or information about a participant was recorded. This may be something planned by a study or a type of data collection.
   config:
     contract:
@@ -1483,7 +1483,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_activitydefinition
+- name: gr05_stb_activitydefinition
   description: A definition of an activity in this study, eg, a biospecimen collection, assay, intervention, survey, or assessment.
   config:
     contract:
@@ -1521,7 +1521,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_file
+- name: gr05_stb_file
   description: File
   config:
     contract:
@@ -3201,7 +3201,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_hashdigest
+- name: gr05_stb_hashdigest
   description: Type and value of a file content hash.
   config:
     contract:
@@ -3227,7 +3227,7 @@ models:
   - name: hash_value
     description: The value of the file hash
     data_type: text
-- name: gr05_assay
+- name: gr05_stb_assay
   description: A specific assay that was performed on given subject(s) or sample(s).
   config:
     contract:
@@ -5082,7 +5082,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: gr05_dataset
+- name: gr05_stb_dataset
   description: Set of files grouped together for release.
   config:
     contract:
@@ -5125,7 +5125,7 @@ models:
           to: ref('gr05_stb_accesspolicy')
           field: access_policy_id
           column_name: access_policy_id
-  - name: gr05_study_id
+  - name: gr05_stb_study_id
     description: INCLUDE Global ID for the study
     data_type: text
     data_tests:
@@ -5183,7 +5183,7 @@ models:
         combination_of_columns:
         - accesspolicy_access_policy_id
         - data_use_modifier
-- name: gr05_study_program
+- name: gr05_stb_study_program
   description: Linking table generated for a multivalued slot on Study.
   config:
     contract:
@@ -5211,7 +5211,7 @@ models:
         combination_of_columns:
         - study_study_id
         - program
-- name: gr05_study_funding_source
+- name: gr05_stb_study_funding_source
   description: Linking table generated for a multivalued slot on Study.
   config:
     contract:
@@ -5238,7 +5238,7 @@ models:
         combination_of_columns:
         - study_study_id
         - funding_source
-- name: gr05_study_principal_investigator
+- name: gr05_stb_study_principal_investigator
   description: Linking table generated for a multivalued slot on Study.
   config:
     contract:
@@ -5302,7 +5302,7 @@ models:
         combination_of_columns:
         - study_study_id
         - contact_id
-- name: gr05_study_publication
+- name: gr05_stb_study_publication
   description: Linking table generated for a multivalued slot on Study.
   config:
     contract:
@@ -5362,7 +5362,7 @@ models:
         combination_of_columns:
         - study_study_id
         - external_id
-- name: gr05_studymetadata_participant_lifespan_stage
+- name: gr05_stb_studymetadata_participant_lifespan_stage
   description: Linking table generated for a multivalued slot on StudyMetadata.
   config:
     contract:
@@ -5410,7 +5410,7 @@ models:
         combination_of_columns:
         - studymetadata_study_id
         - participant_lifespan_stage
-- name: gr05_studymetadata_study_design
+- name: gr05_stb_studymetadata_study_design
   description: Linking table generated for a multivalued slot on StudyMetadata.
   config:
     contract:
@@ -5438,7 +5438,7 @@ models:
         combination_of_columns:
         - studymetadata_study_id
         - study_design_concept_curie
-- name: gr05_studymetadata_clinical_data_source_type
+- name: gr05_stb_studymetadata_clinical_data_source_type
   description: Linking table generated for a multivalued slot on StudyMetadata.
   config:
     contract:
@@ -5479,7 +5479,7 @@ models:
     contract:
       enforced: true
   columns:
-  - name: gr05_studymetadata_study_id
+  - name: gr05_stb_studymetadata_study_id
     description: Autocreated FK slot
     data_type: text
     data_tests:
@@ -5501,7 +5501,7 @@ models:
         combination_of_columns:
         - studymetadata_study_id
         - data_category_concept_curie
-- name: gr05_studymetadata_research_domain
+- name: gr05_stb_studymetadata_research_domain
   description: Linking table generated for a multivalued slot on StudyMetadata.
   config:
     contract:
@@ -5529,7 +5529,7 @@ models:
         combination_of_columns:
         - studymetadata_study_id
         - research_domain_concept_curie
-- name: gr05_studymetadata_external_id
+- name: gr05_stb_studymetadata_external_id
   description: Linking table generated for a multivalued slot on StudyMetadata.
   config:
     contract:
@@ -5557,7 +5557,7 @@ models:
         combination_of_columns:
         - studymetadata_study_id
         - external_id
-- name: gr05_virtualbiorepository_contact
+- name: gr05_stb_virtualbiorepository_contact
   description: Linking table generated for a multivalued slot on VirtualBiorepository.
   config:
     contract:
@@ -5589,7 +5589,7 @@ models:
         combination_of_columns:
         - virtualbiorepository_vbr_id
         - contact_id
-- name: gr05_virtualbiorepository_external_id
+- name: gr05_stb_virtualbiorepository_external_id
   description: Linking table generated for a multivalued slot on VirtualBiorepository.
   config:
     contract:
@@ -5617,7 +5617,7 @@ models:
         combination_of_columns:
         - virtualbiorepository_vbr_id
         - external_id
-- name: gr05_doi_external_id
+- name: gr05_stb_doi_external_id
   description: Linking table generated for a multivalued slot on DOI.
   config:
     contract:
@@ -5645,7 +5645,7 @@ models:
         combination_of_columns:
         - doi_do_id
         - external_id
-- name: gr05_investigator_external_id
+- name: gr05_stb_investigator_external_id
   description: Linking table generated for a multivalued slot on Investigator.
   config:
     contract:
@@ -5673,7 +5673,7 @@ models:
         combination_of_columns:
         - investigator_id
         - external_id
-- name: gr05_publication_external_id
+- name: gr05_stb_publication_external_id
   description: Linking table generated for a multivalued slot on Publication.
   config:
     contract:
@@ -5701,7 +5701,7 @@ models:
         combination_of_columns:
         - publication_id
         - external_id
-- name: gr05_subject_external_id
+- name: gr05_stb_subject_external_id
   description: Linking table generated for a multivalued slot on Subject.
   config:
     contract:
@@ -5729,7 +5729,7 @@ models:
         combination_of_columns:
         - subject_subject_id
         - external_id
-- name: gr05_demographics_race
+- name: gr05_stb_demographics_race
   description: Linking table generated for a multivalued slot on Demographics.
   config:
     contract:
@@ -5767,7 +5767,7 @@ models:
         combination_of_columns:
         - demographics_subject_id
         - race_concept_curie
-- name: gr05_demographics_external_id
+- name: gr05_stb_demographics_external_id
   description: Linking table generated for a multivalued slot on Demographics.
   config:
     contract:
@@ -5795,7 +5795,7 @@ models:
         combination_of_columns:
         - demographics_subject_id
         - external_id
-- name: gr05_person_subject_id
+- name: gr05_stb_person_subject_id
   description: Linking table generated for a multivalued slot on Person.
   config:
     contract:
@@ -5827,7 +5827,7 @@ models:
         combination_of_columns:
         - person_person_id
         - subject_id_subject_id
-- name: gr05_person_external_id
+- name: gr05_stb_person_external_id
   description: Linking table generated for a multivalued slot on Person.
   config:
     contract:
@@ -5855,7 +5855,7 @@ models:
         combination_of_columns:
         - person_person_id
         - external_id
-- name: gr05_family_external_id
+- name: gr05_stb_family_external_id
   description: Linking table generated for a multivalued slot on Family.
   config:
     contract:
@@ -5883,7 +5883,7 @@ models:
         combination_of_columns:
         - family_family_id
         - external_id
-- name: gr05_familyrelationship_external_id
+- name: gr05_stb_familyrelationship_external_id
   description: Linking table generated for a multivalued slot on FamilyRelationship.
   config:
     contract:
@@ -5911,7 +5911,7 @@ models:
         combination_of_columns:
         - familyrelationship_family_relationship_id
         - external_id
-- name: gr05_familymembership_external_id
+- name: gr05_stb_familymembership_external_id
   description: Linking table generated for a multivalued slot on FamilyMembership.
   config:
     contract:
@@ -5939,7 +5939,7 @@ models:
         combination_of_columns:
         - familymembership_family_membership_id
         - external_id
-- name: gr05_subjectassertion_concept
+- name: gr05_stb_subjectassertion_concept
   description: Linking table generated for a multivalued slot on SubjectAssertion.
   config:
     contract:
@@ -5971,7 +5971,7 @@ models:
         combination_of_columns:
         - subjectassertion_assertion_id
         - concept_concept_curie
-- name: gr05_subjectassertion_value_concept
+- name: gr05_stb_subjectassertion_value_concept
   description: Linking table generated for a multivalued slot on SubjectAssertion.
   config:
     contract:
@@ -5999,7 +5999,7 @@ models:
         combination_of_columns:
         - subjectassertion_assertion_id
         - value_concept_concept_curie
-- name: gr05_subjectassertion_external_id
+- name: gr05_stb_subjectassertion_external_id
   description: Linking table generated for a multivalued slot on SubjectAssertion.
   config:
     contract:
@@ -6027,7 +6027,7 @@ models:
         combination_of_columns:
         - subjectassertion_assertion_id
         - external_id
-- name: gr05_sample_processing
+- name: gr05_stb_sample_processing
   description: Linking table generated for a multivalued slot on Sample.
   config:
     contract:
@@ -6055,7 +6055,7 @@ models:
         combination_of_columns:
         - sample_sample_id
         - processing
-- name: gr05_sample_storage_method
+- name: gr05_stb_sample_storage_method
   description: Linking table generated for a multivalued slot on Sample.
   config:
     contract:
@@ -6083,7 +6083,7 @@ models:
         combination_of_columns:
         - sample_sample_id
         - storage_method
-- name: gr05_sample_external_id
+- name: gr05_stb_sample_external_id
   description: Linking table generated for a multivalued slot on Sample.
   config:
     contract:
@@ -6111,7 +6111,7 @@ models:
         combination_of_columns:
         - sample_sample_id
         - external_id
-- name: gr05_biospecimencollection_external_id
+- name: gr05_stb_biospecimencollection_external_id
   description: Linking table generated for a multivalued slot on BiospecimenCollection.
   config:
     contract:
@@ -6139,7 +6139,7 @@ models:
         combination_of_columns:
         - biospecimencollection_biospecimen_collection_id
         - external_id
-- name: gr05_aliquot_external_id
+- name: gr05_stb_aliquot_external_id
   description: Linking table generated for a multivalued slot on Aliquot.
   config:
     contract:
@@ -6167,7 +6167,7 @@ models:
         combination_of_columns:
         - aliquot_aliquot_id
         - external_id
-- name: gr05_encounter_external_id
+- name: gr05_stb_encounter_external_id
   description: Linking table generated for a multivalued slot on Encounter.
   config:
     contract:
@@ -6195,7 +6195,7 @@ models:
         combination_of_columns:
         - encounter_encounter_id
         - external_id
-- name: gr05_encounterdefinition_activity_definition_id
+- name: gr05_stb_encounterdefinition_activity_definition_id
   description: Linking table generated for a multivalued slot on EncounterDefinition.
   config:
     contract:
@@ -6227,7 +6227,7 @@ models:
         combination_of_columns:
         - encounterdefinition_encounter_definition_id
         - activity_definition_id_activity_definition_id
-- name: gr05_encounterdefinition_external_id
+- name: gr05_stb_encounterdefinition_external_id
   description: Linking table generated for a multivalued slot on EncounterDefinition.
   config:
     contract:
@@ -6255,7 +6255,7 @@ models:
         combination_of_columns:
         - encounterdefinition_encounter_definition_id
         - external_id
-- name: gr05_activitydefinition_external_id
+- name: gr05_stb_activitydefinition_external_id
   description: Linking table generated for a multivalued slot on ActivityDefinition.
   config:
     contract:
@@ -6283,7 +6283,7 @@ models:
         combination_of_columns:
         - activitydefinition_activity_definition_id
         - external_id
-- name: gr05_file_subject_id
+- name: gr05_stb_file_subject_id
   description: Linking table generated for a multivalued slot on File.
   config:
     contract:
@@ -6315,7 +6315,7 @@ models:
         combination_of_columns:
         - file_file_id
         - subject_id_subject_id
-- name: gr05_file_sample_id
+- name: gr05_stb_file_sample_id
   description: Linking table generated for a multivalued slot on File.
   config:
     contract:
@@ -6347,7 +6347,7 @@ models:
         combination_of_columns:
         - file_file_id
         - sample_id_sample_id
-- name: gr05_file_hash
+- name: gr05_stb_file_hash
   description: Linking table generated for a multivalued slot on File.
   config:
     contract:
@@ -6379,7 +6379,7 @@ models:
         combination_of_columns:
         - file_file_id
         - hash_id
-- name: gr05_file_external_id
+- name: gr05_stb_file_external_id
   description: Linking table generated for a multivalued slot on File.
   config:
     contract:
@@ -6407,7 +6407,7 @@ models:
         combination_of_columns:
         - file_file_id
         - external_id
-- name: gr05_assay_subject_id
+- name: gr05_stb_assay_subject_id
   description: Linking table generated for a multivalued slot on Assay.
   config:
     contract:
@@ -6439,7 +6439,7 @@ models:
         combination_of_columns:
         - assay_assay_id
         - subject_id_subject_id
-- name: gr05_assay_sample_id
+- name: gr05_stb_assay_sample_id
   description: Linking table generated for a multivalued slot on Assay.
   config:
     contract:
@@ -6471,7 +6471,7 @@ models:
         combination_of_columns:
         - assay_assay_id
         - sample_id_sample_id
-- name: gr05_assay_file_id
+- name: gr05_stb_assay_file_id
   description: Linking table generated for a multivalued slot on Assay.
   config:
     contract:
@@ -6503,7 +6503,7 @@ models:
         combination_of_columns:
         - assay_assay_id
         - file_id_file_id
-- name: gr05_assay_external_id
+- name: gr05_stb_assay_external_id
   description: Linking table generated for a multivalued slot on Assay.
   config:
     contract:
@@ -6531,7 +6531,7 @@ models:
         combination_of_columns:
         - assay_assay_id
         - external_id
-- name: gr05_dataset_file_id
+- name: gr05_stb_dataset_file_id
   description: Linking table generated for a multivalued slot on Dataset.
   config:
     contract:
@@ -6563,7 +6563,7 @@ models:
         combination_of_columns:
         - dataset_dataset_id
         - file_id_file_id
-- name: gr05_dataset_publication
+- name: gr05_stb_dataset_publication
   description: Linking table generated for a multivalued slot on Dataset.
   config:
     contract:
