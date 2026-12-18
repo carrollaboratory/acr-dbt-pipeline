@@ -53,15 +53,12 @@ with base as ( -- join the base table to anvil_dataset
 proband_relationship_mappings as (
   select
     {{ normalize_mapping_key('source_text', strip_trailing_number=true, typo_fixes={'materal': 'maternal'}) }} as proband_relationship_key,
-    min(mapped_code::text) as proband_relationship_mapped_code,
+    mapped_code::text as proband_relationship_mapped_code,
     {% for column in metadata_columns %}
-    min({{ column }}) as proband_relationship_{{ column }}{{ ',' if not loop.last }}
+    {{ column }} as proband_relationship_{{ column }}{{ ',' if not loop.last }}
     {% endfor %}
   from {{ ref('cmg_int_mapdragon_annotations') }}
   where source_system = 'https://anvilproject.org//proband_relationship'
-    and {{ normalize_mapping_key('source_text', strip_trailing_number=true, typo_fixes={'materal': 'maternal'}) }} is not null
-  group by 1
-  having count(distinct mapped_code) = 1
 )
 
 select -- join the annotations

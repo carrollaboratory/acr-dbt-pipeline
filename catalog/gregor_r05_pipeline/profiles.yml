@@ -1,0 +1,10 @@
+anvil_duckdb:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', '/home/rstudio/pipelines/data/gregor_r05/harmonized/gregor_r05_gru_hmb_2026.duckdb') }}"
+      schema: main
+      threads: 4
+      config:
+        storage_compatibility_version: 'v1.3.0'

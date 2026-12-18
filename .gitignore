@@ -210,3 +210,4 @@ collab/
 # Query results and other CSVs: add an intended CSV (e.g. a seed) with `git add -f`.
 # Already-tracked CSVs stay tracked.
 *.csv
+tests/*
