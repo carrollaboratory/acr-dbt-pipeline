@@ -86,7 +86,10 @@ affected_status_mappings as (
 
 select -- join the annotations to the subject table
   *,
-  'snomedct:261665006' as subject_type -- hardcoding UNKNOWN
+  'snomedct:261665006' as subject_type, -- hardcoding
+  'CAMO:0000024' as subject_type,
+  'NCBITaxon:9606' as organism_type
+  
 from base
   left join proband_relationship_mappings
   on proband_relationship_key = {{ normalize_mapping_key('base.proband_relationship') }}

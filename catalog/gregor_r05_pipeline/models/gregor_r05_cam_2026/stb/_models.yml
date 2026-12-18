@@ -5135,7 +5135,7 @@ models:
           to: ref('gr05_stb_study')
           field: study_id
           column_name: study_id
-- name: accesspolicy_data_use_modifier
+- name: gr05_stb_accesspolicy_data_use_modifier
   description: Linking table generated for a multivalued slot on AccessPolicy.
   config:
     contract:
@@ -5270,7 +5270,7 @@ models:
         combination_of_columns:
         - study_study_id
         - principal_investigator_id
-- name: study_contact
+- name: gr05_stb_study_contact
   description: Linking table generated for a multivalued slot on Study.
   config:
     contract:
@@ -5334,7 +5334,7 @@ models:
         combination_of_columns:
         - study_study_id
         - publication_id
-- name: study_external_id
+- name: gr05_stb_study_external_id
   description: Linking table generated for a multivalued slot on Study.
   config:
     contract:
@@ -5473,7 +5473,7 @@ models:
         combination_of_columns:
         - studymetadata_study_id
         - clinical_data_source_type
-- name: studymetadata_data_category
+- name: gr05_stb_studymetadata_data_category
   description: Linking table generated for a multivalued slot on StudyMetadata.
   config:
     contract:

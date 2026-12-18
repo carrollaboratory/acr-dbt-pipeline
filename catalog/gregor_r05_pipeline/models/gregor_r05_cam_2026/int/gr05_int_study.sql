@@ -8,7 +8,7 @@ with distinct_study as (
 
 
 select
-    *
+    * ,
 from distinct_study
 left join {{ source('gr05_sources', 'gr05_src_study') }} -- join dbgap metadata
 using(registered_identifier)

@@ -28,7 +28,7 @@ con <- dbConnect(drv)
 # --------------------------------------------------
 r <- execute("
   SELECT *
-  FROM gr05_gru_hmb_dev.gr05_stb_demographics_external_id
+  FROM gr05_gru_hmb_dev.gr05_int_study
 limit 10
 ")
 View(r)
