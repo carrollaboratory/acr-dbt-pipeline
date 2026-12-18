@@ -1,5 +1,5 @@
 select distinct
-    null::text as "id",
+    null::int as "id",
     null::text as "bibliographic_reference",
     null::text as "website",
     null::text as "access_policy_id",

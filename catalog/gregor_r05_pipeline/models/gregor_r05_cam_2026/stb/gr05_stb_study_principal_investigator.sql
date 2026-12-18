@@ -1,4 +1,4 @@
 select distinct
     null::text as "study_study_id",
-    null::text as "principal_investigator_id"
+    null::int as "principal_investigator_id"
 where 1 = 0

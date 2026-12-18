@@ -5,7 +5,7 @@ select distinct
     null::text as "sample_type",
     null::text as "subject_id",
     null::text as "availability_status",
-    null::text as "quantity_number",
+    null::double as "quantity_number",
     null::text as "quantity_unit",
     null::text as "access_policy_id",
     null::text as "study_id"

@@ -1,5 +1,5 @@
 select distinct
-    null::text as "id",
+    null::int as "id",
     null::text as "name",
     null::text as "institution",
     null::text as "investigator_title",

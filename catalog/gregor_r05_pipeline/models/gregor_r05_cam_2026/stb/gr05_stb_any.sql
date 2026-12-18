@@ -1,4 +1,4 @@
 {{ config(materialized='table') }}
 
-select null::text as "id"
+select null::int as "id"
 where 1 = 0

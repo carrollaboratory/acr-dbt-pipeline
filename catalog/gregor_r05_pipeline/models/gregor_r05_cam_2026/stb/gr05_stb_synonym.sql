@@ -1,7 +1,7 @@
 {{ config(materialized='table') }}
 
 select
-  null::text as "id",
+  null::int as "id",
   null::text as "concept_curie",
   null::text as "display",
   null::text as "display_type",
