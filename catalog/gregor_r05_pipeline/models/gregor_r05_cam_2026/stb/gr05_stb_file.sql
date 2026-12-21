@@ -6,7 +6,7 @@ select distinct
     cast(null as text) as "data_category",
     cast(null as text) as "data_type",
     cast(null as text) as "format",
-    size_in_bytes::bigint as "size",
+    try_cast(size_in_bytes as integer)::integer as "size",
     uri::text as "internal_uri",
     cast(null as text) as "release_uri",
     cast(null as text) as "drs_uri",
