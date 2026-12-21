@@ -10,7 +10,7 @@ select
     null::integer as "age_at_event",
     null::integer as "age_at_resolution",
     concept_source::text as "concept_source",
-    null::numeric as "value_number",
+    null::double as "value_number",
     coalesce(value_source_text, value_concept_source)::text as "value_source",
     null::text as "value_unit",
     null::text as "value_unit_source",
