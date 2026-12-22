@@ -102,5 +102,6 @@ models:
         +tags: ["helpers"]
 
 flags:
-  fail_fast: true
+  fail_fast: false
+
   require_generic_test_arguments_property: true
