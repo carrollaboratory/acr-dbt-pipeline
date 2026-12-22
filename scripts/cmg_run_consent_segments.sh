@@ -17,13 +17,15 @@ SITES=()
 CONSENTS=()
 COUNT_SCHEMAS=()
 MODE="run"
-NO_FAIL_FAST=false
-FULL_REFRESH=false
+NO_FAIL_FAST=true
+FULL_REFRESH=true
 
 usage() {
   cat <<'EOF'
 Run the CMG pipeline by configured site and consent, writing each run to its own schemas.
 Save each run's dev/cam table counts in its dev schema as schema_table_counts.
+dbt run-operation count_schema_tables \
+  --args '{"schemas":["cmg_yale_uwash_gru_dev","cmg_yale_uwash_gru_cam"],"output_schema":"cmg_yale_uwash_gru_dev"}'
 
 Usage:
   scripts/cmg_run_consent_segments.sh [options]

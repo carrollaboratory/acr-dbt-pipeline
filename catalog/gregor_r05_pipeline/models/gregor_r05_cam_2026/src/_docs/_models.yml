@@ -1,0 +1,23 @@
+version: 2
+
+models:
+- name: gr05_src_gru_participant
+  description: Normalizes a raw source table.
+- name: gr05_src_hmb_participant
+  description: Normalizes a raw source table.
+- name: gr05_src_gru_anvil_dataset
+  description: Normalizes a raw source table.
+- name: gr05_src_gru_family
+  description: Normalizes a raw source table.
+- name: gr05_src_gru_file_inventory
+  description: Normalizes a raw source table.
+- name: gr05_src_gru_phenotype
+  description: Normalizes a raw source table.
+- name: gr05_src_hmb_anvil_dataset
+  description: Normalizes a raw source table.
+- name: gr05_src_hmb_family
+  description: Normalizes a raw source table.
+- name: gr05_src_hmb_file_inventory
+  description: Normalizes a raw source table.
+- name: gr05_src_hmb_phenotype
+  description: Normalizes a raw source table.

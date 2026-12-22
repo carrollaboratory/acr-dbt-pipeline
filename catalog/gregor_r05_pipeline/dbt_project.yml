@@ -1,0 +1,107 @@
+name: gregor_r05_cam_2026
+version: 1.0.0
+config-version: 2
+profile: anvil_duckdb
+model-paths:
+  - models
+macro-paths:
+  - macros
+seed-paths:
+  - seeds
+analysis-paths:
+  - analysis
+snapshot-paths:
+  - snapshots
+clean-targets:
+  - target
+  - dbt_packages
+
+on-run-start:
+  - "{{ create_text_cleaner() }}"
+
+vars:
+  # Full set of snapshots harmonized by this project. Site and consent filters
+  # determine which configured snapshots contribute rows to each run.
+  unioned_srcs:
+    - gr05_gru
+    - gr05_hmb
+
+  # Snapshot/table pairs to skip when the corresponding Parquet export is absent.
+  disabled_src_tables: []
+
+
+  # Optional source and main-stage filters. Both filters use the metadata below
+  # and combine as an intersection with unioned_srcs.
+  # consent values can be replaced with metadata consentCode values without
+  # changing source model names. Example:
+  #   site_filters: ["gr05"]
+  #   consent_filters: ["gru"]
+  # site_filters: []
+  # consent_filters: []
+
+  pipeline_schema: gr05_gru_hmb_dev
+  access_schema: gr05_gru_hmb_cam
+
+  # Local directory containing the exported Parquet files.
+  parquet_root: "/home/rstudio/pipelines/data/gregor_r05/gregor_raw/AnVIL_GREGoR_R05_GRU_HMB_202612"
+
+  # site and consent become model tags and union filters, so a run can be narrowed with
+  # --select tag:gru+ or --select tag:gr05,tag:gru
+  parquet_sources:
+    gr05_gru:
+      root: "~/pipelines/data/gregor_r05/gregor_raw/AnVIL_GREGoR_R05_GRU_HMB_202612"
+      path: "ANVIL_GREGoR_R05_GRU_20260402_ANV5_202604171312/{table}-*.parquet"
+      snapshot_id: "0c725a57-9c23-4489-bcab-9a692de19e09"
+      site: gr05
+      consent: gru
+      column_renames:
+        participant:
+          participant_id: subject_id
+        phenotype:
+          participant_id: subject_id
+    gr05_hmb:
+      root: "~/pipelines/data/gregor_r05/gregor_raw//AnVIL_GREGoR_R05_GRU_HMB_202612"
+      path: "ANVIL_GREGoR_R05_HMB_20260402_ANV5_202604171325/{table}-*.parquet"
+      snapshot_id: "23c98acf-28f3-47bf-8c57-33e26d6010ff"
+      site: gr05
+      consent: hmb
+      column_renames:
+        participant:
+          participant_id: subject_id
+        phenotype:
+          participant_id: subject_id
+
+
+  source_null_sentinels:
+    - "na"
+    - "n/a"
+    - "null"
+    - "none"
+
+models:
+  gregor_r05_cam_2026:
+    gregor_r05_cam_2026:
+      +tags: ["gr05"]
+      src:
+        +materialized: table
+        +tags: ["src"]
+      main:
+        +materialized: table
+        +tags: ["main"]
+      int:
+        +materialized: table
+        +tags: ["int"]
+      stb:
+        +materialized: table
+        +tags: ["stb"]
+      gr05_access:
+        +materialized: table
+        +tags: ["access"]
+      helpers:
+        +materialized: table
+        +tags: ["helpers"]
+
+flags:
+  fail_fast: false
+
+  require_generic_test_arguments_property: true

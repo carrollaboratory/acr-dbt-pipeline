@@ -1,0 +1,299 @@
+version: 2
+
+sources:
+  - name: gr05_sources
+    description: >-
+      Raw gr05 snapshot exports and enrichment files.
+    tables:
+      - name: tt_concepts
+        tags: ["gr05_enrichment"]
+        meta:
+          external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/term-trawler/concepts.csv')"
+        description: >-
+          Term Trawler ontology catalog of canonical CURIEs, labels, definitions,
+          and vocabulary prefixes. gr05_int_concepts joins this source by
+          concept_curie before the rows feed gr05_stb_concept. This is Concept
+          metadata, not the inventory of source values to be mapped.
+        columns:
+          - name: concept_curie
+            description: Canonical concept key supplied by term-trawler.
+            tests:
+              - not_null
+              - unique
+          - name: vocabulary_prefix
+            description: Exact vocabulary key supplied by term-trawler.
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('gr05_sources', 'tt_vocabulary')
+                    field: vocabulary_prefix
+
+      - name: tt_vocabulary
+        tags: ["gr05_enrichment"]
+        meta:
+          external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/term-trawler/vocabulary.csv')"
+        description: >-
+          Term Trawler vocabulary metadata. gr05_int_vocabulary combines it
+          with vocabulary_details by vocabulary_prefix, then supplies metadata
+          to Concepts and gr05_stb_vocabulary.
+        columns:
+          - name: vocabulary_prefix
+            description: Canonical vocabulary key used by the Concept export.
+            tests:
+              - not_null
+              - unique
+
+      - name: tt_curie_harmonization
+        tags: ["gr05_enrichment"]
+        meta:
+          external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/term-trawler/curie_harmonization.csv')"
+        description: >-
+          Supplied source-to-canonical CURIE crosswalk. gr05_int_concept_metadata
+          uses it to find the canonical Concept for a source or mapped CURIE;
+          it does not rewrite source values in the domain models.
+        columns:
+          - name: curie
+            description: Original source or mapping code.
+            tests:
+              - not_null
+              - unique
+          - name: harmonized_curie
+            description: Supplied lookup key; may still have no matching tt_concepts row.
+
+      - name: tt_unmatched_curies
+        tags: ["gr05_enrichment"]
+        meta:
+          external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/term-trawler/unmatched_curies.csv')"
+        description: >-
+          Term Trawler report of source codes without retrieved metadata.
+          Kept for review only; no INT model currently consumes it to change or
+          filter source values.
+          
+      - name: mapdragon_annotations_talon
+        tags: ["gr05_enrichment"]
+        meta:
+          external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/mapdragon_annotations_talon_gr05.csv')"
+        description: >-
+          MapDragon/Talon mappings from source columns to mapped codes.
+          gr05_int_mapdragon_annotations joins mapped_code to
+          gr05_int_concept_metadata for subject-field and phenotype-presence
+          mappings.
+        columns:
+          - name: table_id
+            data_type: varchar
+          - name: source_text
+            data_type: varchar
+          - name: source_system
+            data_type: varchar
+          - name: mapped_code
+            data_type: varchar
+          - name: mapped_display
+            data_type: varchar
+          - name: mapped_system
+            data_type: varchar
+          - name: study_title
+            data_type: varchar
+          - name: study_name
+            data_type: varchar
+          - name: study_id
+            data_type: varchar
+          - name: dd_name
+            data_type: varchar
+          - name: dd_id
+            data_type: varchar
+          - name: version
+            data_type: date
+          - name: source_description
+            data_type: varchar
+          - name: source_domain
+            data_type: varchar
+          - name: parent_varname
+            data_type: varchar
+          - name: mapping_relationship
+            data_type: varchar
+          - name: comment
+            data_type: varchar
+          - name: ignore
+            data_type: varchar
+            
+
+      - name: consent_mapping_datasets
+        tags: ["gr05_enrichment"]
+        meta:
+          external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/consent/AnVIL Consent, DUO and MeSH Mapping - Datasets.csv')"
+        description: >-
+          Consent and dataset enrichment keyed by snapshot_url. gr05_int_anvil_dataset
+          matches it to MAIN AnVIL dataset snapshots, and gr05_int_access_policy
+          uses its consent group, DUO permission, and disease-limitation fields.
+        columns:
+          - name: institution
+            data_type: varchar
+          - name: dataset_name
+            data_type: varchar
+          - name: consent_group
+            data_type: varchar
+          - name: data_use_permission
+            data_type: varchar
+          - name: data_use_permission_duo_code
+            data_type: varchar
+          - name: disease_shortcode
+            data_type: varchar
+          - name: disease_limitation
+            data_type: varchar
+          - name: related_disorders_included
+            data_type: boolean
+          - name: age_restriction
+            data_type: varchar
+          - name: mesh_terms
+            data_type: varchar
+          - name: mesh_ids
+            data_type: varchar
+          - name: mesh_match_type
+            data_type: varchar
+          - name: data_use_modifier
+            data_type: varchar
+          - name: data_use_modifier_duo_codes
+            data_type: varchar
+          - name: is_irb_required
+            data_type: boolean
+          - name: review_notes
+            data_type: varchar
+          - name: duos_id
+            data_type: varchar
+          - name: snapshot_url
+            data_type: varchar
+
+      - name: consent_mapping_disease_mesh
+        tags: ["gr05_enrichment"]
+        meta:
+          external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/consent/AnVIL Consent, DUO and MeSH Mapping - Disease_MeSH.csv')"
+        description: >-
+          Disease-shortcode to MeSH reference rows. No INT model currently
+          consumes this table.
+        columns:
+          - name: disease_shortcode
+            data_type: varchar
+          - name: disease_name
+            data_type: varchar
+          - name: age_restriction
+            data_type: varchar
+          - name: mesh_term
+            data_type: varchar
+          - name: mesh_id
+            data_type: varchar
+          - name: mesh_record_type
+            data_type: varchar
+          - name: match_type
+            data_type: varchar
+          - name: in_dataset_list
+            data_type: boolean
+          - name: datasets_using
+            data_type: bigint
+          - name: mesh_url
+            data_type: varchar
+          - name: notes
+            data_type: varchar
+
+      - name: consent_mapping_modifiers
+        tags: ["gr05_enrichment"]
+        meta:
+          external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/consent/AnVIL Consent, DUO and MeSH Mapping - Modifiers.csv')"
+        description: >-
+          Consent-modifier labels and their DUO codes. No INT model currently
+          consumes this table.
+        columns:
+          - name: modifier
+            data_type: varchar
+          - name: meaning
+            data_type: varchar
+          - name: duo_code
+            data_type: varchar
+          - name: duo_title
+            data_type: varchar
+          - name: status
+            data_type: varchar
+
+      - name: gr05_src_study
+        tags: ["gr05_enrichment"]
+        meta:
+          external_location: "read_csv('~/pipelines/data/gregor_r05/enrichment/gr05 study - from dbgap - study.csv')"
+        description: >-
+          dbGaP study metadata used by gr05_int_study. That model joins
+          registered_identifier and consent_group to gr05_int_access_policy to
+          attach the study and access-policy identifiers.
+        columns:
+          - name: consent_group
+            data_type: varchar
+          - name: data_use_permission_duo_code
+            data_type: varchar
+          - name: parent_study
+            data_type: varchar
+          - name: registered_identifier
+            data_type: varchar
+          - name: study_title
+            data_type: varchar
+          - name: study_code
+            data_type: varchar
+          - name: study_short_name
+            data_type: varchar
+          - name: program
+            data_type: varchar
+          - name: study_description
+            data_type: varchar
+          - name: website
+            data_type: varchar
+          - name: acknowledgements
+            data_type: varchar
+          - name: citation_statement
+            data_type: varchar
+          - name: do_id
+            data_type: varchar
+            
+      - name: gr05_gru_anvil_dataset
+        identifier: "{{ var('parquet_sources')['gr05_gru'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_gr05_gru
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('parquet_sources')['gr05_gru'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: gr05_gru_family
+        identifier: "{{ var('parquet_sources')['gr05_gru'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_gr05_gru
+      - name: gr05_gru_file_inventory
+        identifier: "{{ var('parquet_sources')['gr05_gru'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_gr05_gru
+      - name: gr05_gru_participant
+        identifier: "{{ var('parquet_sources')['gr05_gru'].get('table_names', {}).get('participant', 'participant') | replace(\"'\", \"''\") }}"
+        meta: *parquet_gr05_gru
+      - name: gr05_gru_phenotype
+        identifier: "{{ var('parquet_sources')['gr05_gru'].get('table_names', {}).get('phenotype', 'phenotype') | replace(\"'\", \"''\") }}"
+        meta: *parquet_gr05_gru
+
+      - name: gr05_hmb_anvil_dataset
+        identifier: "{{ var('parquet_sources')['gr05_hmb'].get('table_names', {}).get('anvil_dataset', 'anvil_dataset') | replace(\"'\", \"''\") }}"
+        meta: &parquet_gr05_hmb
+          formatter: template
+          external_location: >-
+            {%- set cfg = var('parquet_sources')['gr05_hmb'] -%}
+            {%- set root = cfg.get('root', '') | trim or var('tdr_parquet_root', '') | trim -%}
+            {%- if root == '~' or root.startswith('~/') -%}
+            {%- set root = env_var('HOME') ~ root[1:] -%}
+            {%- endif -%}
+            {{ "read_parquet('" ~ ((root.rstrip('/') ~ '/' ~ cfg['path'].lstrip('/')) | replace('$', '$$') | replace('{table}', '$identifier') | replace("'", "''")) ~ "')" }}
+      - name: gr05_hmb_family
+        identifier: "{{ var('parquet_sources')['gr05_hmb'].get('table_names', {}).get('family', 'family') | replace(\"'\", \"''\") }}"
+        meta: *parquet_gr05_hmb
+      - name: gr05_hmb_file_inventory
+        identifier: "{{ var('parquet_sources')['gr05_hmb'].get('table_names', {}).get('file_inventory', 'file_inventory') | replace(\"'\", \"''\") }}"
+        meta: *parquet_gr05_hmb
+      - name: gr05_hmb_participant
+        identifier: "{{ var('parquet_sources')['gr05_hmb'].get('table_names', {}).get('participant', 'participant') | replace(\"'\", \"''\") }}"
+        meta: *parquet_gr05_hmb
+      - name: gr05_hmb_phenotype
+        identifier: "{{ var('parquet_sources')['gr05_hmb'].get('table_names', {}).get('phenotype', 'phenotype') | replace(\"'\", \"''\") }}"
+        meta: *parquet_gr05_hmb
+      
