@@ -52,7 +52,9 @@ View(r)
 # --------------------------------------------------
 r <- execute("
   SELECT *
-  FROM gr05_gru_hmb_dev.gr05_int_file_inventory
+  FROM gr05_gru_hmb_dev.gr05_main_subject
+  where internal_project_id is not null
+
 limit 10
 ")
 View(r)

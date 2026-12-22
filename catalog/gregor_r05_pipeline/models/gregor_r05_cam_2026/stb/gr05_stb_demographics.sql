@@ -7,7 +7,7 @@ select distinct
     )::text as "ethnicity",
     cast(null as integer) as "age_at_last_vital_status",
     cast(null as text) as "vital_status",
-    age_at_enrollment::integer as "age_at_first_engagement",
+    age_at_enrollment_days::integer as "age_at_first_engagement",
     access_policy_gid::text as "access_policy_id",
     study_gid::text as "study_id"
 from {{ ref('gr05_int_subject') }}
