@@ -88,7 +88,8 @@ select -- join the annotations to the subject table
   *,
   'snomedct:261665006' as subject_type, -- hardcoding
   'CAMO:0000024' as subject_type,
-  'NCBITaxon:9606' as organism_type
+  'NCBITaxon:9606' as organism_type,
+  ROUND(CAST(age_at_enrollment AS integer) * 365.24, 0) as age_at_enrollment_days
   
 from base
   left join proband_relationship_mappings

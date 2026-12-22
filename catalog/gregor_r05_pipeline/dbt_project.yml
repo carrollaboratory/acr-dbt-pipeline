@@ -97,11 +97,10 @@ models:
       gr05_access:
         +materialized: table
         +tags: ["access"]
-        +enabled: false
       helpers:
         +materialized: table
         +tags: ["helpers"]
 
 flags:
-  fail_fast: false
+  fail_fast: true
   require_generic_test_arguments_property: true
