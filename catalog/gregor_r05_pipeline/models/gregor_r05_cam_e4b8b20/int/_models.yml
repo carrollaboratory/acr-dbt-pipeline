@@ -101,7 +101,7 @@ models:
       links term_id directly to Concept, and maps phenotype presence for STB
       SubjectAssertion.
     columns:
-      - name: assertion_id
+      - name: assertion_gid
         tests:
           - not_null
           - unique

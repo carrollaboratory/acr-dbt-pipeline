@@ -79,8 +79,8 @@ vars:
     - "none"
 
 models:
-  gregor_r05_cam_2026:
-    gregor_r05_cam_2026:
+  gregor_r05_cam_e4b8b20:
+    gregor_r05_cam_e4b8b20:
       +tags: ["gr05"]
       src:
         +materialized: table
