@@ -1,7 +1,7 @@
 {%- macro generate_alias_name(custom_alias_name=none, node=none) -%}
 {%- if custom_alias_name is not none -%}
         {{- custom_alias_name -}}
-    {%- elif node is not none and (node.original_file_path.startswith('models/cdm/') or node.original_file_path.startswith('models/gregor_r05_cam_2026/gr05_access/')) -%}
+    {%- elif node is not none and (node.original_file_path.startswith('models/cdm/') or node.original_file_path.startswith('models/gregor_r05_cam_e4b8b20/gr05_access/')) -%}
         {%- set prefixes = [
             'combined_common_',
             'inc_common_',

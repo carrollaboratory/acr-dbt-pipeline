@@ -34,11 +34,15 @@ from gr05_gru_hmb_dev.gr05_int_concepts
 View(r)
 # --------------------------------------------------
 r <- execute("
-  SELECT *
-  FROM gr05_gru_hmb_dev.gr05_vocabulary
-limit 10
+  SELECT count(concept_concept_curie)
+  FROM gr05_gru_hmb_dev.gr05_stb_subjectassertion_concept
+  --left join gr05_gru_hmb_dev.gr05_stb_concept
+  --on concept_curie = concept_concept_curie
+  --where concept_curie is null
+
 ")
 View(r)
+save_csv(r, "sa_concept_concept_curie_not_in_vocab_concept" , dir = "~/pipelines/data/gregor_r05/analysis")
 # --------------------------------------------------
 # --------------------------------------------------
 
@@ -46,7 +50,7 @@ View(r)
 r <- execute("
   SELECT * exclude(access_policy_gid, relation_concept_curie,  relation_vocabulary_prefix, study_gid)
   FROM gr05_gru_hmb_dev.gr05_int_family_relationships
-  where subject_gid_1 like 'sb-9131442ba%'
+  where subject_gid_1 like 'sb-9%'
 ")
 View(r)
 # --------------------------------------------------

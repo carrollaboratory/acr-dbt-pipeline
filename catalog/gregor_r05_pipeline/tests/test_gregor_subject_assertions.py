@@ -84,7 +84,7 @@ class GregorSubjectAssertionTests(unittest.TestCase):
         con.execute("""
             insert into gr05_int_concepts values ('HP:1', '1', 'first concept')
         """)
-        model = PROJECT / "models/gregor_r05_cam_2026/int/gr05_int_subject_assertions.sql"
+        model = PROJECT / "models/gregor_r05_cam_e4b8b20/int/gr05_int_subject_assertions.sql"
         sql = env.from_string(model.read_text()).render()
         con.execute("create view gr05_int_subject_assertions as " + sql)
         rows = con.execute(
@@ -99,7 +99,7 @@ class GregorSubjectAssertionTests(unittest.TestCase):
             ("r3", "g2", " HP:1 ", None, None, "HPO", None),
             ("r5", "g1", "HP:2", None, None, "HPO", None),
         ])
-        stb = PROJECT / "models/gregor_r05_cam_2026/stb"
+        stb = PROJECT / "models/gregor_r05_cam_e4b8b20/stb"
         for name in (
             "gr05_stb_subjectassertion",
             "gr05_stb_subjectassertion_concept",

@@ -1,0 +1,3 @@
+packages:
+  - local: catalog/cmg_yale_uwash_pipeline
+  - local: catalog/gregor_r05_pipeline

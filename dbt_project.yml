@@ -1,0 +1,9 @@
+name: acr_catalog
+version: 1.0.0
+config-version: 2
+profile: anvil_duckdb
+
+model-paths: ["docs/catalog"]
+clean-targets:
+  - target
+  - dbt_packages

@@ -1,4 +1,4 @@
-name: gregor_r05_cam_2026
+name: gregor_r05_cam_e4b8b20
 version: 1.0.0
 config-version: 2
 profile: anvil_duckdb
@@ -79,8 +79,8 @@ vars:
     - "none"
 
 models:
-  gregor_r05_cam_2026:
-    gregor_r05_cam_2026:
+  gregor_r05_cam_e4b8b20:
+    gregor_r05_cam_e4b8b20:
       +tags: ["gr05"]
       src:
         +materialized: table
