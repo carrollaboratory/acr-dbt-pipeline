@@ -47,6 +47,9 @@ use a snapshot-directory layout:
 ~/pipelines/data/uwash/ANVIL_CMG_UWash_GRU_IRB_20250224_ANV5_202502241723/workspace_attributes-000000000000.parquet
 ```
 
+Enrichment CSV sources use the absolute directory
+`/home/rstudio/pipelines/data/cmg_yale_uwash/enrichment`.
+
 ## Runtime
 
 The DuckDB profile is in `profiles.yml`. Parquet reading is built into DuckDB,
@@ -91,8 +94,8 @@ for all seven exported tables, named `cmg_<site>_src_<source>_<table>`:
 anvil_dataset  family  file_inventory  sample  sequencing  subject  workspace_attributes
 ```
 
-To run every configured consent group into its own schema, use the repository
-runner from the repository root. It derives selected snapshots and schemas
+To run every configured consent group into its own schema, use the pipeline
+runner from the dbt project directory. It derives selected snapshots and schemas
 from the configured site and consent metadata, so no configuration file needs
 to be edited between runs:
 
