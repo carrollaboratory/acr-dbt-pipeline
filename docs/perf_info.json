@@ -1,12 +1,12 @@
 {
-    "path_count": 837,
+    "path_count": 830,
     "parsed_path_count": 0,
     "static_analysis_path_count": 0,
     "static_analysis_parsed_path_count": 0,
     "is_partial_parse_enabled": true,
     "is_static_analysis_enabled": true,
-    "read_files_elapsed": 0.09222991300339345,
-    "load_all_elapsed": 0.8719118680019164,
+    "read_files_elapsed": 0.1330655539932195,
+    "load_all_elapsed": 0.5191783490008675,
     "projects": [
         {
             "project_name": "acr_catalog",
@@ -27,7 +27,7 @@
             "parsed_path_count": 0
         },
         {
-            "project_name": "cmg_yale_uwash_pipeline",
+            "project_name": "dbt_utils",
             "elapsed": 0,
             "parsers": [],
             "parsed_path_count": 0
@@ -39,7 +39,7 @@
             "parsed_path_count": 0
         },
         {
-            "project_name": "dbt_utils",
+            "project_name": "cmg_yale_uwash_pipeline",
             "elapsed": 0,
             "parsers": [],
             "parsed_path_count": 0
