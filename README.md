@@ -43,8 +43,16 @@ From the repository root, install dependencies and generate the documentation:
 
 ```sh
 dbt deps
-dbt docs generate
-dbt docs serve
+dbt docs generate --target-path docs
+dbt docs serve --target-path docs
+```
+
+The `docs/.nojekyll` file tells GitHub Pages to publish the generated site
+without interpreting dbt's documentation tags as Jekyll syntax.
+`docs/manifest.json` is ignored by Git, so force-add it when publishing:
+
+```sh
+git add -f docs/manifest.json
 ```
 
 The wrapper uses the `anvil_duckdb` profile, like the included projects. dbt
@@ -56,9 +64,9 @@ To generate documentation from project definitions without compiling models or
 querying the database catalog, use:
 
 ```sh
-dbt parse
-dbt docs generate --no-compile --empty-catalog
-dbt docs serve
+dbt parse --target-path docs
+dbt docs generate --target-path docs --no-compile --empty-catalog
+dbt docs serve --target-path docs
 ```
 
 This still requires a valid dbt profile, but database-derived column metadata
