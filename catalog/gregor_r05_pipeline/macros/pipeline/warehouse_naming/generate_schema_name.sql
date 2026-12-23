@@ -1,6 +1,6 @@
 {% macro generate_schema_name(custom_schema_name, node) -%}
     {%- set default_schema = target.schema | trim -%}
-    {%- if node.resource_type == 'model' and node.original_file_path.startswith('models/gregor_r05_cam_2026/gr05_access/') and var('access_schema', none) -%}
+    {%- if node.resource_type == 'model' and node.original_file_path.startswith('models/gregor_r05_cam_e4b8b20/gr05_access/') and var('access_schema', none) -%}
         {{ return(var('access_schema') | trim) }}
     {%- endif -%}
     {%- if node.resource_type in ['model', 'seed'] and var('pipeline_schema', none) -%}

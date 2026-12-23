@@ -2,12 +2,12 @@
   Originally sourced from dbt_pipeline_utils (dbt-pipeline-utils repo:
   macros/uri_curie/uri_curie.sql). Copied locally, not imported; keep in sync
   by hand. Related format tests and normalization helpers are in separate files.
-  Local changes: regex_match dispatches in the gregor_r05_cam_2026 namespace,
+  Local changes: regex_match dispatches in the gregor_r05_cam_e4b8b20 namespace,
   and normalize_curie defaults prefix_seed to ACR's 'vocabulary_details' seed.
 -#}
 
 {% macro regex_match(expression, pattern) %}
-    {{ return(adapter.dispatch('regex_match', 'gregor_r05_cam_2026')(expression, pattern)) }}
+    {{ return(adapter.dispatch('regex_match', 'gregor_r05_cam_e4b8b20')(expression, pattern)) }}
 {% endmacro %}
 
 {% macro default__regex_match(expression, pattern) %}

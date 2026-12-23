@@ -11,7 +11,7 @@ from jinja2 import Environment, StrictUndefined
 
 
 PROJECT = Path(__file__).resolve().parents[1]
-SRC = PROJECT / "models/gregor_r05_cam_2026/src"
+SRC = PROJECT / "models/gregor_r05_cam_e4b8b20/src"
 MACROS = PROJECT / "macros/pipeline/raw_source_ingestion"
 
 
@@ -66,7 +66,8 @@ class GregorParquetSourceTests(unittest.TestCase):
                 "column_renames": {"participant": {"Participant ID": "participant_key"}},
             }
             variables = {"parquet_sources": {"gr05_gru": config}, "parquet_root": ""}
-            source = yaml.safe_load((SRC / "sources.yml").read_text())["sources"][0]["tables"][0]
+            tables = yaml.safe_load((SRC / "_docs/_gr05_sources.yml").read_text())["sources"][0]["tables"]
+            source = next(table for table in tables if table["name"] == "gr05_gru_participant")
             env = Environment(undefined=StrictUndefined, extensions=["jinja2.ext.do"])
             env.globals.update(
                 var=lambda name, default=None: variables.get(name, default),
